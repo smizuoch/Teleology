@@ -50,7 +50,7 @@ def toolchain(args):
     runtime_config=json.dumps({'runtimeOptions':{'tfm':'net8.0','framework':
         {'name':'Microsoft.NETCore.App','version':version}}})
     references=['-r:'+str(lib) for lib in sorted(runtime.glob('*.dll'))
-                if lib.name.startswith(('System.','Microsoft.','WindowsBase.','mscorlib.','netstandard.'))]
+                if '.Native.' not in lib.name and lib.name.startswith(('System.','Microsoft.','WindowsBase.','mscorlib.','netstandard.'))]
     return a,dotnet,env,compiler,runtime_config,references
 
 def run(suites, description, strict, fixtures=None):
