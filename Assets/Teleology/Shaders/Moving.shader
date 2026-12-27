@@ -44,6 +44,7 @@ Shader "Teleology/Moving Unlit"
         Tags { "Queue"="Geometry" "RenderType"="Opaque" "DisableBatching"="True" }
         Pass
         {
+            Tags { "LightMode"="ForwardBase" }
             Cull Back
             ZWrite On
             CGPROGRAM
