@@ -187,7 +187,10 @@ namespace Teleology
             try
             {
                 preview=new PreviewRenderUtility();
-                if(!SceneManager.SetActiveScene(scratch)) throw new InvalidOperationException("一時シーンを開けません。");
+                // Unity 6 returns false if the additive scene is already active.
+                if(SceneManager.GetActiveScene()!=scratch) SceneManager.SetActiveScene(scratch);
+                if(!scratch.IsValid() || !scratch.isLoaded || SceneManager.GetActiveScene()!=scratch)
+                    throw new InvalidOperationException("一時シーンを開けません。");
                 var cam=preview.camera;
                 Demo.ConfigurePreview(cam);
                 cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=Color.black;

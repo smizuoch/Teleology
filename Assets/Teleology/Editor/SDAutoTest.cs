@@ -24,6 +24,30 @@ namespace Teleology
             AssetDatabase.CreateAsset(m,folder+"/"+m.name+".asset");
             return m;
         }
+        // Tiny quads can be pretransformed by dynamic batching. Keep the same
+        // silhouette and UVs but require a per-object matrix for the probe shader.
+        static Mesh ProbeGrid(string folder)
+        {
+            const int cells=18, width=cells+1;
+            var positions=new Vector3[width*width];
+            var coords=new Vector2[positions.Length];
+            var indices=new int[cells*cells*6];
+            for(int y=0;y<=cells;y++)
+            for(int x=0;x<=cells;x++)
+            {
+                int v=y*width+x;
+                positions[v]=new Vector3((x/(float)cells-.5f)*.96f,(y/(float)cells-.5f)*.96f,0);
+                coords[v]=new Vector2(.5f+positions[v].x,.5f+positions[v].y);
+                if(x==cells || y==cells)continue;
+                int i=6*(y*cells+x);
+                indices[i]=v;indices[i+1]=v+width;indices[i+2]=v+width+1;
+                indices[i+3]=v;indices[i+4]=v+width+1;indices[i+5]=v+1;
+            }
+            var grid=new Mesh{name="MatrixProbe",vertices=positions,uv=coords,triangles=indices};
+            grid.RecalculateBounds();
+            AssetDatabase.CreateAsset(grid,folder+"/MatrixProbe.asset");
+            return grid;
+        }
         static void Place(string name,Mesh m,Material mat,float x,float y)
         {
             var go=new GameObject(name);
@@ -47,7 +71,8 @@ namespace Teleology
             var solid=new Material(Shader.Find("Unlit/Color")){color=new Color(.21f,.73f,.93f)};
             AssetDatabase.CreateAsset(material,folder+"/Unknown.mat");AssetDatabase.CreateAsset(solid,folder+"/Solid.mat");
             var repeated=Make(false,folder);
-            for(int i=0;i<4;i++)Place("Custom"+i,repeated,material,(i-1.5f)*1.12f,.6f);
+            var probe=ProbeGrid(folder);
+            for(int i=0;i<4;i++)Place("Custom"+i,probe,material,(i-1.5f)*1.12f,.6f);
             Place("Solo",Make(true,folder),solid,0,-.65f);
             var tileMaterial=new Material(solid){color=new Color(.85f,.28f,.48f)};
             AssetDatabase.CreateAsset(tileMaterial,folder+"/Tile.mat");
@@ -86,7 +111,7 @@ namespace Teleology
                     rows[0].EndsWith("\tresult",StringComparison.Ordinal) && selected<=1 &&
                     rows.Skip(1).All(x=>x.Split('\t').Length==21) &&
                     (selected==1 || (!exact && !packed && !batched));
-                message=message.Replace("要確認","保持または未確認");
+                message=message.Replace("保持または要確認","保持または未確認").Replace("単体メッシュ 要確認","単体メッシュ 保持または未確認");
                 message="進化探索 "+(ok?"PASS":"要確認")+"   検査 "+Math.Max(0,rows.Length-1)+" 案   "+
                     (selected==0?"変更を保留":"選択あり")+"\n"+message;
                 if(!ok)Debug.LogWarning(message);
