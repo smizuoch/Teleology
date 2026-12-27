@@ -1,0 +1,9 @@
+template,frames,Hz,live_depth,mode,readbacks,blits,mask_reads,mask_writes,eye_queries,validity_checks,time_reads
+0.4.0,900,90,true,off,0,0,0,0,0,0,0
+0.4.0,900,90,true,vr_hidden,113,565,1911,225,2024,9111,1013
+0.4.0,900,90,true,desktop_hidden,113,565,1911,225,2024,9111,1013
+0.4.0,900,90,true,vr_clear,113,565,900,0,2024,8100,1013
+0.5.0,900,90,true,off,0,0,0,0,0,0,0
+0.5.0,900,90,true,vr_hidden,1,5,900,1,1800,8100,901
+0.5.0,900,90,true,desktop_hidden,1,5,900,1,0,8100,901
+0.5.0,900,90,true,vr_clear,1,5,1,0,2,121,901

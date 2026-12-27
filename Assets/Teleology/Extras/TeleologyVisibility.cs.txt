@@ -1,0 +1,300 @@
+using UdonSharp;
+using UnityEngine;
+using VRC.SDKBase;
+using VRC.SDK3.Rendering;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.None)]
+public class TeleologyVisibility : UdonSharpBehaviour
+{
+    public Material evaluator;
+    public RenderTexture mask;
+    public int[] layers;
+    public int wallLayer;
+    public Texture2D geometry;
+    public bool useLiveDepth;
+    public Material pyramid;
+    public RenderTexture depth64;
+    public RenderTexture depth32;
+    public RenderTexture depth16;
+    public RenderTexture depth8;
+    [Tooltip("実験機能。専用レイヤーと固定壁を確認した場合に限り有効にします。")]
+    public bool enableExperimental = false;
+
+    [System.NonSerialized] public int hiddenLayerBits;
+    [System.NonSerialized] public int completedRequests;
+    [System.NonSerialized] public int rejectedRequests;
+    [System.NonSerialized] public bool faulted;
+
+    private const float Radius = 0.85f;
+    private const float SafeSq = (Radius - 0.10f) * (Radius - 0.10f);
+    private const float ProbeMoveSq = 0.20f * 0.20f;
+    private const float ProbeDot = 0.9994f;
+    private const float MinDot = 0.995f;
+    private const float MaxAge = 0.30f;
+    private const float Interval = 0.08f;
+    private int[] _bits;
+    private int _wallBit;
+    private Color32[] _pixels;
+    private bool _ready;
+    private bool _pending;
+    private bool _accept;
+    private bool _one = true;
+    private float _next;
+    // A request is either in flight or a validated static result, never both.
+    // The anchor never follows the user. All tracking is relative to the
+    // original GPU inputs, so slow motion cannot drift out of the proof.
+    private float _checked;
+    private Vector3 _anchor;
+    private Vector3 _axis;
+    private float _far;
+    private bool _live;
+    private int _proven;
+
+    private void Initialize()
+    {
+        if (layers == null || layers.Length < 1 || layers.Length > 9 ||
+            wallLayer < 0 || wallLayer > 30)
+        {
+            faulted = true;
+            return;
+        }
+        _wallBit = 1 << wallLayer;
+        _bits = new int[layers.Length];
+        _pixels = new Color32[layers.Length];
+        int occupied = _wallBit;
+        for (int i = 0; i < layers.Length; i++)
+        {
+            int layer = layers[i];
+            if (layer < 22 || layer > 30 || (occupied & (1 << layer)) != 0)
+            {
+                faulted = true;
+                return;
+            }
+            _bits[i] = 1 << layer;
+            occupied |= _bits[i];
+        }
+        _ready = true;
+    }
+
+    private bool ResourcesReady()
+    {
+        if (useLiveDepth && (!Utilities.IsValid(pyramid) ||
+            !Utilities.IsValid(depth64) || !Utilities.IsValid(depth32) ||
+            !Utilities.IsValid(depth16) || !Utilities.IsValid(depth8))) return false;
+        return Utilities.IsValid(evaluator) && Utilities.IsValid(mask) &&
+               Utilities.IsValid(geometry) && mask.width == _bits.Length &&
+               mask.height == 1 && mask.antiAliasing == 1;
+    }
+
+    private void ReleaseProof()
+    {
+        _live = false;
+        _accept = false;
+        if (hiddenLayerBits == 0) return;
+        VRCCameraSettings cam = VRCCameraSettings.ScreenCamera;
+        if (!Utilities.IsValid(cam)) return;
+        LayerMask current = cam.CullingMask;
+        int bits = current.value;
+        if ((bits & hiddenLayerBits) != hiddenLayerBits)
+        {
+            current.value = bits | hiddenLayerBits;
+            cam.CullingMask = current;
+        }
+        hiddenLayerBits = 0;
+    }
+
+    private void OnDisable()
+    {
+        ReleaseProof();
+    }
+
+    private bool WallInRange(VRCCameraSettings cam)
+    {
+        float[] distances = cam.LayerCullDistances;
+        if (distances == null || distances.Length != 32 || wallLayer < 0 || wallLayer > 30 ||
+            (1 << wallLayer) != _wallBit) return false;
+        float limit = distances[wallLayer];
+        return limit == 0f || limit >= _far;
+    }
+
+    public override void PostLateUpdate()
+    {
+        if (!enableExperimental || faulted)
+        {
+            if (_live || _accept || hiddenLayerBits != 0) ReleaseProof();
+            return;
+        }
+        if (!_ready)
+        {
+            Initialize();
+            if (!_ready) return;
+        }
+        if (!_live && hiddenLayerBits != 0)
+        {
+            ReleaseProof();
+            if (hiddenLayerBits != 0) return;
+        }
+        if (_pending && !_accept) return;
+
+        float now = Time.realtimeSinceStartup;
+        if (!(now >= 0f && now <= float.MaxValue))
+        {
+            ReleaseProof();
+            return;
+        }
+        if (!_pending && (!_live || _proven == 0) && now < _next && now >= _checked) return;
+        if (now < _checked) _next = now;
+        if ((_live || _pending) && !(now >= _checked && now - _checked <= MaxAge))
+        {
+            ReleaseProof();
+            return;
+        }
+        VRCCameraSettings cam = VRCCameraSettings.ScreenCamera;
+        if (!Utilities.IsValid(cam) || !cam.Active)
+        {
+            ReleaseProof();
+            _next = now + Interval;
+            return;
+        }
+        Vector3 center = cam.Position;
+        Vector3 axis = cam.Forward.normalized;
+        float far = cam.FarClipPlane;
+        if (_live && _proven == 0)
+        {
+            if ((center - _anchor).sqrMagnitude < ProbeMoveSq &&
+                Vector3.Dot(axis, _axis) >= ProbeDot && Mathf.Abs(far - _far) < 0.001f)
+            {
+                _checked = now;
+                _next = now + Interval;
+                return;
+            }
+            _live = false;
+        }
+        LayerMask maskNow = cam.CullingMask;
+        int bits = maskNow.value;
+        float near = cam.NearClipPlane;
+        if ((bits & _wallBit) == 0 || !(near > 0f && near <= 0.051f && far > near) || !ResourcesReady())
+        {
+            ReleaseProof();
+            _next = now + Interval;
+            return;
+        }
+        bool stereo = cam.StereoEnabled;
+        Vector3 left = center;
+        Vector3 right = center;
+        if (stereo)
+        {
+            left = VRCCameraSettings.GetEyePosition(Camera.StereoscopicEye.Left);
+            right = VRCCameraSettings.GetEyePosition(Camera.StereoscopicEye.Right);
+        }
+        if (_live || _pending)
+        {
+            float moveSq = (center - _anchor).sqrMagnitude;
+            float alignment = Vector3.Dot(axis, _axis);
+            bool valid = moveSq <= SafeSq && alignment >= MinDot && Mathf.Abs(far - _far) < 0.001f &&
+                (!stereo || ((left - _anchor).sqrMagnitude <= SafeSq && (right - _anchor).sqrMagnitude <= SafeSq));
+            if (_pending)
+            {
+                if (!valid) ReleaseProof();
+                return;
+            }
+            if (valid)
+            {
+                _checked = now;
+                int newlyHidden = bits & _proven;
+                if ((stereo && !(Vector3.Dot(VRCCameraSettings.GetEyeRotation(Camera.StereoscopicEye.Left) * Vector3.forward, _axis) >= MinDot &&
+                                 Vector3.Dot(VRCCameraSettings.GetEyeRotation(Camera.StereoscopicEye.Right) * Vector3.forward, _axis) >= MinDot)) ||
+                    (newlyHidden != 0 && !WallInRange(cam)))
+                {
+                    ReleaseProof();
+                    _proven = 0;
+                    _live = hiddenLayerBits == 0;
+                    _next = now + Interval;
+                    return;
+                }
+                if (newlyHidden != 0)
+                {
+                    maskNow.value = bits & ~newlyHidden;
+                    cam.CullingMask = maskNow;
+                    hiddenLayerBits |= newlyHidden;
+                }
+                return;
+            }
+            ReleaseProof();
+            if (hiddenLayerBits != 0) return;
+        }
+        if (now < _next) return;
+        _next = now + Interval;
+        if (!(Mathf.Abs(center.x) < 4096f && Mathf.Abs(center.y) < 4096f && Mathf.Abs(center.z) < 4096f &&
+              axis.sqrMagnitude > 0.999f && far <= float.MaxValue && (!useLiveDepth || far > 0.08f)) ||
+            (stereo && !((left - center).sqrMagnitude <= SafeSq && (right - center).sqrMagnitude <= SafeSq))) return;
+        _anchor = center;
+        _axis = axis;
+        _far = far;
+        _checked = now;
+        _pending = true;
+        _accept = true;
+        Vector4 eye = new Vector4(center.x, center.y, center.z, Radius);
+        Vector4 forward = new Vector4(axis.x, axis.y, axis.z, far);
+        float nonce = _one ? 1f : 0f;
+        evaluator.SetVector("_SDEye", eye);
+        evaluator.SetVector("_SDForward", forward);
+        evaluator.SetFloat("_SDNonce", nonce);
+        if (useLiveDepth)
+        {
+            pyramid.SetVector("_SDEye", eye);
+            pyramid.SetVector("_SDForward", forward);
+            pyramid.SetFloat("_SDNonce", nonce);
+            VRCGraphics.Blit(geometry, depth64, pyramid, 0);
+            VRCGraphics.Blit(depth64, depth32, pyramid, 1);
+            VRCGraphics.Blit(depth32, depth16, pyramid, 1);
+            VRCGraphics.Blit(depth16, depth8, pyramid, 1);
+        }
+        VRCGraphics.Blit(geometry, mask, evaluator);
+        VRCAsyncGPUReadback.Request(mask, 0, TextureFormat.RGBA32, this);
+    }
+
+    private void Reject()
+    {
+        rejectedRequests++;
+        faulted = true;
+        ReleaseProof();
+    }
+
+    public override void OnAsyncGpuReadbackComplete(VRCAsyncGPUReadbackRequest request)
+    {
+        if (!_pending) return;
+        _pending = false;
+        if (request.hasError || !request.TryGetData(_pixels, 0))
+        {
+            Reject();
+            return;
+        }
+        int proof = 0;
+        for (int i = 0; i < _bits.Length; i++)
+        {
+            Color32 p = _pixels[i];
+            if (p.g <= 240 || p.a <= 240 || (_one ? p.b <= 240 : p.b >= 15) ||
+                (p.r >= 15 && p.r <= 240))
+            {
+                Reject();
+                return;
+            }
+            if (p.r > 240) proof |= _bits[i];
+        }
+        _one = !_one;
+        float age = Time.realtimeSinceStartup - _checked;
+        if (!_accept || !enableExperimental || !(age >= 0f && age <= MaxAge))
+        {
+            rejectedRequests++;
+            ReleaseProof();
+            return;
+        }
+        _accept = false;
+        _proven = proof;
+        _live = true;
+        completedRequests++;
+        // No mask mutation from a successful completion. PostLateUpdate first
+        // rechecks the current eyes, orientation, camera and wall layer.
+    }
+}

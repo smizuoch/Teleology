@@ -1,0 +1,25 @@
+{
+  "package": "com.vrchat.worlds",
+  "version": "3.11.0-beta.3",
+  "unity": "6000.0",
+  "assemblies": {
+    "Editor/Udon/External/VRC.Udon.VRCGraphModules.dll": {
+      "sha256": "e212ef4f0e6f957b752e36f711dd509e58ead78588534af61b2a66605c3f6302",
+      "DrawMeshInstanced": 9,
+      "Blit": 7,
+      "other_tokens_found": {}
+    },
+    "Runtime/Udon/External/VRC.Udon.VRCWrapperModules.dll": {
+      "sha256": "b94ddece76c286646272fe02492443f6a31fa4b86b21481ec82ff1d7a01bf0a5",
+      "DrawMeshInstanced": 9,
+      "Blit": 7,
+      "other_tokens_found": {}
+    },
+    "Runtime/Udon/External/VRC.Udon.Wrapper.dll": {
+      "sha256": "03b1597ad9790a9e9e842efbf2333632c161143a7b81af43263c31b974bb9b90",
+      "DrawMeshInstanced": 0,
+      "Blit": 0,
+      "other_tokens_found": {}
+    }
+  }
+}

@@ -1,0 +1,4581 @@
+{
+  "status": "pass",
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "scope": "Translated HLSL, synthetic GPV and VRCLV inputs. Logical instruction counters only. No Unity or VRChat.",
+  "reference": "GPU Particle Volumes 1.1.0",
+  "reference_hashes": {
+    "Simple.shader": "02873b7285fb125a84bbf94916a0b9597143d3baec4878601d3fe8d0a4526303",
+    "Simple Additive.shader": "e71d072d6f1c84348d8a256f685ca1367f54b64a2bc7f66f8f8e2c3533fd59ca",
+    "LightVolumes.cginc": "2a58b7643e5ed283576f33e1dd9a6b68e88d19880c9dc537f769e6653f3aa3d4",
+    "LightVolumesBuildConfig.cginc": "2cbfe32dd2b0bdabcc2b1207498b2f732bed1b50aca43fba013205db33928d28"
+  },
+  "candidate_hashes": {
+    "ParticleSimple.shader": "b767b238087f412f5552d7ce75aa3eb1fc0d4ca825adcf67a8ea424b2367dbe4",
+    "ParticleAdditive.shader": "e43cf9b4c820df22062d485f028f5fb5d5f07f58b5e42f3cefab91108017e712",
+    "Particle.cginc": "941d01dc7eb8373de87936d327f2d8c5b43005c7b4ca725b765f6a86f0d8063d",
+    "VRCLV/LightVolumes.cginc": "2a58b7643e5ed283576f33e1dd9a6b68e88d19880c9dc537f769e6653f3aa3d4",
+    "VRCLV/LightVolumesBuildConfig.cginc": "2cbfe32dd2b0bdabcc2b1207498b2f732bed1b50aca43fba013205db33928d28"
+  },
+  "particle_zero": "The original division by zero is undefined. Compare ID 0 to original ID 4 at zero motion/size jitter; all other IDs preserved.",
+  "size_per_eye": [
+    144,
+    144
+  ],
+  "linked_programs": 16,
+  "compiled_stages": 40,
+  "comparisons": 192,
+  "draws": 384,
+  "compared_pixels": 6179328,
+  "foreground": 64934,
+  "max_abs": 1.4275312423706055e-05,
+  "rgba8_different": 9,
+  "max_rgba8_step": 1,
+  "coverage_different": 0,
+  "counter_order": [
+    "vs",
+    "gs",
+    "matrix_tests",
+    "atlas_samples",
+    "generated_vertices"
+  ],
+  "variants": {
+    "simple_mono_unlit": {
+      "id_zero": {
+        "foreground_per_eye": [
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          0,
+          4
+        ]
+      },
+      "single": {
+        "foreground_per_eye": [
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          8,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          2,
+          0,
+          4
+        ]
+      },
+      "overlap": {
+        "foreground_per_eye": [
+          134
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          4,
+          4,
+          0,
+          0,
+          16
+        ]
+      },
+      "outside_include": {
+        "foreground_per_eye": [
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          4,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "excluded": {
+        "foreground_per_eye": [
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          12,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          3,
+          0,
+          0
+        ]
+      },
+      "exclude_only": {
+        "foreground_per_eye": [
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          4,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "include_union": {
+        "foreground_per_eye": [
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          16,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          4,
+          0,
+          4
+        ]
+      },
+      "include_last_128": {
+        "foreground_per_eye": [
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          512,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          128,
+          0,
+          4
+        ]
+      },
+      "exclude_last_128": {
+        "foreground_per_eye": [
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          512,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          128,
+          0,
+          0
+        ]
+      },
+      "off_axis": {
+        "foreground_per_eye": [
+          30
+        ],
+        "max_abs": 5.364418029785156e-07,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          0,
+          4
+        ]
+      },
+      "edge_fade": {
+        "foreground_per_eye": [
+          6
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          0,
+          4
+        ]
+      },
+      "edge_unfaded": {
+        "foreground_per_eye": [
+          56
+        ],
+        "max_abs": 5.364418029785156e-07,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          0,
+          4
+        ]
+      },
+      "density_zero": {
+        "foreground_per_eye": [
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "time_a": {
+        "foreground_per_eye": [
+          1187
+        ],
+        "max_abs": 2.905726432800293e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          894,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          223,
+          223,
+          0,
+          0,
+          624
+        ]
+      },
+      "time_b": {
+        "foreground_per_eye": [
+          1331
+        ],
+        "max_abs": 3.680586814880371e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          894,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          223,
+          223,
+          0,
+          0,
+          596
+        ]
+      },
+      "density": {
+        "foreground_per_eye": [
+          791
+        ],
+        "max_abs": 3.680586814880371e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          894,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          223,
+          223,
+          0,
+          0,
+          332
+        ]
+      },
+      "moved_volumes": {
+        "foreground_per_eye": [
+          523
+        ],
+        "max_abs": 3.56137752532959e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          894,
+          0,
+          1078,
+          0,
+          0
+        ],
+        "candidate": [
+          223,
+          223,
+          192,
+          0,
+          132
+        ]
+      },
+      "brightness_cap": {
+        "foreground_per_eye": [
+          117
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          8
+        ]
+      },
+      "texture_st": {
+        "foreground_per_eye": [
+          117
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          8
+        ]
+      }
+    },
+    "simple_mono_lv_fog": {
+      "id_zero": {
+        "foreground_per_eye": [
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          4,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          1,
+          4
+        ]
+      },
+      "single": {
+        "foreground_per_eye": [
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          8,
+          4,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          2,
+          1,
+          4
+        ]
+      },
+      "overlap": {
+        "foreground_per_eye": [
+          134
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          16,
+          0,
+          0,
+          16,
+          0
+        ],
+        "candidate": [
+          4,
+          4,
+          0,
+          4,
+          16
+        ]
+      },
+      "outside_include": {
+        "foreground_per_eye": [
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          4,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "excluded": {
+        "foreground_per_eye": [
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          12,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          3,
+          0,
+          0
+        ]
+      },
+      "exclude_only": {
+        "foreground_per_eye": [
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          4,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "include_union": {
+        "foreground_per_eye": [
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          16,
+          4,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          4,
+          1,
+          4
+        ]
+      },
+      "include_last_128": {
+        "foreground_per_eye": [
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          512,
+          4,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          128,
+          1,
+          4
+        ]
+      },
+      "exclude_last_128": {
+        "foreground_per_eye": [
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          512,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          128,
+          0,
+          0
+        ]
+      },
+      "off_axis": {
+        "foreground_per_eye": [
+          30
+        ],
+        "max_abs": 5.364418029785156e-07,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          4,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          1,
+          4
+        ]
+      },
+      "edge_fade": {
+        "foreground_per_eye": [
+          6
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          4,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          1,
+          4
+        ]
+      },
+      "edge_unfaded": {
+        "foreground_per_eye": [
+          56
+        ],
+        "max_abs": 5.364418029785156e-07,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          4,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          1,
+          4
+        ]
+      },
+      "density_zero": {
+        "foreground_per_eye": [
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "time_a": {
+        "foreground_per_eye": [
+          1187
+        ],
+        "max_abs": 2.3692846298217773e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          894,
+          0,
+          0,
+          638,
+          0
+        ],
+        "candidate": [
+          223,
+          223,
+          0,
+          156,
+          624
+        ]
+      },
+      "time_b": {
+        "foreground_per_eye": [
+          1331
+        ],
+        "max_abs": 2.205371856689453e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          894,
+          0,
+          0,
+          598,
+          0
+        ],
+        "candidate": [
+          223,
+          223,
+          0,
+          149,
+          596
+        ]
+      },
+      "density": {
+        "foreground_per_eye": [
+          791
+        ],
+        "max_abs": 1.9669532775878906e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          894,
+          0,
+          0,
+          332,
+          0
+        ],
+        "candidate": [
+          223,
+          223,
+          0,
+          83,
+          332
+        ]
+      },
+      "moved_volumes": {
+        "foreground_per_eye": [
+          523
+        ],
+        "max_abs": 2.205371856689453e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          894,
+          0,
+          1078,
+          132,
+          0
+        ],
+        "candidate": [
+          223,
+          223,
+          192,
+          33,
+          132
+        ]
+      },
+      "brightness_cap": {
+        "foreground_per_eye": [
+          117
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          8,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          2,
+          8
+        ]
+      },
+      "texture_st": {
+        "foreground_per_eye": [
+          117
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          8,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          2,
+          8
+        ]
+      },
+      "manager_off": {
+        "foreground_per_eye": [
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          0,
+          4
+        ]
+      },
+      "manager_v2": {
+        "foreground_per_eye": [
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          4,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          1,
+          4
+        ]
+      },
+      "light_probe": {
+        "foreground_per_eye": [
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          0,
+          4
+        ]
+      },
+      "point_light": {
+        "foreground_per_eye": [
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          4,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          1,
+          4
+        ]
+      },
+      "fog": {
+        "foreground_per_eye": [
+          117
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          8,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          2,
+          8
+        ]
+      }
+    },
+    "simple_spi_unlit": {
+      "id_zero": {
+        "foreground_per_eye": [
+          81,
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          8
+        ]
+      },
+      "single": {
+        "foreground_per_eye": [
+          81,
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          16,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          2,
+          0,
+          8
+        ]
+      },
+      "overlap": {
+        "foreground_per_eye": [
+          134,
+          134
+        ],
+        "max_abs": 3.427267074584961e-07,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          32,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          8,
+          8,
+          0,
+          0,
+          32
+        ]
+      },
+      "outside_include": {
+        "foreground_per_eye": [
+          0,
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          8,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          1,
+          0,
+          0
+        ]
+      },
+      "excluded": {
+        "foreground_per_eye": [
+          0,
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          24,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          3,
+          0,
+          0
+        ]
+      },
+      "exclude_only": {
+        "foreground_per_eye": [
+          0,
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          8,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          1,
+          0,
+          0
+        ]
+      },
+      "include_union": {
+        "foreground_per_eye": [
+          81,
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          16,
+          0,
+          32,
+          0,
+          0
+        ],
+        "candidate": [
+          4,
+          4,
+          4,
+          0,
+          8
+        ]
+      },
+      "include_last_128": {
+        "foreground_per_eye": [
+          81,
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          1024,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          128,
+          0,
+          8
+        ]
+      },
+      "exclude_last_128": {
+        "foreground_per_eye": [
+          0,
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          1024,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          128,
+          0,
+          0
+        ]
+      },
+      "off_axis": {
+        "foreground_per_eye": [
+          36,
+          36
+        ],
+        "max_abs": 9.685754776000977e-07,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          8
+        ]
+      },
+      "edge_fade": {
+        "foreground_per_eye": [
+          4,
+          12
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          8
+        ]
+      },
+      "edge_unfaded": {
+        "foreground_per_eye": [
+          56,
+          56
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          8
+        ]
+      },
+      "density_zero": {
+        "foreground_per_eye": [
+          0,
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "time_a": {
+        "foreground_per_eye": [
+          1264,
+          1163
+        ],
+        "max_abs": 5.200505256652832e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          1788,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          446,
+          446,
+          0,
+          0,
+          1236
+        ]
+      },
+      "time_b": {
+        "foreground_per_eye": [
+          1322,
+          1334
+        ],
+        "max_abs": 3.9637088775634766e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          1788,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          446,
+          446,
+          0,
+          0,
+          1200
+        ]
+      },
+      "density": {
+        "foreground_per_eye": [
+          795,
+          772
+        ],
+        "max_abs": 3.9637088775634766e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          1788,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          446,
+          446,
+          0,
+          0,
+          672
+        ]
+      },
+      "moved_volumes": {
+        "foreground_per_eye": [
+          514,
+          514
+        ],
+        "max_abs": 2.816319465637207e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          1788,
+          0,
+          2156,
+          0,
+          0
+        ],
+        "candidate": [
+          446,
+          446,
+          201,
+          0,
+          268
+        ]
+      },
+      "brightness_cap": {
+        "foreground_per_eye": [
+          117,
+          117
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          4,
+          4,
+          0,
+          0,
+          16
+        ]
+      },
+      "texture_st": {
+        "foreground_per_eye": [
+          117,
+          117
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          4,
+          4,
+          0,
+          0,
+          16
+        ]
+      },
+      "right_only": {
+        "foreground_per_eye": [
+          0,
+          16
+        ],
+        "max_abs": 1.2814998626708984e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          4
+        ]
+      },
+      "left_only": {
+        "foreground_per_eye": [
+          16,
+          0
+        ],
+        "max_abs": 1.043081283569336e-07,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          4
+        ]
+      },
+      "wrap_seam": {
+        "foreground_per_eye": [
+          16,
+          16
+        ],
+        "max_abs": 2.682209014892578e-07,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          8
+        ]
+      },
+      "wrap_one_excluded": {
+        "foreground_per_eye": [
+          16,
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          8,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          2,
+          0,
+          4
+        ]
+      },
+      "asymmetric_eyes": {
+        "foreground_per_eye": [
+          779,
+          835
+        ],
+        "max_abs": 3.4421682357788086e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          1788,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          446,
+          446,
+          0,
+          0,
+          1272
+        ]
+      }
+    },
+    "simple_spi_lv_fog": {
+      "id_zero": {
+        "foreground_per_eye": [
+          81,
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          8,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          1,
+          8
+        ]
+      },
+      "single": {
+        "foreground_per_eye": [
+          81,
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          16,
+          8,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          2,
+          1,
+          8
+        ]
+      },
+      "overlap": {
+        "foreground_per_eye": [
+          134,
+          134
+        ],
+        "max_abs": 2.5331974029541016e-07,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          32,
+          0,
+          0,
+          32,
+          0
+        ],
+        "candidate": [
+          8,
+          8,
+          0,
+          4,
+          32
+        ]
+      },
+      "outside_include": {
+        "foreground_per_eye": [
+          0,
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          8,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          1,
+          0,
+          0
+        ]
+      },
+      "excluded": {
+        "foreground_per_eye": [
+          0,
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          24,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          3,
+          0,
+          0
+        ]
+      },
+      "exclude_only": {
+        "foreground_per_eye": [
+          0,
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          8,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          1,
+          0,
+          0
+        ]
+      },
+      "include_union": {
+        "foreground_per_eye": [
+          81,
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          16,
+          0,
+          32,
+          8,
+          0
+        ],
+        "candidate": [
+          4,
+          4,
+          4,
+          1,
+          8
+        ]
+      },
+      "include_last_128": {
+        "foreground_per_eye": [
+          81,
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          1024,
+          8,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          128,
+          1,
+          8
+        ]
+      },
+      "exclude_last_128": {
+        "foreground_per_eye": [
+          0,
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          1024,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          128,
+          0,
+          0
+        ]
+      },
+      "off_axis": {
+        "foreground_per_eye": [
+          36,
+          36
+        ],
+        "max_abs": 6.92903995513916e-07,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          8,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          1,
+          8
+        ]
+      },
+      "edge_fade": {
+        "foreground_per_eye": [
+          4,
+          12
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          8,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          1,
+          8
+        ]
+      },
+      "edge_unfaded": {
+        "foreground_per_eye": [
+          56,
+          56
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          8,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          1,
+          8
+        ]
+      },
+      "density_zero": {
+        "foreground_per_eye": [
+          0,
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "time_a": {
+        "foreground_per_eye": [
+          1264,
+          1163
+        ],
+        "max_abs": 5.200505256652832e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          1788,
+          0,
+          0,
+          1260,
+          0
+        ],
+        "candidate": [
+          446,
+          446,
+          0,
+          160,
+          1236
+        ]
+      },
+      "time_b": {
+        "foreground_per_eye": [
+          1322,
+          1334
+        ],
+        "max_abs": 3.0994415283203125e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          1788,
+          0,
+          0,
+          1224,
+          0
+        ],
+        "candidate": [
+          446,
+          446,
+          0,
+          157,
+          1200
+        ]
+      },
+      "density": {
+        "foreground_per_eye": [
+          795,
+          772
+        ],
+        "max_abs": 3.0994415283203125e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          1788,
+          0,
+          0,
+          676,
+          0
+        ],
+        "candidate": [
+          446,
+          446,
+          0,
+          87,
+          672
+        ]
+      },
+      "moved_volumes": {
+        "foreground_per_eye": [
+          514,
+          514
+        ],
+        "max_abs": 2.816319465637207e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          1788,
+          0,
+          2156,
+          268,
+          0
+        ],
+        "candidate": [
+          446,
+          446,
+          201,
+          34,
+          268
+        ]
+      },
+      "brightness_cap": {
+        "foreground_per_eye": [
+          117,
+          117
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          16,
+          0,
+          0,
+          16,
+          0
+        ],
+        "candidate": [
+          4,
+          4,
+          0,
+          2,
+          16
+        ]
+      },
+      "texture_st": {
+        "foreground_per_eye": [
+          117,
+          117
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          16,
+          0,
+          0,
+          16,
+          0
+        ],
+        "candidate": [
+          4,
+          4,
+          0,
+          2,
+          16
+        ]
+      },
+      "manager_off": {
+        "foreground_per_eye": [
+          81,
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          8
+        ]
+      },
+      "manager_v2": {
+        "foreground_per_eye": [
+          81,
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          8,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          1,
+          8
+        ]
+      },
+      "light_probe": {
+        "foreground_per_eye": [
+          81,
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          8
+        ]
+      },
+      "point_light": {
+        "foreground_per_eye": [
+          81,
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          8,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          1,
+          8
+        ]
+      },
+      "fog": {
+        "foreground_per_eye": [
+          117,
+          117
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          16,
+          0,
+          0,
+          16,
+          0
+        ],
+        "candidate": [
+          4,
+          4,
+          0,
+          2,
+          16
+        ]
+      },
+      "right_only": {
+        "foreground_per_eye": [
+          0,
+          16
+        ],
+        "max_abs": 1.2814998626708984e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          4,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          1,
+          4
+        ]
+      },
+      "left_only": {
+        "foreground_per_eye": [
+          16,
+          0
+        ],
+        "max_abs": 1.043081283569336e-07,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          4,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          1,
+          4
+        ]
+      },
+      "wrap_seam": {
+        "foreground_per_eye": [
+          16,
+          16
+        ],
+        "max_abs": 2.682209014892578e-07,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          8,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          2,
+          8
+        ]
+      },
+      "wrap_one_excluded": {
+        "foreground_per_eye": [
+          16,
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          8,
+          4,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          2,
+          1,
+          4
+        ]
+      },
+      "asymmetric_eyes": {
+        "foreground_per_eye": [
+          779,
+          835
+        ],
+        "max_abs": 3.4421682357788086e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          1788,
+          0,
+          0,
+          1284,
+          0
+        ],
+        "candidate": [
+          446,
+          446,
+          0,
+          163,
+          1272
+        ]
+      }
+    },
+    "additive_mono_unlit": {
+      "id_zero": {
+        "foreground_per_eye": [
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          0,
+          4
+        ]
+      },
+      "single": {
+        "foreground_per_eye": [
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          8,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          2,
+          0,
+          4
+        ]
+      },
+      "overlap": {
+        "foreground_per_eye": [
+          134
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          4,
+          4,
+          0,
+          0,
+          16
+        ]
+      },
+      "outside_include": {
+        "foreground_per_eye": [
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          4,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "excluded": {
+        "foreground_per_eye": [
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          12,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          3,
+          0,
+          0
+        ]
+      },
+      "exclude_only": {
+        "foreground_per_eye": [
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          4,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "include_union": {
+        "foreground_per_eye": [
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          16,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          4,
+          0,
+          4
+        ]
+      },
+      "include_last_128": {
+        "foreground_per_eye": [
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          512,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          128,
+          0,
+          4
+        ]
+      },
+      "exclude_last_128": {
+        "foreground_per_eye": [
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          512,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          128,
+          0,
+          0
+        ]
+      },
+      "off_axis": {
+        "foreground_per_eye": [
+          30
+        ],
+        "max_abs": 4.6193599700927734e-07,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          0,
+          4
+        ]
+      },
+      "edge_fade": {
+        "foreground_per_eye": [
+          6
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          0,
+          4
+        ]
+      },
+      "edge_unfaded": {
+        "foreground_per_eye": [
+          56
+        ],
+        "max_abs": 5.21540641784668e-07,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          0,
+          4
+        ]
+      },
+      "density_zero": {
+        "foreground_per_eye": [
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "time_a": {
+        "foreground_per_eye": [
+          1187
+        ],
+        "max_abs": 2.905726432800293e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          894,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          223,
+          223,
+          0,
+          0,
+          624
+        ]
+      },
+      "time_b": {
+        "foreground_per_eye": [
+          1331
+        ],
+        "max_abs": 3.680586814880371e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          894,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          223,
+          223,
+          0,
+          0,
+          596
+        ]
+      },
+      "density": {
+        "foreground_per_eye": [
+          791
+        ],
+        "max_abs": 3.680586814880371e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          894,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          223,
+          223,
+          0,
+          0,
+          332
+        ]
+      },
+      "moved_volumes": {
+        "foreground_per_eye": [
+          523
+        ],
+        "max_abs": 3.56137752532959e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          894,
+          0,
+          1078,
+          0,
+          0
+        ],
+        "candidate": [
+          223,
+          223,
+          192,
+          0,
+          132
+        ]
+      },
+      "brightness_cap": {
+        "foreground_per_eye": [
+          117
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          8
+        ]
+      },
+      "texture_st": {
+        "foreground_per_eye": [
+          117
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          8
+        ]
+      }
+    },
+    "additive_mono_lv_fog": {
+      "id_zero": {
+        "foreground_per_eye": [
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          4,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          1,
+          4
+        ]
+      },
+      "single": {
+        "foreground_per_eye": [
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          8,
+          4,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          2,
+          1,
+          4
+        ]
+      },
+      "overlap": {
+        "foreground_per_eye": [
+          134
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          16,
+          0,
+          0,
+          16,
+          0
+        ],
+        "candidate": [
+          4,
+          4,
+          0,
+          4,
+          16
+        ]
+      },
+      "outside_include": {
+        "foreground_per_eye": [
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          4,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "excluded": {
+        "foreground_per_eye": [
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          12,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          3,
+          0,
+          0
+        ]
+      },
+      "exclude_only": {
+        "foreground_per_eye": [
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          4,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "include_union": {
+        "foreground_per_eye": [
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          16,
+          4,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          4,
+          1,
+          4
+        ]
+      },
+      "include_last_128": {
+        "foreground_per_eye": [
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          512,
+          4,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          128,
+          1,
+          4
+        ]
+      },
+      "exclude_last_128": {
+        "foreground_per_eye": [
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          512,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          128,
+          0,
+          0
+        ]
+      },
+      "off_axis": {
+        "foreground_per_eye": [
+          30
+        ],
+        "max_abs": 1.6689300537109375e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          4,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          1,
+          4
+        ]
+      },
+      "edge_fade": {
+        "foreground_per_eye": [
+          6
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          4,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          1,
+          4
+        ]
+      },
+      "edge_unfaded": {
+        "foreground_per_eye": [
+          56
+        ],
+        "max_abs": 2.6226043701171875e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          4,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          1,
+          4
+        ]
+      },
+      "density_zero": {
+        "foreground_per_eye": [
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "time_a": {
+        "foreground_per_eye": [
+          1187
+        ],
+        "max_abs": 1.33514404296875e-05,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          894,
+          0,
+          0,
+          638,
+          0
+        ],
+        "candidate": [
+          223,
+          223,
+          0,
+          156,
+          624
+        ]
+      },
+      "time_b": {
+        "foreground_per_eye": [
+          1331
+        ],
+        "max_abs": 1.33514404296875e-05,
+        "rgba8_different": 2,
+        "max_rgba8_step": 1,
+        "coverage_different": 0,
+        "reference": [
+          894,
+          0,
+          0,
+          598,
+          0
+        ],
+        "candidate": [
+          223,
+          223,
+          0,
+          149,
+          596
+        ]
+      },
+      "density": {
+        "foreground_per_eye": [
+          791
+        ],
+        "max_abs": 1.33514404296875e-05,
+        "rgba8_different": 2,
+        "max_rgba8_step": 1,
+        "coverage_different": 0,
+        "reference": [
+          894,
+          0,
+          0,
+          332,
+          0
+        ],
+        "candidate": [
+          223,
+          223,
+          0,
+          83,
+          332
+        ]
+      },
+      "moved_volumes": {
+        "foreground_per_eye": [
+          523
+        ],
+        "max_abs": 1.2189149856567383e-05,
+        "rgba8_different": 2,
+        "max_rgba8_step": 1,
+        "coverage_different": 0,
+        "reference": [
+          894,
+          0,
+          1078,
+          132,
+          0
+        ],
+        "candidate": [
+          223,
+          223,
+          192,
+          33,
+          132
+        ]
+      },
+      "brightness_cap": {
+        "foreground_per_eye": [
+          117
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          8,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          2,
+          8
+        ]
+      },
+      "texture_st": {
+        "foreground_per_eye": [
+          117
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          8,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          2,
+          8
+        ]
+      },
+      "manager_off": {
+        "foreground_per_eye": [
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          0,
+          4
+        ]
+      },
+      "manager_v2": {
+        "foreground_per_eye": [
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          4,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          1,
+          4
+        ]
+      },
+      "light_probe": {
+        "foreground_per_eye": [
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          0,
+          4
+        ]
+      },
+      "point_light": {
+        "foreground_per_eye": [
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          4,
+          0,
+          0,
+          4,
+          0
+        ],
+        "candidate": [
+          1,
+          1,
+          0,
+          1,
+          4
+        ]
+      },
+      "fog": {
+        "foreground_per_eye": [
+          117
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          8,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          2,
+          8
+        ]
+      }
+    },
+    "additive_spi_unlit": {
+      "id_zero": {
+        "foreground_per_eye": [
+          81,
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          8
+        ]
+      },
+      "single": {
+        "foreground_per_eye": [
+          81,
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          16,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          2,
+          0,
+          8
+        ]
+      },
+      "overlap": {
+        "foreground_per_eye": [
+          134,
+          134
+        ],
+        "max_abs": 3.427267074584961e-07,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          32,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          8,
+          8,
+          0,
+          0,
+          32
+        ]
+      },
+      "outside_include": {
+        "foreground_per_eye": [
+          0,
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          8,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          1,
+          0,
+          0
+        ]
+      },
+      "excluded": {
+        "foreground_per_eye": [
+          0,
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          24,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          3,
+          0,
+          0
+        ]
+      },
+      "exclude_only": {
+        "foreground_per_eye": [
+          0,
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          8,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          1,
+          0,
+          0
+        ]
+      },
+      "include_union": {
+        "foreground_per_eye": [
+          81,
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          16,
+          0,
+          32,
+          0,
+          0
+        ],
+        "candidate": [
+          4,
+          4,
+          4,
+          0,
+          8
+        ]
+      },
+      "include_last_128": {
+        "foreground_per_eye": [
+          81,
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          1024,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          128,
+          0,
+          8
+        ]
+      },
+      "exclude_last_128": {
+        "foreground_per_eye": [
+          0,
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          1024,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          128,
+          0,
+          0
+        ]
+      },
+      "off_axis": {
+        "foreground_per_eye": [
+          36,
+          36
+        ],
+        "max_abs": 9.685754776000977e-07,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          8
+        ]
+      },
+      "edge_fade": {
+        "foreground_per_eye": [
+          4,
+          12
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          8
+        ]
+      },
+      "edge_unfaded": {
+        "foreground_per_eye": [
+          56,
+          56
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          8
+        ]
+      },
+      "density_zero": {
+        "foreground_per_eye": [
+          0,
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "time_a": {
+        "foreground_per_eye": [
+          1264,
+          1163
+        ],
+        "max_abs": 3.993511199951172e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          1788,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          446,
+          446,
+          0,
+          0,
+          1236
+        ]
+      },
+      "time_b": {
+        "foreground_per_eye": [
+          1322,
+          1334
+        ],
+        "max_abs": 3.9637088775634766e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          1788,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          446,
+          446,
+          0,
+          0,
+          1200
+        ]
+      },
+      "density": {
+        "foreground_per_eye": [
+          795,
+          772
+        ],
+        "max_abs": 3.9637088775634766e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          1788,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          446,
+          446,
+          0,
+          0,
+          672
+        ]
+      },
+      "moved_volumes": {
+        "foreground_per_eye": [
+          514,
+          514
+        ],
+        "max_abs": 2.2798776626586914e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          1788,
+          0,
+          2156,
+          0,
+          0
+        ],
+        "candidate": [
+          446,
+          446,
+          201,
+          0,
+          268
+        ]
+      },
+      "brightness_cap": {
+        "foreground_per_eye": [
+          117,
+          117
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          4,
+          4,
+          0,
+          0,
+          16
+        ]
+      },
+      "texture_st": {
+        "foreground_per_eye": [
+          117,
+          117
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          4,
+          4,
+          0,
+          0,
+          16
+        ]
+      },
+      "right_only": {
+        "foreground_per_eye": [
+          0,
+          16
+        ],
+        "max_abs": 9.611248970031738e-07,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          4
+        ]
+      },
+      "left_only": {
+        "foreground_per_eye": [
+          16,
+          0
+        ],
+        "max_abs": 5.960464477539063e-08,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          4
+        ]
+      },
+      "wrap_seam": {
+        "foreground_per_eye": [
+          16,
+          16
+        ],
+        "max_abs": 2.086162567138672e-07,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          8
+        ]
+      },
+      "wrap_one_excluded": {
+        "foreground_per_eye": [
+          16,
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          8,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          2,
+          0,
+          4
+        ]
+      },
+      "asymmetric_eyes": {
+        "foreground_per_eye": [
+          779,
+          835
+        ],
+        "max_abs": 3.293156623840332e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          1788,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          446,
+          446,
+          0,
+          0,
+          1272
+        ]
+      }
+    },
+    "additive_spi_lv_fog": {
+      "id_zero": {
+        "foreground_per_eye": [
+          81,
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          8,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          1,
+          8
+        ]
+      },
+      "single": {
+        "foreground_per_eye": [
+          81,
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          16,
+          8,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          2,
+          1,
+          8
+        ]
+      },
+      "overlap": {
+        "foreground_per_eye": [
+          134,
+          134
+        ],
+        "max_abs": 1.3709068298339844e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          32,
+          0,
+          0,
+          32,
+          0
+        ],
+        "candidate": [
+          8,
+          8,
+          0,
+          4,
+          32
+        ]
+      },
+      "outside_include": {
+        "foreground_per_eye": [
+          0,
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          8,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          1,
+          0,
+          0
+        ]
+      },
+      "excluded": {
+        "foreground_per_eye": [
+          0,
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          24,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          3,
+          0,
+          0
+        ]
+      },
+      "exclude_only": {
+        "foreground_per_eye": [
+          0,
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          8,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          1,
+          0,
+          0
+        ]
+      },
+      "include_union": {
+        "foreground_per_eye": [
+          81,
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          16,
+          0,
+          32,
+          8,
+          0
+        ],
+        "candidate": [
+          4,
+          4,
+          4,
+          1,
+          8
+        ]
+      },
+      "include_last_128": {
+        "foreground_per_eye": [
+          81,
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          1024,
+          8,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          128,
+          1,
+          8
+        ]
+      },
+      "exclude_last_128": {
+        "foreground_per_eye": [
+          0,
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          1024,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          128,
+          0,
+          0
+        ]
+      },
+      "off_axis": {
+        "foreground_per_eye": [
+          36,
+          36
+        ],
+        "max_abs": 3.635883331298828e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          8,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          1,
+          8
+        ]
+      },
+      "edge_fade": {
+        "foreground_per_eye": [
+          4,
+          12
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          8,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          1,
+          8
+        ]
+      },
+      "edge_unfaded": {
+        "foreground_per_eye": [
+          56,
+          56
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          8,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          1,
+          8
+        ]
+      },
+      "density_zero": {
+        "foreground_per_eye": [
+          0,
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "time_a": {
+        "foreground_per_eye": [
+          1264,
+          1163
+        ],
+        "max_abs": 1.4275312423706055e-05,
+        "rgba8_different": 1,
+        "max_rgba8_step": 1,
+        "coverage_different": 0,
+        "reference": [
+          1788,
+          0,
+          0,
+          1260,
+          0
+        ],
+        "candidate": [
+          446,
+          446,
+          0,
+          160,
+          1236
+        ]
+      },
+      "time_b": {
+        "foreground_per_eye": [
+          1322,
+          1334
+        ],
+        "max_abs": 1.424551010131836e-05,
+        "rgba8_different": 1,
+        "max_rgba8_step": 1,
+        "coverage_different": 0,
+        "reference": [
+          1788,
+          0,
+          0,
+          1224,
+          0
+        ],
+        "candidate": [
+          446,
+          446,
+          0,
+          157,
+          1200
+        ]
+      },
+      "density": {
+        "foreground_per_eye": [
+          795,
+          772
+        ],
+        "max_abs": 1.424551010131836e-05,
+        "rgba8_different": 1,
+        "max_rgba8_step": 1,
+        "coverage_different": 0,
+        "reference": [
+          1788,
+          0,
+          0,
+          676,
+          0
+        ],
+        "candidate": [
+          446,
+          446,
+          0,
+          87,
+          672
+        ]
+      },
+      "moved_volumes": {
+        "foreground_per_eye": [
+          514,
+          514
+        ],
+        "max_abs": 9.208917617797852e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          1788,
+          0,
+          2156,
+          268,
+          0
+        ],
+        "candidate": [
+          446,
+          446,
+          201,
+          34,
+          268
+        ]
+      },
+      "brightness_cap": {
+        "foreground_per_eye": [
+          117,
+          117
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          16,
+          0,
+          0,
+          16,
+          0
+        ],
+        "candidate": [
+          4,
+          4,
+          0,
+          2,
+          16
+        ]
+      },
+      "texture_st": {
+        "foreground_per_eye": [
+          117,
+          117
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          16,
+          0,
+          0,
+          16,
+          0
+        ],
+        "candidate": [
+          4,
+          4,
+          0,
+          2,
+          16
+        ]
+      },
+      "manager_off": {
+        "foreground_per_eye": [
+          81,
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          8
+        ]
+      },
+      "manager_v2": {
+        "foreground_per_eye": [
+          81,
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          8,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          1,
+          8
+        ]
+      },
+      "light_probe": {
+        "foreground_per_eye": [
+          81,
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          0,
+          8
+        ]
+      },
+      "point_light": {
+        "foreground_per_eye": [
+          81,
+          81
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          8,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          1,
+          8
+        ]
+      },
+      "fog": {
+        "foreground_per_eye": [
+          117,
+          117
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          16,
+          0,
+          0,
+          16,
+          0
+        ],
+        "candidate": [
+          4,
+          4,
+          0,
+          2,
+          16
+        ]
+      },
+      "right_only": {
+        "foreground_per_eye": [
+          0,
+          16
+        ],
+        "max_abs": 4.500150680541992e-06,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          4,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          1,
+          4
+        ]
+      },
+      "left_only": {
+        "foreground_per_eye": [
+          16,
+          0
+        ],
+        "max_abs": 3.5762786865234375e-07,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          4,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          1,
+          4
+        ]
+      },
+      "wrap_seam": {
+        "foreground_per_eye": [
+          16,
+          16
+        ],
+        "max_abs": 9.5367431640625e-07,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          0,
+          8,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          0,
+          2,
+          8
+        ]
+      },
+      "wrap_one_excluded": {
+        "foreground_per_eye": [
+          16,
+          0
+        ],
+        "max_abs": 0.0,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          8,
+          0,
+          8,
+          4,
+          0
+        ],
+        "candidate": [
+          2,
+          2,
+          2,
+          1,
+          4
+        ]
+      },
+      "asymmetric_eyes": {
+        "foreground_per_eye": [
+          779,
+          835
+        ],
+        "max_abs": 1.3589859008789062e-05,
+        "rgba8_different": 0,
+        "max_rgba8_step": 0,
+        "coverage_different": 0,
+        "reference": [
+          1788,
+          0,
+          0,
+          1284,
+          0
+        ],
+        "candidate": [
+          446,
+          446,
+          0,
+          163,
+          1272
+        ]
+      }
+    }
+  }
+}

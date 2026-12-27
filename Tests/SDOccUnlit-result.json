@@ -1,0 +1,16 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "scope": "Translated HLSL in software GL. No Unity or VRChat runtime.",
+  "sha256": {
+    "Unlit-Normal.shader": "814a6e2c22c40eb4c922fa5f8bbca22892b29d9a67a67c53eaf36de5f98892f3",
+    "Moving.shader": "83c7efd25bd4a926527da0d26c22212f9f2f236d83763eb1108468d1a48bf08d",
+    "OpaqueUnlit.cginc": "c71e47fb6dfd7cca23caae3e6123906cb050708f561b20d9c549731a852a4b89",
+    "Wall.cginc": "548e53bf1e371cf91545d2e07ee0e3a0589a2b0a0f9070245424884e95eebdc8",
+    "Unlit-Color.shader": "6fa653e1fb2f7a1a51ce8af28a5778bbde89af553ce24f6434ce0f7bd4411bda"
+  },
+  "comparisons": 48,
+  "eye_images": 72,
+  "hidden_checks": 16,
+  "max_rgba_error": 0.0,
+  "max_depth_error": 0.0
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teleology 0.8.0  ·  GPU Particle Volumes の描画比較</title>
+<style>
+:root{color-scheme:dark;--edge:#34433e;--dim:#b7c8c1;--lime:#d3f992}
+*{box-sizing:border-box}body{margin:0;background:#101916;color:#ecf2ed;font:15px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1040px,93vw);margin:28px auto 42px}
+header,nav,figcaption,fieldset{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,figcaption{justify-content:space-between}
+small{letter-spacing:.15em;font-weight:650;color:var(--lime)}h1{font:650 clamp(24px,3vw,36px)/1.3 system-ui,sans-serif;margin:10px 0}
+p{color:var(--dim);margin:3px 0 12px}header span,footer{color:var(--dim);font-size:13px}
+nav{border-block:1px solid var(--edge);margin:18px 0 22px;padding:14px 0;justify-content:space-between}
+fieldset{border:0;padding:0;margin:0;gap:4px}button,select{color:inherit;background:#1b2823;cursor:pointer;border:1px solid #526359;border-radius:6px;font:inherit;padding:7px 14px}
+button[aria-pressed=true]{border-color:var(--lime);color:var(--lime);background:#263627}
+section{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:30px;align-items:center}
+figure{margin:0}img{width:100%;aspect-ratio:1;display:block;background:black;border-radius:8px}figcaption{margin-top:8px;color:var(--dim);font-size:13px}
+h2{margin:0 0 4px;font-size:19px}strong{color:var(--lime)}table{width:100%;border-collapse:collapse}td,th{padding:10px 0 10px 4px;border-bottom:1px solid var(--edge);text-align:right}td:first-child,th:first-child{text-align:left;padding-left:0}
+th{font-weight:400;color:var(--dim);font-size:13px}td:last-child{font-weight:650;color:var(--lime)}
+aside{margin:20px 0 14px;border-left:3px solid var(--lime);padding-left:15px}
+aside strong{font-size:24px;display:block}article p{font-size:14px}footer{border-top:1px solid var(--edge);margin-top:22px;padding-top:15px}a{color:var(--lime)}
+@media(max-width:760px){section{grid-template-columns:1fr;gap:18px}main{width:min(92%,540px)}button,select{font-size:14px;padding:6px 10px}nav{justify-content:start}table{font-size:14px}fieldset:first-child{width:100%}}
+</style>
+<main>
+<header><small>TELEOLOGY　/　0.8.0</small><span>Unity 6　·　PC　·　Single Pass Instanced</span></header>
+<h1>GPU Particle Volumes の描画比較</h1>
+<p>公式の粒子データで、粒子の見え方と両眼の処理回数を確認できます。</p>
+<nav>
+<fieldset aria-label="パーティクル"><button data-effect="1" aria-pressed="true">Glowing Particles</button><button data-effect="0" aria-pressed="false">Dust</button></fieldset>
+<select aria-label="テスト条件"><option>標準設定</option><option>9.5 秒後</option><option>照明をオフ</option><option>手前に除外領域を追加</option></select>
+<fieldset aria-label="表示する目"><button data-eye="0" aria-pressed="true">左眼</button><button data-eye="1" aria-pressed="false">右眼</button></fieldset>
+</nav>
+<section>
+<figure><img width="512" alt="各条件のテスト描画" src="FIRST_FRAME"><figcaption><span id="caption">Glowing Particles　/　左眼</span><span>512 × 512 px</span></figcaption></figure>
+<article><h2>両眼合計の処理回数</h2>
+<p>選択した条件で、変換前と変換後の描画を比較します。</p>
+<table><thead><tr><th>1 回の描画あたり</th><th>公式 1.1.0</th><th>Teleology</th></tr></thead>
+<tbody><tr><td>頂点シェーダー起動</td><td>—</td><td>—</td></tr>
+<tr><td>領域の内外判定</td><td>—</td><td>—</td></tr>
+<tr><td>VRCLV アトラス読み取り</td><td>—</td><td>—</td></tr>
+<tr><td>ジオメトリシェーダー起動</td><td>—</td><td>—</td></tr></tbody></table>
+<aside><strong id="metric">画像を確認中</strong><span id="note">HTML を保存し、ブラウザーで開いてください。</span></aside>
+<p>この 8 組はすべて、左右それぞれで公式版と変換版の RGB 出力が一致しました。同じ画像を 1 枚だけ表示しています。見やすさのため、表示時にガンマ 2.2 を適用しています。</p>
+<p>別の合成テスト 192 組では 9 画素で最大 1 階調の差がありました。結果の詳細は ZIP 内の Tests/RESULTS.md にあります。</p></article>
+</section>
+<footer>
+GPU Particle Volumes by <a href="https://github.com/REDSIM/GPUParticleVolumes">RED_SIM</a>　/　Teleology 独自の変換結果<br>
+公式配布のメッシュ、材質設定、未圧縮のテクスチャを使用。視点を中心に表示領域を配置し、テスト用照明を使用しました。公式版の粒子番号 0 は計算が未定義なので別に検査し、この比較では 1〜9,999 番を使用しています。
+Mesa llvmpipe による変換後のシェーダーの比較です。Unity・VRChat 実機の速度や GPU 時間を示す数値ではありません。
+</footer>
+</main>
+<script>
+const shots=FRAME_DATA;
+const $=s=>document.querySelector(s), fmt=x=>x.toLocaleString('ja-JP');
+let effect=1,eye=0;
+function show(){
+ const sample=shots[effect*8+2*$('select').selectedIndex+eye];
+ $('img').src=sample.pic;
+ $('#caption').textContent=sample.name+'　/　'+(eye?'右眼':'左眼');
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.eye!=null?+b.dataset.eye===eye:+b.dataset.effect===effect)));
+ const a=sample.ref,b=sample.trial;
+ ['vs','matrix_tests','atlas_samples','gs'].forEach((key,i)=>{
+ const cells=document.querySelectorAll('tbody tr')[i].cells;cells[1].textContent=fmt(a[key]);cells[2].textContent=fmt(b[key]);});
+ $('#metric').textContent=a.atlas_samples?'読み取り '+((1-b.atlas_samples/a.atlas_samples)*100).toFixed(1)+'% 減':'VRCLV 読み取りなし';
+ $('#note').textContent=a.atlas_samples?'この条件での VRCLV アトラス参照回数の変化です。':'照明がオフのときも粒子の移動と内外判定を共有します。';
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.eye!=null)eye=+b.dataset.eye;else effect=+b.dataset.effect;show()});
+$('select').onchange=show;show();
+</script>
+</html>

@@ -1,0 +1,3192 @@
+{
+  "status": "pass",
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "scope": "HLSL translated to software GL with logical fetch counters. No timing or Unity run.",
+  "shader_sha256": "12509ee3cdb7296177a2786dcc61341e68531212812ab8cb83263e9abf697830",
+  "linked_programs": 16,
+  "compiled_stages": 48,
+  "stereo_draws": 208,
+  "stereo_comparisons": 182,
+  "compared_pixels": 13418496,
+  "mismatched_pixels": 0,
+  "unlit_totals": {
+    "pair": {
+      "vs_calls": 216,
+      "row_fetches": 184,
+      "gs_calls": 216,
+      "active_packets": 88,
+      "face_fetches": 2674,
+      "left_vertices": 1836,
+      "right_vertices": 2124,
+      "depth_fetches": 32,
+      "triangles": 1320
+    },
+    "separate": {
+      "vs_calls": 216,
+      "row_fetches": 360,
+      "gs_calls": 216,
+      "active_packets": 144,
+      "face_fetches": 4620,
+      "left_vertices": 1836,
+      "right_vertices": 2124,
+      "depth_fetches": 48,
+      "triangles": 1320
+    }
+  },
+  "unlit_cases": {
+    "table_texture_separate": {
+      "both": {
+        "vs_calls": 2,
+        "row_fetches": 6,
+        "gs_calls": 2,
+        "active_packets": 2,
+        "face_fetches": 96,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          792,
+          792
+        ]
+      },
+      "tail": {
+        "vs_calls": 12,
+        "row_fetches": 36,
+        "gs_calls": 12,
+        "active_packets": 12,
+        "face_fetches": 520,
+        "left_vertices": 195,
+        "right_vertices": 195,
+        "depth_fetches": 0,
+        "triangles": 130,
+        "pixels_per_eye": [
+          870,
+          870
+        ]
+      },
+      "edge_left": {
+        "vs_calls": 2,
+        "row_fetches": 6,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 4,
+        "left_vertices": 3,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          3,
+          0
+        ]
+      },
+      "edge_right": {
+        "vs_calls": 2,
+        "row_fetches": 6,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 4,
+        "left_vertices": 0,
+        "right_vertices": 3,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          0,
+          178
+        ]
+      },
+      "behind": {
+        "vs_calls": 2,
+        "row_fetches": 6,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall": {
+        "vs_calls": 2,
+        "row_fetches": 6,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall_edge": {
+        "vs_calls": 2,
+        "row_fetches": 6,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 48,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "probe": {
+        "vs_calls": 2,
+        "row_fetches": 6,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 8,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "probe_edge": {
+        "vs_calls": 2,
+        "row_fetches": 6,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 48,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 4,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "mirror": {
+        "vs_calls": 2,
+        "row_fetches": 6,
+        "gs_calls": 2,
+        "active_packets": 2,
+        "face_fetches": 96,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          36,
+          36
+        ]
+      },
+      "near": {
+        "vs_calls": 2,
+        "row_fetches": 6,
+        "gs_calls": 2,
+        "active_packets": 2,
+        "face_fetches": 96,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          16891,
+          17979
+        ]
+      },
+      "wall_crossing": {
+        "vs_calls": 2,
+        "row_fetches": 6,
+        "gs_calls": 2,
+        "active_packets": 2,
+        "face_fetches": 96,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          180,
+          180
+        ]
+      },
+      "mixed": {
+        "vs_calls": 20,
+        "row_fetches": 60,
+        "gs_calls": 20,
+        "active_packets": 12,
+        "face_fetches": 312,
+        "left_vertices": 117,
+        "right_vertices": 117,
+        "depth_fetches": 0,
+        "triangles": 78,
+        "pixels_per_eye": [
+          1734,
+          2024
+        ]
+      }
+    },
+    "table_texture_pair": {
+      "both": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 48,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          792,
+          792
+        ]
+      },
+      "tail": {
+        "vs_calls": 12,
+        "row_fetches": 18,
+        "gs_calls": 12,
+        "active_packets": 6,
+        "face_fetches": 260,
+        "left_vertices": 195,
+        "right_vertices": 195,
+        "depth_fetches": 0,
+        "triangles": 130,
+        "pixels_per_eye": [
+          870,
+          870
+        ]
+      },
+      "edge_left": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 4,
+        "left_vertices": 3,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          3,
+          0
+        ]
+      },
+      "edge_right": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 4,
+        "left_vertices": 0,
+        "right_vertices": 3,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          0,
+          178
+        ]
+      },
+      "behind": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall_edge": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 48,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "probe": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 4,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "probe_edge": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 48,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 4,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "mirror": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 48,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          36,
+          36
+        ]
+      },
+      "near": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 48,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          16891,
+          17979
+        ]
+      },
+      "wall_crossing": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 48,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          180,
+          180
+        ]
+      },
+      "mixed": {
+        "vs_calls": 20,
+        "row_fetches": 30,
+        "gs_calls": 20,
+        "active_packets": 8,
+        "face_fetches": 208,
+        "left_vertices": 117,
+        "right_vertices": 117,
+        "depth_fetches": 0,
+        "triangles": 78,
+        "pixels_per_eye": [
+          1734,
+          2024
+        ]
+      }
+    },
+    "table_solid_separate": {
+      "both": {
+        "vs_calls": 2,
+        "row_fetches": 8,
+        "gs_calls": 2,
+        "active_packets": 2,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          792,
+          792
+        ]
+      },
+      "tail": {
+        "vs_calls": 12,
+        "row_fetches": 48,
+        "gs_calls": 12,
+        "active_packets": 12,
+        "face_fetches": 390,
+        "left_vertices": 195,
+        "right_vertices": 195,
+        "depth_fetches": 0,
+        "triangles": 130,
+        "pixels_per_eye": [
+          870,
+          870
+        ]
+      },
+      "edge_left": {
+        "vs_calls": 2,
+        "row_fetches": 7,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 3,
+        "left_vertices": 3,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          3,
+          0
+        ]
+      },
+      "edge_right": {
+        "vs_calls": 2,
+        "row_fetches": 7,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 3,
+        "left_vertices": 0,
+        "right_vertices": 3,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          0,
+          178
+        ]
+      },
+      "behind": {
+        "vs_calls": 2,
+        "row_fetches": 6,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall": {
+        "vs_calls": 2,
+        "row_fetches": 6,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall_edge": {
+        "vs_calls": 2,
+        "row_fetches": 7,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 36,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "probe": {
+        "vs_calls": 2,
+        "row_fetches": 6,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 8,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "probe_edge": {
+        "vs_calls": 2,
+        "row_fetches": 7,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 36,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 4,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "mirror": {
+        "vs_calls": 2,
+        "row_fetches": 8,
+        "gs_calls": 2,
+        "active_packets": 2,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          36,
+          36
+        ]
+      },
+      "near": {
+        "vs_calls": 2,
+        "row_fetches": 8,
+        "gs_calls": 2,
+        "active_packets": 2,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          16891,
+          17979
+        ]
+      },
+      "wall_crossing": {
+        "vs_calls": 2,
+        "row_fetches": 8,
+        "gs_calls": 2,
+        "active_packets": 2,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          180,
+          180
+        ]
+      },
+      "mixed": {
+        "vs_calls": 20,
+        "row_fetches": 72,
+        "gs_calls": 20,
+        "active_packets": 12,
+        "face_fetches": 234,
+        "left_vertices": 117,
+        "right_vertices": 117,
+        "depth_fetches": 0,
+        "triangles": 78,
+        "pixels_per_eye": [
+          1734,
+          2024
+        ]
+      }
+    },
+    "table_solid_pair": {
+      "both": {
+        "vs_calls": 2,
+        "row_fetches": 4,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 36,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          792,
+          792
+        ]
+      },
+      "tail": {
+        "vs_calls": 12,
+        "row_fetches": 24,
+        "gs_calls": 12,
+        "active_packets": 6,
+        "face_fetches": 195,
+        "left_vertices": 195,
+        "right_vertices": 195,
+        "depth_fetches": 0,
+        "triangles": 130,
+        "pixels_per_eye": [
+          870,
+          870
+        ]
+      },
+      "edge_left": {
+        "vs_calls": 2,
+        "row_fetches": 4,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 3,
+        "left_vertices": 3,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          3,
+          0
+        ]
+      },
+      "edge_right": {
+        "vs_calls": 2,
+        "row_fetches": 4,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 3,
+        "left_vertices": 0,
+        "right_vertices": 3,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          0,
+          178
+        ]
+      },
+      "behind": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall_edge": {
+        "vs_calls": 2,
+        "row_fetches": 4,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 36,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "probe": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 4,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "probe_edge": {
+        "vs_calls": 2,
+        "row_fetches": 4,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 36,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 4,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "mirror": {
+        "vs_calls": 2,
+        "row_fetches": 4,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 36,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          36,
+          36
+        ]
+      },
+      "near": {
+        "vs_calls": 2,
+        "row_fetches": 4,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 36,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          16891,
+          17979
+        ]
+      },
+      "wall_crossing": {
+        "vs_calls": 2,
+        "row_fetches": 4,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 36,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          180,
+          180
+        ]
+      },
+      "mixed": {
+        "vs_calls": 20,
+        "row_fetches": 38,
+        "gs_calls": 20,
+        "active_packets": 8,
+        "face_fetches": 156,
+        "left_vertices": 117,
+        "right_vertices": 117,
+        "depth_fetches": 0,
+        "triangles": 78,
+        "pixels_per_eye": [
+          1734,
+          2024
+        ]
+      }
+    },
+    "local_texture_separate": {
+      "both": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 2,
+        "face_fetches": 96,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          792,
+          792
+        ]
+      },
+      "tail": {
+        "vs_calls": 12,
+        "row_fetches": 0,
+        "gs_calls": 12,
+        "active_packets": 12,
+        "face_fetches": 520,
+        "left_vertices": 195,
+        "right_vertices": 195,
+        "depth_fetches": 0,
+        "triangles": 130,
+        "pixels_per_eye": [
+          870,
+          870
+        ]
+      },
+      "edge_left": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 4,
+        "left_vertices": 3,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          3,
+          0
+        ]
+      },
+      "edge_right": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 4,
+        "left_vertices": 0,
+        "right_vertices": 3,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          0,
+          178
+        ]
+      },
+      "behind": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall_edge": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 48,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "probe": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 8,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "probe_edge": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 48,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 4,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "mirror": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 2,
+        "face_fetches": 96,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          36,
+          36
+        ]
+      },
+      "near": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 2,
+        "face_fetches": 96,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          16891,
+          17979
+        ]
+      },
+      "wall_crossing": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 2,
+        "face_fetches": 96,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          180,
+          180
+        ]
+      },
+      "mixed": {
+        "vs_calls": 20,
+        "row_fetches": 0,
+        "gs_calls": 20,
+        "active_packets": 12,
+        "face_fetches": 312,
+        "left_vertices": 117,
+        "right_vertices": 117,
+        "depth_fetches": 0,
+        "triangles": 78,
+        "pixels_per_eye": [
+          1734,
+          2024
+        ]
+      }
+    },
+    "local_texture_pair": {
+      "both": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 48,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          792,
+          792
+        ]
+      },
+      "tail": {
+        "vs_calls": 12,
+        "row_fetches": 0,
+        "gs_calls": 12,
+        "active_packets": 6,
+        "face_fetches": 260,
+        "left_vertices": 195,
+        "right_vertices": 195,
+        "depth_fetches": 0,
+        "triangles": 130,
+        "pixels_per_eye": [
+          870,
+          870
+        ]
+      },
+      "edge_left": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 4,
+        "left_vertices": 3,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          3,
+          0
+        ]
+      },
+      "edge_right": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 4,
+        "left_vertices": 0,
+        "right_vertices": 3,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          0,
+          178
+        ]
+      },
+      "behind": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall_edge": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 48,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "probe": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 4,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "probe_edge": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 48,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 4,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "mirror": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 48,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          36,
+          36
+        ]
+      },
+      "near": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 48,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          16891,
+          17979
+        ]
+      },
+      "wall_crossing": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 48,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          180,
+          180
+        ]
+      },
+      "mixed": {
+        "vs_calls": 20,
+        "row_fetches": 0,
+        "gs_calls": 20,
+        "active_packets": 8,
+        "face_fetches": 208,
+        "left_vertices": 117,
+        "right_vertices": 117,
+        "depth_fetches": 0,
+        "triangles": 78,
+        "pixels_per_eye": [
+          1734,
+          2024
+        ]
+      }
+    },
+    "local_solid_separate": {
+      "both": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 2,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          792,
+          792
+        ]
+      },
+      "tail": {
+        "vs_calls": 12,
+        "row_fetches": 0,
+        "gs_calls": 12,
+        "active_packets": 12,
+        "face_fetches": 390,
+        "left_vertices": 195,
+        "right_vertices": 195,
+        "depth_fetches": 0,
+        "triangles": 130,
+        "pixels_per_eye": [
+          870,
+          870
+        ]
+      },
+      "edge_left": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 3,
+        "left_vertices": 3,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          3,
+          0
+        ]
+      },
+      "edge_right": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 3,
+        "left_vertices": 0,
+        "right_vertices": 3,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          0,
+          178
+        ]
+      },
+      "behind": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall_edge": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 36,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "probe": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 8,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "probe_edge": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 36,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 4,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "mirror": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 2,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          36,
+          36
+        ]
+      },
+      "near": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 2,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          16891,
+          17979
+        ]
+      },
+      "wall_crossing": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 2,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          180,
+          180
+        ]
+      },
+      "mixed": {
+        "vs_calls": 20,
+        "row_fetches": 0,
+        "gs_calls": 20,
+        "active_packets": 12,
+        "face_fetches": 234,
+        "left_vertices": 117,
+        "right_vertices": 117,
+        "depth_fetches": 0,
+        "triangles": 78,
+        "pixels_per_eye": [
+          1734,
+          2024
+        ]
+      }
+    },
+    "local_solid_pair": {
+      "both": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 36,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          792,
+          792
+        ]
+      },
+      "tail": {
+        "vs_calls": 12,
+        "row_fetches": 0,
+        "gs_calls": 12,
+        "active_packets": 6,
+        "face_fetches": 195,
+        "left_vertices": 195,
+        "right_vertices": 195,
+        "depth_fetches": 0,
+        "triangles": 130,
+        "pixels_per_eye": [
+          870,
+          870
+        ]
+      },
+      "edge_left": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 3,
+        "left_vertices": 3,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          3,
+          0
+        ]
+      },
+      "edge_right": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 3,
+        "left_vertices": 0,
+        "right_vertices": 3,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          0,
+          178
+        ]
+      },
+      "behind": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall_edge": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 36,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "probe": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 4,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "probe_edge": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 36,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 4,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "mirror": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 36,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          36,
+          36
+        ]
+      },
+      "near": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 36,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          16891,
+          17979
+        ]
+      },
+      "wall_crossing": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 36,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          180,
+          180
+        ]
+      },
+      "mixed": {
+        "vs_calls": 20,
+        "row_fetches": 0,
+        "gs_calls": 20,
+        "active_packets": 8,
+        "face_fetches": 156,
+        "left_vertices": 117,
+        "right_vertices": 117,
+        "depth_fetches": 0,
+        "triangles": 78,
+        "pixels_per_eye": [
+          1734,
+          2024
+        ]
+      }
+    }
+  },
+  "lit_fog_pair": {
+    "table_texture_pixel": {
+      "both": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          792,
+          792
+        ]
+      },
+      "tail": {
+        "vs_calls": 12,
+        "row_fetches": 18,
+        "gs_calls": 12,
+        "active_packets": 6,
+        "face_fetches": 390,
+        "left_vertices": 195,
+        "right_vertices": 195,
+        "depth_fetches": 0,
+        "triangles": 130,
+        "pixels_per_eye": [
+          870,
+          870
+        ]
+      },
+      "edge_left": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 6,
+        "left_vertices": 3,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          3,
+          0
+        ]
+      },
+      "edge_right": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 6,
+        "left_vertices": 0,
+        "right_vertices": 3,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          0,
+          178
+        ]
+      },
+      "behind": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall_edge": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "probe": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 4,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "probe_edge": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 4,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "mirror": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          36,
+          36
+        ]
+      },
+      "near": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          16891,
+          17979
+        ]
+      },
+      "wall_crossing": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          180,
+          180
+        ]
+      },
+      "mixed": {
+        "vs_calls": 20,
+        "row_fetches": 30,
+        "gs_calls": 20,
+        "active_packets": 8,
+        "face_fetches": 312,
+        "left_vertices": 117,
+        "right_vertices": 117,
+        "depth_fetches": 0,
+        "triangles": 78,
+        "pixels_per_eye": [
+          1734,
+          2024
+        ]
+      }
+    },
+    "table_texture_vertex": {
+      "both": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          792,
+          792
+        ]
+      },
+      "tail": {
+        "vs_calls": 12,
+        "row_fetches": 18,
+        "gs_calls": 12,
+        "active_packets": 6,
+        "face_fetches": 390,
+        "left_vertices": 195,
+        "right_vertices": 195,
+        "depth_fetches": 0,
+        "triangles": 130,
+        "pixels_per_eye": [
+          870,
+          870
+        ]
+      },
+      "edge_left": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 6,
+        "left_vertices": 3,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          3,
+          0
+        ]
+      },
+      "edge_right": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 6,
+        "left_vertices": 0,
+        "right_vertices": 3,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          0,
+          178
+        ]
+      },
+      "behind": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall_edge": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "probe": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 4,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "probe_edge": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 4,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "mirror": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          36,
+          36
+        ]
+      },
+      "near": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          16891,
+          17979
+        ]
+      },
+      "wall_crossing": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          180,
+          180
+        ]
+      },
+      "mixed": {
+        "vs_calls": 20,
+        "row_fetches": 30,
+        "gs_calls": 20,
+        "active_packets": 8,
+        "face_fetches": 312,
+        "left_vertices": 117,
+        "right_vertices": 117,
+        "depth_fetches": 0,
+        "triangles": 78,
+        "pixels_per_eye": [
+          1734,
+          2024
+        ]
+      }
+    },
+    "table_texture_specular_reference": {
+      "both": {
+        "vs_calls": 2,
+        "row_fetches": 6,
+        "gs_calls": 2,
+        "active_packets": 2,
+        "face_fetches": 144,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          792,
+          792
+        ]
+      },
+      "tail": {
+        "vs_calls": 12,
+        "row_fetches": 36,
+        "gs_calls": 12,
+        "active_packets": 12,
+        "face_fetches": 780,
+        "left_vertices": 195,
+        "right_vertices": 195,
+        "depth_fetches": 0,
+        "triangles": 130,
+        "pixels_per_eye": [
+          870,
+          870
+        ]
+      },
+      "edge_left": {
+        "vs_calls": 2,
+        "row_fetches": 6,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 6,
+        "left_vertices": 3,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          3,
+          0
+        ]
+      },
+      "edge_right": {
+        "vs_calls": 2,
+        "row_fetches": 6,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 6,
+        "left_vertices": 0,
+        "right_vertices": 3,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          0,
+          178
+        ]
+      },
+      "behind": {
+        "vs_calls": 2,
+        "row_fetches": 6,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall": {
+        "vs_calls": 2,
+        "row_fetches": 6,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall_edge": {
+        "vs_calls": 2,
+        "row_fetches": 6,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "probe": {
+        "vs_calls": 2,
+        "row_fetches": 6,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 8,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "probe_edge": {
+        "vs_calls": 2,
+        "row_fetches": 6,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 4,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "mirror": {
+        "vs_calls": 2,
+        "row_fetches": 6,
+        "gs_calls": 2,
+        "active_packets": 2,
+        "face_fetches": 144,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          36,
+          36
+        ]
+      },
+      "near": {
+        "vs_calls": 2,
+        "row_fetches": 6,
+        "gs_calls": 2,
+        "active_packets": 2,
+        "face_fetches": 144,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          16891,
+          17979
+        ]
+      },
+      "wall_crossing": {
+        "vs_calls": 2,
+        "row_fetches": 6,
+        "gs_calls": 2,
+        "active_packets": 2,
+        "face_fetches": 144,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          180,
+          180
+        ]
+      },
+      "mixed": {
+        "vs_calls": 20,
+        "row_fetches": 60,
+        "gs_calls": 20,
+        "active_packets": 12,
+        "face_fetches": 468,
+        "left_vertices": 117,
+        "right_vertices": 117,
+        "depth_fetches": 0,
+        "triangles": 78,
+        "pixels_per_eye": [
+          1734,
+          2024
+        ]
+      }
+    },
+    "table_texture_specular": {
+      "both": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          792,
+          792
+        ]
+      },
+      "tail": {
+        "vs_calls": 12,
+        "row_fetches": 18,
+        "gs_calls": 12,
+        "active_packets": 6,
+        "face_fetches": 390,
+        "left_vertices": 195,
+        "right_vertices": 195,
+        "depth_fetches": 0,
+        "triangles": 130,
+        "pixels_per_eye": [
+          870,
+          870
+        ]
+      },
+      "edge_left": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 6,
+        "left_vertices": 3,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          3,
+          0
+        ]
+      },
+      "edge_right": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 6,
+        "left_vertices": 0,
+        "right_vertices": 3,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          0,
+          178
+        ]
+      },
+      "behind": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall_edge": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "probe": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 4,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "probe_edge": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 4,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "mirror": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          36,
+          36
+        ]
+      },
+      "near": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          16891,
+          17979
+        ]
+      },
+      "wall_crossing": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          180,
+          180
+        ]
+      },
+      "mixed": {
+        "vs_calls": 20,
+        "row_fetches": 30,
+        "gs_calls": 20,
+        "active_packets": 8,
+        "face_fetches": 312,
+        "left_vertices": 117,
+        "right_vertices": 117,
+        "depth_fetches": 0,
+        "triangles": 78,
+        "pixels_per_eye": [
+          1734,
+          2024
+        ]
+      }
+    },
+    "local_solid_pixel": {
+      "both": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          792,
+          792
+        ]
+      },
+      "tail": {
+        "vs_calls": 12,
+        "row_fetches": 0,
+        "gs_calls": 12,
+        "active_packets": 6,
+        "face_fetches": 390,
+        "left_vertices": 195,
+        "right_vertices": 195,
+        "depth_fetches": 0,
+        "triangles": 130,
+        "pixels_per_eye": [
+          870,
+          870
+        ]
+      },
+      "edge_left": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 6,
+        "left_vertices": 3,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          3,
+          0
+        ]
+      },
+      "edge_right": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 6,
+        "left_vertices": 0,
+        "right_vertices": 3,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          0,
+          178
+        ]
+      },
+      "behind": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall_edge": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "probe": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 4,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "probe_edge": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 4,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "mirror": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          36,
+          36
+        ]
+      },
+      "near": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          16891,
+          17979
+        ]
+      },
+      "wall_crossing": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          180,
+          180
+        ]
+      },
+      "mixed": {
+        "vs_calls": 20,
+        "row_fetches": 0,
+        "gs_calls": 20,
+        "active_packets": 8,
+        "face_fetches": 312,
+        "left_vertices": 117,
+        "right_vertices": 117,
+        "depth_fetches": 0,
+        "triangles": 78,
+        "pixels_per_eye": [
+          1734,
+          2024
+        ]
+      }
+    },
+    "local_solid_vertex": {
+      "both": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          792,
+          792
+        ]
+      },
+      "tail": {
+        "vs_calls": 12,
+        "row_fetches": 0,
+        "gs_calls": 12,
+        "active_packets": 6,
+        "face_fetches": 390,
+        "left_vertices": 195,
+        "right_vertices": 195,
+        "depth_fetches": 0,
+        "triangles": 130,
+        "pixels_per_eye": [
+          870,
+          870
+        ]
+      },
+      "edge_left": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 6,
+        "left_vertices": 3,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          3,
+          0
+        ]
+      },
+      "edge_right": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 6,
+        "left_vertices": 0,
+        "right_vertices": 3,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          0,
+          178
+        ]
+      },
+      "behind": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall_edge": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "probe": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 4,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "probe_edge": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 4,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "mirror": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          36,
+          36
+        ]
+      },
+      "near": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          16891,
+          17979
+        ]
+      },
+      "wall_crossing": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          180,
+          180
+        ]
+      },
+      "mixed": {
+        "vs_calls": 20,
+        "row_fetches": 0,
+        "gs_calls": 20,
+        "active_packets": 8,
+        "face_fetches": 312,
+        "left_vertices": 117,
+        "right_vertices": 117,
+        "depth_fetches": 0,
+        "triangles": 78,
+        "pixels_per_eye": [
+          1734,
+          2024
+        ]
+      }
+    },
+    "local_solid_specular_reference": {
+      "both": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 2,
+        "face_fetches": 144,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          792,
+          792
+        ]
+      },
+      "tail": {
+        "vs_calls": 12,
+        "row_fetches": 0,
+        "gs_calls": 12,
+        "active_packets": 12,
+        "face_fetches": 780,
+        "left_vertices": 195,
+        "right_vertices": 195,
+        "depth_fetches": 0,
+        "triangles": 130,
+        "pixels_per_eye": [
+          870,
+          870
+        ]
+      },
+      "edge_left": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 6,
+        "left_vertices": 3,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          3,
+          0
+        ]
+      },
+      "edge_right": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 6,
+        "left_vertices": 0,
+        "right_vertices": 3,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          0,
+          178
+        ]
+      },
+      "behind": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall_edge": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "probe": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 8,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "probe_edge": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 4,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "mirror": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 2,
+        "face_fetches": 144,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          36,
+          36
+        ]
+      },
+      "near": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 2,
+        "face_fetches": 144,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          16891,
+          17979
+        ]
+      },
+      "wall_crossing": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 2,
+        "face_fetches": 144,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          180,
+          180
+        ]
+      },
+      "mixed": {
+        "vs_calls": 20,
+        "row_fetches": 0,
+        "gs_calls": 20,
+        "active_packets": 12,
+        "face_fetches": 468,
+        "left_vertices": 117,
+        "right_vertices": 117,
+        "depth_fetches": 0,
+        "triangles": 78,
+        "pixels_per_eye": [
+          1734,
+          2024
+        ]
+      }
+    },
+    "local_solid_specular": {
+      "both": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          792,
+          792
+        ]
+      },
+      "tail": {
+        "vs_calls": 12,
+        "row_fetches": 0,
+        "gs_calls": 12,
+        "active_packets": 6,
+        "face_fetches": 390,
+        "left_vertices": 195,
+        "right_vertices": 195,
+        "depth_fetches": 0,
+        "triangles": 130,
+        "pixels_per_eye": [
+          870,
+          870
+        ]
+      },
+      "edge_left": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 6,
+        "left_vertices": 3,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          3,
+          0
+        ]
+      },
+      "edge_right": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 6,
+        "left_vertices": 0,
+        "right_vertices": 3,
+        "depth_fetches": 0,
+        "triangles": 1,
+        "pixels_per_eye": [
+          0,
+          178
+        ]
+      },
+      "behind": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "wall_edge": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "probe": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 4,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "probe_edge": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 4,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "mirror": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          36,
+          36
+        ]
+      },
+      "near": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          16891,
+          17979
+        ]
+      },
+      "wall_crossing": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 72,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          180,
+          180
+        ]
+      },
+      "mixed": {
+        "vs_calls": 20,
+        "row_fetches": 0,
+        "gs_calls": 20,
+        "active_packets": 8,
+        "face_fetches": 312,
+        "left_vertices": 117,
+        "right_vertices": 117,
+        "depth_fetches": 0,
+        "triangles": 78,
+        "pixels_per_eye": [
+          1734,
+          2024
+        ]
+      }
+    }
+  }
+}

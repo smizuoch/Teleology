@@ -1,0 +1,1 @@
+PASS  inscribed triangles 9983, certified boxes 6340, rejected 3643, independent rays 405760, escaped 0

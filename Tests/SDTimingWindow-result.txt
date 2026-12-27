@@ -1,0 +1,1 @@
+PASS 33 lifecycle and session checks using mock Editor/Unity APIs. No Unity or VRChat execution.

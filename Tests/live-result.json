@@ -1,0 +1,1 @@
+{"renderer": "llvmpipe (LLVM 19.1.7, 256 bits)", "stages": 8, "joint_occlusion": true, "individual_wall_only": false, "coverage": [2000, 480, 120, 24], "corner_ray_checks": 57792, "false_depth_proofs": 0, "hole_preserved": true, "stale_nonce_rejected": true, "interrupted_pass_rejected": true}

@@ -1,0 +1,13 @@
+{
+  "pass_stage_counts": {
+    "Moving": 26,
+    "Resident": 26,
+    "Expansion": 240,
+    "Draw": 10,
+    "LightVolumeReference": 4
+  },
+  "stages": 306,
+  "warnings": [
+    "attribute does not apply to a loop"
+  ]
+}

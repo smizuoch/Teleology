@@ -1,0 +1,49 @@
+Screen Skip の呼び出し回数　0.12.0 修正版と過去の比較
+==========================================
+
+測定対象
+  ReadbackTests.cs は配布用 TeleologyVisibility.cs.txt 本体を .NET 8 で実行します。
+  カメラ、GPU、時刻はモックです。Unity、Udon VM、実機の処理時間や FPS は測定していません。
+  画面カメラを同じ位置・向きに固定し、90 Hz で 900 フレーム分の PostLateUpdate を呼びます。
+  時刻は i / 90 秒（i = 0 ～ 899）。要求したフレームの PostLateUpdate 直後に正常な
+  GPU 完了イベントを 1 回返します。判定結果の適用は次の PostLateUpdate です。
+  Live Depth を有効にし、1 要求につき階層深度の 4 回と判定用の 1 回、合計 5 回の Blit を数えます。
+  対象は 22 と 30 の 2 レイヤーです。hidden はレイヤー 22 だけが完全に遮蔽される想定、
+  clear はどちらも遮蔽されない想定です。off は GameObject を止めずに enableExperimental を
+  false にした場合です。いずれも 900 回のフレームイベントを入力します。
+
+結果
+  0.12.0 修正版の実行記録は TeleologyChecks.txt です。0.5.0 と比べ、既存の各列は同じでした。
+  眼の位置を eye_queries、回転を eye_rotations、レイヤー別の距離の取得を layer_distances として分けました。
+  vr_hidden で回転の確認が 1,798 回、距離の確認が 1 回増えます。desktop_hidden では距離の確認が 1 回、
+  off と vr_clear では追加の取得は 0 回です。動的に変更される壁レイヤーの描画距離には対応していません。
+
+過去の比較
+  readback-call-counts.csv に 0.4.0 と 0.5.0 の全 8 組を記録しています。API 呼び出しの回数です。
+  VR で 1 レイヤー遮蔽時の読み戻し 113 → 1、Blit 565 → 5、カメラのマスク書込 225 → 1。
+  VR で遮蔽なしのマスク読取 900 → 1、左右の目の合計読取 2,024 → 2。
+  desktop_hidden では新バージョンの左右の目の読取は 0 です。
+  遮蔽が有効な VR では 900 回すべてで両眼とカメラの範囲を検査し続けます。
+  最も負荷が下がる静止条件での結果で、移動、回転、GPU の応答遅延がある場合は回数が変わります。
+  validity_checks は Utilities.IsValid の呼び出しです。time_reads は realtimeSinceStartup です。
+  これらの数値には Udon の命令実行、分岐、メソッド呼び出し、イベント配送の所要時間は含まれません。
+
+再現手順
+  .NET 8 SDK を使用します。Unity プロジェクトの Assets 配下にはテストコードを入れないでください。
+  Bash の例です。Teleology 0.12.0 の ZIP を展開したルートで実行します。
+
+  D="$(mktemp -d)"
+  dotnet new console --framework net8.0 --no-restore --output "$D"
+  cp Tests/ReadbackTests.cs "$D/Program.cs"
+  cp Assets/Teleology/Extras/TeleologyVisibility.cs.txt "$D/TeleologyVisibility.cs"
+  dotnet run --project "$D" --configuration Release --property:Nullable=disable
+
+  0.4.0 の値は当時の記録です。このパッケージでは現在のテンプレートを検査します。
+
+検査の主な内容
+  ・有効化前、無効化、停止と再開、カメラの一時消失、対象外のマスクビットの保持
+  ・左右の目と中心、向き、クリップ面、リソース、壁レイヤーの変化
+  ・元の判定位置から少しずつ離れる移動、回転、静止中に 300 ms を超えたフレーム欠落
+  ・GPU の遅延、無効なデータ、古い識別値、重複完了、失敗時の復帰
+  ・隠すレイヤーがないときの省略と、視点変化後の再判定
+  ・階層深度 4 段からマスクへの処理順、確定後に限って行うマスク変更

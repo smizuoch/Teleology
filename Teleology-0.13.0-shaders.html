@@ -1,0 +1,1521 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Teleology 0.13.0 · シェーダー対応表</title>
+<style>
+:root{--bg:#101715;--panel:#16201d;--line:#30403a;--mid:#8fa59b;--soft:#bbcfc5;--ink:#edf4ef;--lime:#d3f992;--mint:#7ee5c0;--blue:#a8d9fa;--lilac:#cbb9ff;--gold:#f7ce89}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.65 "Segoe UI","Yu Gothic UI","Hiragino Sans","Noto Sans CJK JP",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:0 auto;padding:0 36px}
+button,input{font:inherit;color:inherit;min-width:0}
+button,summary,.file{cursor:pointer;transition:background-color .1s,color .1s}
+button{border:0;background:transparent;text-align:inherit}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible,.file:focus-within,a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+button:hover:not(:disabled),a:hover{color:var(--lime)}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+p{margin:.35rem 0 .6rem}
+code{font-family:Consolas,monospace;overflow-wrap:anywhere}
+strong,b,h1,h2,h3{font-weight:650}
+h1,h2,h3{margin:0;line-height:1.42}
+h1{font-size:clamp(26px,3vw,37px);letter-spacing:.03em}
+h2{font-size:17px}
+h3{font-size:14px;color:var(--lime);letter-spacing:.01em}
+header,nav,header div,.hero,.brand,.metahead,.status,.search,.file,.copy,.choice,.controls,.actions,.route,.bar,.tag,.sums{display:flex;align-items:center}
+header,.hero,.metahead,.status,.route,.controls{justify-content:space-between}
+header{padding:23px 0 20px;border-bottom:1px solid var(--line);gap:16px}
+.brand{gap:11px;font-size:20px;letter-spacing:.015em}
+.brand svg{color:var(--lime)}
+.version,.eyebrow,.number,.stat small,.status,footer{color:var(--mid);font-size:12px}
+.version{font-size:13px;font-weight:450;letter-spacing:.03em}
+header nav{gap:24px;color:var(--soft);font-size:13px}
+.hero{padding:33px 0 30px;gap:38px}
+.hero p{margin:7px 0 0;color:var(--soft);font-size:14px}
+.eyebrow{font-size:11px;letter-spacing:.14em;font-weight:650;color:var(--lime);margin-bottom:8px}
+.stat{width:379px;max-width:100%}
+.stat strong{font-size:14px}
+.bar{height:5px;gap:3px;margin:11px 0 10px}
+.bar i{height:100%;border-radius:2px;background:var(--tone)}
+.active{--tone:var(--lime)}
+.native{--tone:var(--mint)}
+.alpha{--tone:var(--lilac)}
+.mesh{--tone:var(--gold)}
+.optimizer{--tone:var(--blue)}
+.keep{--tone:#9cb0a7}
+.sums{justify-content:space-between;gap:8px;color:var(--soft);font-size:12px}
+.sums b{font-size:14px;color:var(--tone);padding-left:4px}
+.wrap{display:grid;grid-template-columns:263px minmax(0,1fr);gap:30px;align-items:start}
+aside,.guide{display:flex;flex-direction:column;gap:18px}
+.guide,.filters{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:18px}
+.filters{padding:15px 10px 10px}
+.filters h2{padding:0 10px 10px;color:var(--soft);font-size:13px}
+.route{gap:10px;width:100%;padding:8px 10px;border-radius:6px;font-size:14px}
+.route[aria-pressed=true]{background:#283a32;color:var(--lime);font-weight:650}
+.route b{margin-left:auto;font-size:13px;font-weight:500;opacity:.95}
+.route:before,.tag:before{content:"";width:7px;height:7px;flex-shrink:0;display:inline-block;border-radius:50%;background:var(--tone)}
+.guide{gap:0;font-size:13px;color:var(--soft);line-height:1.72}
+.guide h2{color:var(--ink);font-size:15px}
+.guide h3{margin-top:6px;font-size:13px}
+.guide b{color:var(--ink)}
+.guide ol{padding:0;list-style:none;counter-reset:step;margin:15px 0 2px}
+.guide li{margin-bottom:13px;padding-left:31px;position:relative;counter-increment:step}
+.guide li:before{content:counter(step);position:absolute;left:0;top:1px;background:#2a3930;color:var(--lime);width:21px;border-radius:50%;line-height:21px;text-align:center;font-size:12px;font-weight:650}
+.guide code{color:var(--soft);font-size:12px}
+.line{border-top:1px solid var(--line);padding-top:13px;margin-top:8px}
+.file{display:flex;justify-content:center;gap:8px;position:relative;color:var(--lime);border:1px solid #738e62;border-radius:6px;padding:8px 6px;font-weight:600;margin-top:8px}
+.file:hover{background:#20362a}
+.file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+#message{color:var(--lime);overflow-wrap:anywhere}
+#message.error{color:#ffb29b}
+.controls{gap:16px;flex-wrap:wrap}
+.choice{gap:4px;padding:4px;border:1px solid var(--line);border-radius:9px;min-height:48px}
+.choice button{font-size:13px;white-space:nowrap;border-radius:6px;padding:7px 11px}
+.choice b{margin-left:6px;color:var(--mid);font-size:12px}
+.choice [aria-pressed=true]{background:var(--lime);color:#132214}
+.choice [aria-pressed=true] b,.choice [aria-pressed=true]:hover:not(:disabled){color:#274431}
+.search{gap:10px;flex:1;min-width:220px;height:48px;border:1px solid #40584d;background:var(--panel);border-radius:9px;padding:0 12px;color:var(--soft)}
+.search svg{flex-shrink:0}
+.search input{background:transparent;border:0;color:var(--ink);flex:1;height:100%;font-size:15px}
+.search input::placeholder{color:#95aba1}
+.search input:focus-visible{outline:0}
+.search:focus-within{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime)}
+kbd{color:var(--soft);padding:0 6px;border:1px solid #46594e;border-radius:4px;font:13px/20px monospace}
+.status{gap:10px;min-height:52px;flex-wrap:wrap}
+.status span{color:var(--soft);font-size:13px}
+.status button,.actions button{font-size:13px;padding:6px 0;color:var(--soft)}
+.actions{gap:18px;flex-wrap:wrap}
+.actions button:hover{color:var(--lime)}
+#used{display:flex;gap:5px;align-items:center;padding:7px 0;cursor:pointer}
+input[type=checkbox]{accent-color:var(--lime)}
+.list{border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+.row{border-bottom:1px solid var(--line)}
+.row.last{border-bottom:0}
+.row summary{display:grid;grid-template-columns:27px minmax(0,1fr) auto 13px;align-items:center;gap:13px;padding:12px 18px;position:relative}
+.row summary:hover,.row[open] summary{background:#203029;border-radius:8px}
+.row[open] summary{border-radius:8px 8px 0 0}
+.row[open] strong{color:var(--lime)}
+.number{font-family:Consolas,monospace}
+.subject{min-width:0;line-height:1.4}
+.subject strong{font-size:16px;overflow-wrap:anywhere;font-weight:600;letter-spacing:.008em}
+.subject small{display:block;color:var(--mid);font-size:12px;margin-top:4px}
+.subject em{color:var(--lime);font-style:normal;padding-left:9px;white-space:nowrap}
+.tag{gap:7px;color:var(--tone);padding:4px 9px;border-radius:5px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--tone) 8%,transparent);white-space:nowrap}
+.row summary i{height:7px;width:7px;border-right:1.5px solid var(--mid);border-bottom:1.5px solid var(--mid);transform:rotate(45deg);margin:0 auto 3px}
+.row[open] summary i{transform:rotate(225deg);margin:3px auto 0}
+.info{font-size:14px;color:var(--soft);padding:17px 30px 19px 54px}
+.info p{line-height:1.85}
+.info h3{margin:0 0 10px;color:var(--tone)}
+dl{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:12px;border-top:1px solid var(--line);padding-top:12px;margin:14px 0;overflow-wrap:anywhere}
+dt{font-size:12px;color:var(--mid)}
+dd{margin:0;color:var(--ink);font-size:13px}
+.test,.meta{font-size:13px;padding:9px 13px;border-left:2px solid var(--tone);background:#10171566}
+.test b{color:var(--lilac)}
+.copy{color:var(--ink);border:1px solid #44594f;font-size:12px;border-radius:5px;padding:5px 12px}
+#empty{padding:32px;text-align:center;font-size:14px;color:var(--soft)}
+#empty strong{font-size:16px;color:var(--ink)}
+#empty button{color:var(--lime);text-decoration:underline;text-underline-offset:4px}
+footer{border-top:1px solid var(--line);margin:36px 0 0;padding:20px 0 32px;font-size:13px}
+footer b{color:var(--soft)}
+footer a{color:var(--lime)}
+footer p{max-width:90ch}
+@media(min-width:961px){.wrap{position:relative}.toolbar{position:sticky;top:0;z-index:2;background:var(--bg);padding-top:10px;margin-top:-10px}}
+@media(max-width:960px){main{padding:0 22px}.wrap{grid-template-columns:1fr;gap:15px}.hero{gap:20px}.stat{width:300px}.filters{display:flex;gap:5px;flex-wrap:wrap;padding:0;border:0;background:none}.route{width:auto;padding:6px 9px;font-size:13px;gap:6px;border:1px solid var(--line)}.filters h2{display:none}.guide{padding:14px 16px}.guide h3{margin:0}.guide ol{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.guide li{margin:0}.line{margin:9px 0 0;padding-top:9px}.import{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.file{min-width:192px;margin:0}.guide p{margin:2px 0}.guide.extra{display:none}.hero{padding:22px 0}.hero p{max-width:32em}aside{gap:14px}.wrap .filters{order:2}}
+@media(max-width:700px){main{padding:0 16px}.hero{display:block}.eyebrow{letter-spacing:.085em}.hero p{font-size:13px}.stat{margin-top:15px;width:100%;padding:12px 0;border-block:1px solid var(--line)}.bar{margin:7px 0}.hero{padding-bottom:14px}header{padding:14px 0}header nav{gap:12px;font-size:12px}.brand{font-size:18px;gap:7px}.guide ol{display:block;margin-top:10px}.guide li{margin-bottom:9px}.import{display:block}.file{margin-top:10px}.controls{gap:9px}.choice{justify-content:space-around;width:100%;min-height:42px}.choice button{flex:1;text-align:center;padding:5px 3px}.search input{font-size:16px}.search kbd{display:none}.search{height:44px}.status{min-height:44px}.row summary{grid-template-columns:minmax(0,1fr) auto 12px;gap:8px;padding:12px}.number{display:none}.tag{font-size:11px;gap:5px;padding:4px 6px}.tag:before{width:5px;height:5px}.subject strong{font-size:14px}.info{padding:15px}.actions{gap:10px}dl{grid-template-columns:1fr 1fr}dl div:last-child{grid-column:1/-1}.route{font-size:12px;padding:5px 7px}.version{font-size:12px}.guide:has(.import){padding:12px}.guide ol{margin-bottom:0}.guide h2{font-size:14px}.status{gap:4px}footer{margin-top:22px}#empty{padding:20px}}
+@media print{body{background:white;color:black}.toolbar,.filters,.import,header nav,.copy{display:none}.wrap{display:block}.row{break-inside:avoid}.info,.guide,.hero p,.subject small,header,footer,.tag,.tag:before,.guide b,.guide h2,.guide code{color:black!important}.list,.guide{background:white}}
+</style>
+</head>
+<body>
+<main id="top">
+<header><div class="brand"><svg width="30" height="31" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="m16 1 15 8-15 8L1 9z"/><path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.4" d="m2 16 14 7 14-7M2 23l14 7 14-7"/></svg><b>Teleology</b><span class="version">v0.13.0</span></div>
+<nav><a href="#usage">使い方</a><a href="#proof">検証範囲</a></nav></header>
+<section class="hero">
+<div><div class="eyebrow">VRCHAT　/　WINDOWS x64・DX11　/　UNITY 6 BUILT-IN</div>
+<h1>シェーダー対応表</h1><p>World Shaders の登録表です。表にない材質も Auto Optimize で検査できます。</p></div>
+<div class="stat"><div class="metahead"><strong>標準 22 種</strong><small>処理別の内訳</small></div>
+<div class="bar" aria-hidden="true"><i class="active" style="flex:8"></i><i class="optimizer" style="flex:2"></i><i class="keep" style="flex:12"></i></div>
+<div class="sums"><span class="active">World Shaders <b>8</b></span><span class="optimizer">Optimizer <b>2</b></span><span class="keep">変更なし <b>12</b></span></div>
+<div class="metahead line"><strong>カスタム 120 種</strong><small>内部パスを含む</small></div>
+<div class="bar" aria-hidden="true"><i class="native" style="flex:26"></i><i class="keep" style="flex:94"></i></div>
+<div class="sums"><span class="native">一括描画の候補 <b>26</b></span><span class="keep">変更なし <b>94</b></span></div>
+</div></section>
+<div class="wrap"><aside>
+<nav class="filters" aria-label="処理で絞り込む"><h2>処理で絞り込む</h2><button class="route active" data-route="all" aria-pressed="true">すべての処理<b>142</b></button><button class="route native" data-route="native" aria-pressed="false">一括描画の候補<b>30</b></button><button class="route alpha" data-route="alpha" aria-pressed="false">透明用に変換<b>2</b></button><button class="route mesh" data-route="mesh" aria-pressed="false">メッシュ粒子<b>2</b></button><button class="route optimizer" data-route="optimizer" aria-pressed="false">Optimizer<b>2</b></button><button class="route keep" data-route="keep" aria-pressed="false">変更なし<b>106</b></button></nav>
+<section id="usage" class="guide"><h2>Unity での使い方</h2>
+<h3>Tools → Teleology → Auto Optimize</h3>
+<p>未登録の材質や単体メッシュも検査します。任意で再生中に Frame Sample の A を測定し、停止後の計算に反映できます。<b>解析</b>で確認し、<b>複製で検査して適用</b>を選びます。色と深度に差が出たら、次の候補があるときは自動で再検査します。実際の採否は Build.txt で確認してください。</p>
+<h3 class="line">Tools → Teleology → World Shaders</h3>
+<ol><li>初期状態は<b>シーン全体</b>。絞り込むときは親オブジェクトを指定します。</li>
+<li><b>解析</b>を実行し、候補と理由を確認します。<b>一覧を保存</b>で解析だけの Report.txt も作れます。</li>
+<li><b>対象と外部制御を確認し、別シーンで試す</b>にチェックを入れ、<b>複製シーンに適用</b>します。</li></ol>
+<p>結果は <code>Assets/TeleologyBuilds</code> 内に保存されます。任意で Scene ビューの視点から変換前後と差分の PNG も保存できます。</p>
+<div class="line import"><div><b>シーンでの使用数を確認</b><p>読み込んだファイルは外部に送信されません。</p></div>
+<label class="file"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 17V5h6l2 2h8v10H2zm0-8h16"/></svg>Plan.txt / Report.txt を開く<input type="file" id="report" accept=".txt,text/plain"></label></div>
+<div id="message" role="status"></div>
+<div class="actions" id="using" hidden><label id="used"><input id="inUse" type="checkbox">使用中のみ</label><button id="discard">解除</button></div>
+</section>
+<section class="guide extra"><h2>元の描画を保つ条件</h2><p>同じメッシュと材質でも、レイヤーや描画順の違いでグループが分かれます。標準の最小件数は 3 件です。</p>
+<p>スクリプトからの参照や特殊効果、非対応の設定を検出した場合は変更しません。該当する理由は Report.txt に記載されます。</p></section>
+</aside>
+<section aria-label="シェーダー一覧" class="results">
+<div class="toolbar"><div class="controls">
+<label class="search"><svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="7"/><path d="m14 14 7 7"/></svg>
+<input id="q" aria-label="シェーダー名や用途で検索" placeholder="シェーダー名や用途で検索" type="search" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
+<nav class="choice" aria-label="種類で絞り込む">
+<button data-scope="all" aria-pressed="true">すべて<b>142</b></button><button data-scope="stock" aria-pressed="false">標準<b>22</b></button><button data-scope="custom" aria-pressed="false">カスタム<b>120</b></button>
+</nav></div>
+<div class="status"><span id="status" role="status">142 件</span><div class="actions"><button id="reset" hidden>絞り込みを解除</button><button id="expand">すべて開く</button></div></div></div>
+<div class="list" id="list">
+<details class="row native" data-route="native" data-scope="stock" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer Unity">
+    <summary><span class="number">01</span><span class="subject"><strong>Standard</strong>
+    <small>Unity　<span>標準</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。Metallic の設定、テクスチャ、ライティングを元の材質から引き継ぎます。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。 Fade、Transparent、低 LOD のみの設定は変更しません。</p>
+    <dl><div><dt>RenderType</dt><dd>Opaque</dd></div>
+        <div><dt>Queue タグ</dt><dd>明示なし</dd></div>
+        <div><dt>元のインスタンシング宣言</dt><dd>明示あり</dd></div></dl>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="stock" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer Unity">
+    <summary><span class="number">02</span><span class="subject"><strong>Standard (Specular setup)</strong>
+    <small>Unity　<span>標準</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。反射色や光沢の指定を保ち、Specular のまま描画します。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。 Fade、Transparent、低 LOD のみの設定は変更しません。</p>
+    <dl><div><dt>RenderType</dt><dd>Opaque</dd></div>
+        <div><dt>Queue タグ</dt><dd>明示なし</dd></div>
+        <div><dt>元のインスタンシング宣言</dt><dd>明示あり</dd></div></dl>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row optimizer" data-route="optimizer" data-scope="stock" data-keys="無照明 固定 動的 GPU Unity">
+    <summary><span class="number">03</span><span class="subject"><strong>Unlit/Color</strong>
+    <small>Unity　<span>標準</span></small></span>
+    <span class="tag">Optimizer</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → Optimizer</h3>
+    <p>別のツールで固定物や動くオブジェクトを最適化できます。単色で描くメッシュ向けです。色や配置を確認して、Optimizer で対象の親を指定します。</p><p>World Shaders では変更しません。Optimizer で「解析する」を実行し、結果を確認して「別シーンに変換」を選びます。</p>
+    <dl><div><dt>RenderType</dt><dd>Opaque</dd></div>
+        <div><dt>Queue タグ</dt><dd>明示なし</dd></div>
+        <div><dt>元のインスタンシング宣言</dt><dd>明示なし</dd></div></dl>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row optimizer" data-route="optimizer" data-scope="stock" data-keys="無照明 固定 動的 GPU Unity">
+    <summary><span class="number">04</span><span class="subject"><strong>Unlit/Texture</strong>
+    <small>Unity　<span>標準</span></small></span>
+    <span class="tag">Optimizer</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → Optimizer</h3>
+    <p>別のツールで固定物や動くオブジェクトを最適化できます。テクスチャで描くメッシュ向けです。UV や材質の違いは Optimizer で解析します。</p><p>World Shaders では変更しません。Optimizer で「解析する」を実行し、結果を確認して「別シーンに変換」を選びます。</p>
+    <dl><div><dt>RenderType</dt><dd>Opaque</dd></div>
+        <div><dt>Queue タグ</dt><dd>明示なし</dd></div>
+        <div><dt>元のインスタンシング宣言</dt><dd>明示なし</dd></div></dl>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row alpha" data-route="alpha" data-scope="stock" data-keys="透明 透過 SPI フォグ Hi-Z 壁 UV インスタンシング GPU 半透明 Unity">
+    <summary><span class="number">05</span><span class="subject"><strong>Unlit/Transparent</strong>
+    <small>Unity　<span>標準</span></small></span>
+    <span class="tag">透明用に変換</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>透明変換を有効にすると、条件に合う材質だけを変換します。元のアルファ値で合成し、深度を書き込みません。個別の Renderer を残して半透明の描画順を Unity に任せます。重なる板や窓は両眼で確認してください。</p><p>Teleology/Unlit Transparent を使用します。テクスチャ、UV の倍率とオフセット、フォグを引き継ぎます。単眼と Single Pass Instanced 描画を想定しています。World Shaders からは固定壁を指定できます。変換後は Tools → Teleology → Hi-Z Probe の対象にもできます。</p>
+    <p class="test"><b>ソフトウェア描画</b>　60 組、計 90 枚の比較で、RGBA の最大誤差は 0、深度の最大誤差は 0 でした。</p><dl><div><dt>RenderType</dt><dd>Transparent</dd></div>
+        <div><dt>Queue タグ</dt><dd>Transparent</dd></div>
+        <div><dt>元のインスタンシング宣言</dt><dd>明示なし</dd></div></dl>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row alpha" data-route="alpha" data-scope="stock" data-keys="透明 透過 SPI フォグ Hi-Z 壁 UV インスタンシング GPU カットアウト Unity">
+    <summary><span class="number">06</span><span class="subject"><strong>Unlit/Transparent Cutout</strong>
+    <small>Unity　<span>標準</span></small></span>
+    <span class="tag">透明用に変換</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>透明変換を有効にすると、条件に合う材質だけを変換します。元の _Cutoff より小さいアルファ値だけを破棄します。境界値は残し、通過した画素の深度を書き込みます。葉やフェンスの輪郭を確認してください。</p><p>Teleology/Unlit Transparent Cutout を使用します。テクスチャ、UV の倍率とオフセット、フォグを引き継ぎます。単眼と Single Pass Instanced 描画を想定しています。World Shaders からは固定壁を指定できます。変換後は Tools → Teleology → Hi-Z Probe の対象にもできます。</p>
+    <p class="test"><b>ソフトウェア描画</b>　68 組、計 102 枚の比較で、RGBA の最大誤差は 0、深度の最大誤差は 0 でした。</p><dl><div><dt>RenderType</dt><dd>TransparentCutout</dd></div>
+        <div><dt>Queue タグ</dt><dd>AlphaTest</dd></div>
+        <div><dt>元のインスタンシング宣言</dt><dd>明示なし</dd></div></dl>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row mesh" data-route="mesh" data-scope="stock" data-keys="パーティクル 粒子 Mesh 頂点ストリーム GPU instancing Unity">
+    <summary><span class="number">07</span><span class="subject"><strong>Particles/Standard Unlit</strong>
+    <small>Unity　<span>標準</span></small></span>
+    <span class="tag">メッシュ粒子</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>対応する Particle System の描画設定だけを調整します。ライティングを使わない標準粒子です。フリップブックを使う場合は設定と頂点ストリームの一致を確認します。</p><p>Mesh モードでメッシュとサブメッシュが各 1 つ、対応する標準の頂点ストリームを使う場合に限ります。ビルボードや独自ストリームは変更しません。</p>
+    <dl><div><dt>RenderType</dt><dd>Opaque</dd></div>
+        <div><dt>Queue タグ</dt><dd>明示なし</dd></div>
+        <div><dt>元のインスタンシング宣言</dt><dd>パーティクル用の宣言あり</dd></div></dl>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row mesh" data-route="mesh" data-scope="stock" data-keys="パーティクル 粒子 Mesh 頂点ストリーム GPU instancing Unity">
+    <summary><span class="number">08</span><span class="subject"><strong>Particles/Standard Surface</strong>
+    <small>Unity　<span>標準</span></small></span>
+    <span class="tag">メッシュ粒子</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>対応する Particle System の描画設定だけを調整します。標準の照明付き粒子です。法線や、法線マップ使用時に必要な接線も含めて頂点ストリームを確認します。</p><p>Mesh モードでメッシュとサブメッシュが各 1 つ、対応する標準の頂点ストリームを使う場合に限ります。ビルボードや独自ストリームは変更しません。</p>
+    <dl><div><dt>RenderType</dt><dd>Opaque</dd></div>
+        <div><dt>Queue タグ</dt><dd>明示なし</dd></div>
+        <div><dt>元のインスタンシング宣言</dt><dd>パーティクル用の宣言あり</dd></div></dl>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="stock" data-keys="維持 変更なし Unity 空 スカイボックス 背景">
+    <summary><span class="number">09</span><span class="subject"><strong>Skybox/6 Sided</strong>
+    <small>Unity　<span>標準</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。空の各面と背景の描画順を維持します。</p>
+    <dl><div><dt>RenderType</dt><dd>Background</dd></div>
+        <div><dt>Queue タグ</dt><dd>Background</dd></div>
+        <div><dt>元のインスタンシング宣言</dt><dd>明示なし</dd></div></dl>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="stock" data-keys="維持 変更なし Unity 空 スカイボックス 背景">
+    <summary><span class="number">10</span><span class="subject"><strong>Skybox/Cubemap</strong>
+    <small>Unity　<span>標準</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。背景用キューブマップ、回転、露出を維持します。</p>
+    <dl><div><dt>RenderType</dt><dd>Background</dd></div>
+        <div><dt>Queue タグ</dt><dd>Background</dd></div>
+        <div><dt>元のインスタンシング宣言</dt><dd>明示なし</dd></div></dl>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="stock" data-keys="維持 変更なし Unity 空 スカイボックス 背景">
+    <summary><span class="number">11</span><span class="subject"><strong>Skybox/Panoramic</strong>
+    <small>Unity　<span>標準</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。パノラマの投影と左右の画像設定を維持します。</p>
+    <dl><div><dt>RenderType</dt><dd>Background</dd></div>
+        <div><dt>Queue タグ</dt><dd>Background</dd></div>
+        <div><dt>元のインスタンシング宣言</dt><dd>明示なし</dd></div></dl>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="stock" data-keys="維持 変更なし Unity 空 スカイボックス 背景">
+    <summary><span class="number">12</span><span class="subject"><strong>Skybox/Procedural</strong>
+    <small>Unity　<span>標準</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。空の色や太陽など、空の生成設定を維持します。</p>
+    <dl><div><dt>RenderType</dt><dd>Background</dd></div>
+        <div><dt>Queue タグ</dt><dd>Background</dd></div>
+        <div><dt>元のインスタンシング宣言</dt><dd>明示なし</dd></div></dl>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="stock" data-keys="維持 変更なし Unity">
+    <summary><span class="number">13</span><span class="subject"><strong>UI/Default</strong>
+    <small>Unity　<span>標準</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。Canvas のマスク、クリッピング、重なり順を維持します。</p>
+    <dl><div><dt>RenderType</dt><dd>Transparent</dd></div>
+        <div><dt>Queue タグ</dt><dd>Transparent</dd></div>
+        <div><dt>元のインスタンシング宣言</dt><dd>明示なし</dd></div></dl>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="stock" data-keys="維持 変更なし Unity スプライト">
+    <summary><span class="number">14</span><span class="subject"><strong>Sprites/Default</strong>
+    <small>Unity　<span>標準</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。スプライトの色と描画順を維持します。インスタンシング宣言があっても、SpriteRenderer はメッシュ用処理の対象外です。</p>
+    <dl><div><dt>RenderType</dt><dd>Transparent</dd></div>
+        <div><dt>Queue タグ</dt><dd>Transparent</dd></div>
+        <div><dt>元のインスタンシング宣言</dt><dd>明示あり</dd></div></dl>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="stock" data-keys="維持 変更なし TextMeshPro TMP 文字 テキスト">
+    <summary><span class="number">15</span><span class="subject"><strong>TextMeshPro/Distance Field</strong>
+    <small>TextMeshPro　<span>標準</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。距離フィールドを使った文字の輪郭、縁取り、マスクを維持します。</p>
+    <dl><div><dt>RenderType</dt><dd>Transparent</dd></div>
+        <div><dt>Queue タグ</dt><dd>Transparent</dd></div>
+        <div><dt>元のインスタンシング宣言</dt><dd>明示なし</dd></div></dl>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="stock" data-keys="維持 変更なし TextMeshPro TMP 文字 テキスト">
+    <summary><span class="number">16</span><span class="subject"><strong>TextMeshPro/Bitmap</strong>
+    <small>TextMeshPro　<span>標準</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ビットマップの文字とアトラス、マスクを維持します。</p>
+    <dl><div><dt>RenderType</dt><dd>Transparent</dd></div>
+        <div><dt>Queue タグ</dt><dd>Transparent</dd></div>
+        <div><dt>元のインスタンシング宣言</dt><dd>明示なし</dd></div></dl>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="stock" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer VRChat SDK">
+    <summary><span class="number">17</span><span class="subject"><strong>VRChat/Mobile/Standard Lite</strong>
+    <small>VRChat SDK　<span>標準</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。Surface Shader から生成されたコードを含め、Unity がインスタンシング対応を確認できる場合が対象です。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <dl><div><dt>RenderType</dt><dd>Opaque</dd></div>
+        <div><dt>Queue タグ</dt><dd>明示なし</dd></div>
+        <div><dt>元のインスタンシング宣言</dt><dd>Surface Shader から生成される場合あり</dd></div></dl>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="stock" data-keys="維持 変更なし VRChat SDK">
+    <summary><span class="number">18</span><span class="subject"><strong>VRChat/Mobile/Toon Lit</strong>
+    <small>VRChat SDK　<span>標準</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。確認した SDK 版の通常描画パスには、メッシュの GPU インスタンシング宣言がありません。両眼描画への対応は別の機能です。</p>
+    <dl><div><dt>RenderType</dt><dd>Opaque</dd></div>
+        <div><dt>Queue タグ</dt><dd>Geometry</dd></div>
+        <div><dt>元のインスタンシング宣言</dt><dd>明示なし</dd></div></dl>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="stock" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer VRChat SDK">
+    <summary><span class="number">19</span><span class="subject"><strong>VRChat/Mobile/MatCap Lit</strong>
+    <small>VRChat SDK　<span>標準</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。視点に応じた MatCap の反射を元のシェーダーで描画します。ベイク済み Light Probe があるシーンや独自のプローブ設定では、遮蔽が変わるのを防ぐため元のままにします。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <dl><div><dt>RenderType</dt><dd>Opaque</dd></div>
+        <div><dt>Queue タグ</dt><dd>Geometry</dd></div>
+        <div><dt>元のインスタンシング宣言</dt><dd>明示あり</dd></div></dl>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="stock" data-keys="維持 変更なし VRChat SDK パーティクル 粒子">
+    <summary><span class="number">20</span><span class="subject"><strong>VRChat/Mobile/Particles/Additive</strong>
+    <small>VRChat SDK　<span>標準</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。加算合成を保ちます。標準メッシュ粒子用の頂点ストリームには変更しません。</p>
+    <dl><div><dt>RenderType</dt><dd>Transparent</dd></div>
+        <div><dt>Queue タグ</dt><dd>Transparent</dd></div>
+        <div><dt>元のインスタンシング宣言</dt><dd>明示なし</dd></div></dl>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="stock" data-keys="維持 変更なし VRChat SDK パーティクル 粒子">
+    <summary><span class="number">21</span><span class="subject"><strong>VRChat/Mobile/Particles/Multiply</strong>
+    <small>VRChat SDK　<span>標準</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。背景との乗算合成を保ちます。標準メッシュ粒子用の頂点ストリームには変更しません。</p>
+    <dl><div><dt>RenderType</dt><dd>Transparent</dd></div>
+        <div><dt>Queue タグ</dt><dd>Transparent</dd></div>
+        <div><dt>元のインスタンシング宣言</dt><dd>明示なし</dd></div></dl>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="stock" data-keys="維持 変更なし VRChat SDK パーティクル 粒子">
+    <summary><span class="number">22</span><span class="subject"><strong>VRChat/Mobile/Particles/Alpha Blended</strong>
+    <small>VRChat SDK　<span>標準</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。アルファ合成と粒子の描画順を維持します。標準メッシュ粒子用の頂点ストリームには変更しません。</p>
+    <dl><div><dt>RenderType</dt><dd>Transparent</dd></div>
+        <div><dt>Queue タグ</dt><dd>Transparent</dd></div>
+        <div><dt>元のインスタンシング宣言</dt><dd>明示なし</dd></div></dl>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer VRC Light Volumes カスタム カスタム VRCLV">
+    <summary><span class="number">23</span><span class="subject"><strong>Light Volume Samples/Light Volume PBR</strong>
+    <small>VRC Light Volumes　<span>カスタム</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。VRCLV のサンプル PBR をそのまま使います。ライトボリュームのサンプリング方法や照明の設定は変更しません。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　Surface Shader から生成される場合あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer VRC Light Volumes カスタム カスタム VRCLV">
+    <summary><span class="number">24</span><span class="subject"><strong>Light Volume Samples/Light Volume PBR Cutout</strong>
+    <small>VRC Light Volumes　<span>カスタム</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。VRCLV のサンプル PBR をそのまま使います。ライトボリュームのサンプリング方法や照明の設定は変更しません。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　Surface Shader から生成される場合あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer Mochie カスタム カスタム">
+    <summary><span class="number">25</span><span class="subject"><strong>Mochie/Standard</strong>
+    <small>Mochie　<span>カスタム</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。標準の材質設定と反射を維持します。透明や画面を使う特殊効果は変更しません。Standard は GrabPass が有効なら元のままにします。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer Mochie カスタム カスタム">
+    <summary><span class="number">26</span><span class="subject"><strong>Mochie/Standard Mobile</strong>
+    <small>Mochie　<span>カスタム</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。標準の材質設定と反射を維持します。透明や画面を使う特殊効果は変更しません。Standard は GrabPass が有効なら元のままにします。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer orels1 カスタム カスタム">
+    <summary><span class="number">27</span><span class="subject"><strong>orels1/Standard</strong>
+    <small>orels1　<span>カスタム</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。表記が一致するベースシェーダーが候補です。独自の派生版や特殊効果がある場合は変更しません。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　生成用テンプレートに宣言あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer orels1 カスタム カスタム">
+    <summary><span class="number">28</span><span class="subject"><strong>orels1/Toon/Main</strong>
+    <small>orels1　<span>カスタム</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。表記が一致するベースシェーダーが候補です。独自の派生版や特殊効果がある場合は変更しません。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　生成用テンプレートに宣言あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer orels1 カスタム カスタム">
+    <summary><span class="number">29</span><span class="subject"><strong>orels1/Toon/v2/Main</strong>
+    <small>orels1　<span>カスタム</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。表記が一致するベースシェーダーが候補です。独自の派生版や特殊効果がある場合は変更しません。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　生成用テンプレートに宣言あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer lilToon カスタム カスタム">
+    <summary><span class="number">30</span><span class="subject"><strong>lilToon</strong>
+    <small>lilToon　<span>カスタム</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。本体、カットアウト、Lite の名前を個別に判定します。輪郭線、毛皮、屈折などの特殊効果は元の設定を保ちます。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　UsePass の参照先に宣言あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer lilToon Hidden カスタム">
+    <summary><span class="number">31</span><span class="subject"><strong>Hidden/lilToonCutout</strong>
+    <small>lilToon　<span>Hidden</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。本体、カットアウト、Lite の名前を個別に判定します。輪郭線、毛皮、屈折などの特殊効果は元の設定を保ちます。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　UsePass の参照先に宣言あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer lilToon Hidden カスタム">
+    <summary><span class="number">32</span><span class="subject"><strong>Hidden/lilToonLite</strong>
+    <small>lilToon　<span>Hidden</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。本体、カットアウト、Lite の名前を個別に判定します。輪郭線、毛皮、屈折などの特殊効果は元の設定を保ちます。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　UsePass の参照先に宣言あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer Poiyomi カスタム カスタム">
+    <summary><span class="number">33</span><span class="subject"><strong>.poiyomi/Poiyomi Toon</strong>
+    <small>Poiyomi　<span>カスタム</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。無料版で、ロックされていない元のシェーダー名だけが候補です。ロック済みの材質には手を加えません。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer Poiyomi カスタム カスタム">
+    <summary><span class="number">34</span><span class="subject"><strong>.poiyomi/Poiyomi Toon World</strong>
+    <small>Poiyomi　<span>カスタム</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。無料版で、ロックされていない元のシェーダー名だけが候補です。ロック済みの材質には手を加えません。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer Poiyomi カスタム カスタム">
+    <summary><span class="number">35</span><span class="subject"><strong>.poiyomi/Old Versions/9.3/Poiyomi Toon</strong>
+    <small>Poiyomi　<span>カスタム</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。無料版で、ロックされていない元のシェーダー名だけが候補です。ロック済みの材質には手を加えません。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer Poiyomi カスタム カスタム">
+    <summary><span class="number">36</span><span class="subject"><strong>.poiyomi/Old Versions/9.3/Poiyomi Toon World</strong>
+    <small>Poiyomi　<span>カスタム</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。無料版で、ロックされていない元のシェーダー名だけが候補です。ロック済みの材質には手を加えません。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer Filamented カスタム カスタム">
+    <summary><span class="number">37</span><span class="subject"><strong>Silent/Filamented</strong>
+    <small>Filamented　<span>カスタム</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。使用中の材質の反射モデルとパラメーターを保ちます。別のセットアップへの変換は行いません。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer Filamented カスタム カスタム">
+    <summary><span class="number">38</span><span class="subject"><strong>Silent/Filamented (Cloth setup)</strong>
+    <small>Filamented　<span>カスタム</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。使用中の材質の反射モデルとパラメーターを保ちます。別のセットアップへの変換は行いません。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer Filamented カスタム カスタム">
+    <summary><span class="number">39</span><span class="subject"><strong>Silent/Filamented (Roughness setup)</strong>
+    <small>Filamented　<span>カスタム</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。使用中の材質の反射モデルとパラメーターを保ちます。別のセットアップへの変換は行いません。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer Filamented カスタム カスタム">
+    <summary><span class="number">40</span><span class="subject"><strong>Silent/Filamented (Specular setup)</strong>
+    <small>Filamented　<span>カスタム</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。使用中の材質の反射モデルとパラメーターを保ちます。別のセットアップへの変換は行いません。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer MToon カスタム カスタム">
+    <summary><span class="number">41</span><span class="subject"><strong>VRM10/MToon10</strong>
+    <small>MToon　<span>カスタム</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。元のシェーダー名が一致する場合にだけ、材質と描画条件を調べます。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer SCSS カスタム カスタム">
+    <summary><span class="number">42</span><span class="subject"><strong>Silent&#x27;s Cel Shading/Crosstone</strong>
+    <small>SCSS　<span>カスタム</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。元のシェーダー名が一致する場合にだけ、材質と描画条件を調べます。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer SCSS カスタム カスタム">
+    <summary><span class="number">43</span><span class="subject"><strong>Silent&#x27;s Cel Shading/Lightramp</strong>
+    <small>SCSS　<span>カスタム</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。元のシェーダー名が一致する場合にだけ、材質と描画条件を調べます。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer Graphlit / z3y カスタム カスタム">
+    <summary><span class="number">44</span><span class="subject"><strong>Lit Variants/Old/Lit v2</strong>
+    <small>Graphlit / z3y　<span>カスタム</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。元のシェーダー名が一致する場合にだけ、材質と描画条件を調べます。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer Graphlit / z3y カスタム カスタム">
+    <summary><span class="number">45</span><span class="subject"><strong>Mobile/Quest Lite</strong>
+    <small>Graphlit / z3y　<span>カスタム</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。元のシェーダー名が一致する場合にだけ、材質と描画条件を調べます。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer Neitri カスタム カスタム">
+    <summary><span class="number">46</span><span class="subject"><strong>Neitri/Test Grid</strong>
+    <small>Neitri　<span>カスタム</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。元のシェーダー名が一致する場合にだけ、材質と描画条件を調べます。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　Surface Shader から生成される場合あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer UnlitWF カスタム カスタム">
+    <summary><span class="number">47</span><span class="subject"><strong>UnlitWF/WF_UnToon_Opaque</strong>
+    <small>UnlitWF　<span>カスタム</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。不透明またはカットアウトの指定名が候補です。輪郭線などの特殊効果は変更しません。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row native" data-route="native" data-scope="custom" data-keys="インスタンシング GPU instancing 不透明 カットアウト MeshRenderer UnlitWF カスタム カスタム">
+    <summary><span class="number">48</span><span class="subject"><strong>UnlitWF/WF_UnToon_TransCutout</strong>
+    <small>UnlitWF　<span>カスタム</span></small></span>
+    <span class="tag">一括描画の候補</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>シェーダーを維持して GPU インスタンシングを有効にします。不透明またはカットアウトの指定名が候補です。輪郭線などの特殊効果は変更しません。</p><p>同じメッシュと材質を繰り返し使う MeshRenderer で、不透明またはカットアウトの描画が対象です。Unity で対応を確認できた場合だけ、複製した材質の GPU インスタンシングを有効にします。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。名前が完全に一致する場合だけ候補になります。導入済みの版と設定で判定が変わります。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Mochie カスタム カスタム">
+    <summary><span class="number">49</span><span class="subject"><strong>Mochie/Glass</strong>
+    <small>Mochie　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。画面の取得や合成を伴う専用処理と描画順を維持します。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Mochie カスタム カスタム">
+    <summary><span class="number">50</span><span class="subject"><strong>Mochie/Glass (Two Pass)</strong>
+    <small>Mochie　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。画面の取得や合成を伴う専用処理と描画順を維持します。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Mochie カスタム カスタム">
+    <summary><span class="number">51</span><span class="subject"><strong>Mochie/LED Screen</strong>
+    <small>Mochie　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Mochie カスタム カスタム パーティクル 粒子">
+    <summary><span class="number">52</span><span class="subject"><strong>Mochie/Particles</strong>
+    <small>Mochie　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。専用のパーティクル処理と合成を維持します。Unity 標準のメッシュ粒子向け設定は適用しません。</p>
+    <p class="meta">インスタンシングの宣言　パーティクル用の宣言あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Mochie カスタム カスタム">
+    <summary><span class="number">53</span><span class="subject"><strong>Mochie/Screen FX</strong>
+    <small>Mochie　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。画面の取得や合成を伴う専用処理と描画順を維持します。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Mochie カスタム カスタム">
+    <summary><span class="number">54</span><span class="subject"><strong>Mochie/Uber</strong>
+    <small>Mochie　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。画面の取得や合成を伴う専用処理と描画順を維持します。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Mochie カスタム カスタム">
+    <summary><span class="number">55</span><span class="subject"><strong>Mochie/Uber (Outline)</strong>
+    <small>Mochie　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。輪郭線の描画や追加パスを元のまま維持します。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Mochie カスタム カスタム">
+    <summary><span class="number">56</span><span class="subject"><strong>Mochie/Water</strong>
+    <small>Mochie　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。画面の取得や合成を伴う専用処理と描画順を維持します。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Mochie カスタム カスタム">
+    <summary><span class="number">57</span><span class="subject"><strong>Mochie/Water Mobile</strong>
+    <small>Mochie　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。水面やガラスの専用シェーダーが持つ反射と合成を保ちます。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Mochie Hidden カスタム">
+    <summary><span class="number">58</span><span class="subject"><strong>Hidden/Mochie/Underwater</strong>
+    <small>Mochie　<span>Hidden</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。専用の非表示シェーダーです。利用元の材質と参照関係を維持します。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Mochie Hidden カスタム">
+    <summary><span class="number">59</span><span class="subject"><strong>Hidden/Mochie/Wetness Map</strong>
+    <small>Mochie　<span>Hidden</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。専用の非表示シェーダーです。利用元の材質と参照関係を維持します。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし orels1 カスタム カスタム">
+    <summary><span class="number">60</span><span class="subject"><strong>orels1/Standard Foliage</strong>
+    <small>orels1　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。形状や頂点の専用処理を維持します。</p>
+    <p class="meta">インスタンシングの宣言　生成用テンプレートに宣言あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし orels1 カスタム カスタム">
+    <summary><span class="number">61</span><span class="subject"><strong>orels1/Toon/Transparent</strong>
+    <small>orels1　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。透明度の処理と描画順を維持します。透明用の変換対象は Unity 標準の Unlit 2 種です。</p>
+    <p class="meta">インスタンシングの宣言　生成用テンプレートに宣言あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし orels1 カスタム カスタム">
+    <summary><span class="number">62</span><span class="subject"><strong>orels1/UI/Main</strong>
+    <small>orels1　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。UI やマスクなど、重なり方に関わる専用設定を維持します。</p>
+    <p class="meta">インスタンシングの宣言　生成用テンプレートに宣言あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし orels1 カスタム カスタム">
+    <summary><span class="number">63</span><span class="subject"><strong>orels1/VFX/Clouds</strong>
+    <small>orels1　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　生成用テンプレートに宣言あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし lilToon Hidden カスタム">
+    <summary><span class="number">64</span><span class="subject"><strong>Hidden/lilToonOutline</strong>
+    <small>lilToon　<span>Hidden</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。輪郭線の描画や追加パスを元のまま維持します。</p>
+    <p class="meta">インスタンシングの宣言　UsePass の参照先に宣言あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし lilToon Hidden カスタム">
+    <summary><span class="number">65</span><span class="subject"><strong>Hidden/lilToonTransparent</strong>
+    <small>lilToon　<span>Hidden</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。専用の非表示シェーダーです。利用元の材質と参照関係を維持します。</p>
+    <p class="meta">インスタンシングの宣言　UsePass の参照先に宣言あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし lilToon カスタム カスタム">
+    <summary><span class="number">66</span><span class="subject"><strong>_lil/lilToonMulti</strong>
+    <small>lilToon　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし lilToon 内部パス カスタム">
+    <summary><span class="number">67</span><span class="subject"><strong>Hidden/ltspass_cutout</strong>
+    <small>lilToon　<span>内部パス</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。lilToon が参照する内部パスです。利用元の材質と参照関係を維持します。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし lilToon 内部パス カスタム">
+    <summary><span class="number">68</span><span class="subject"><strong>Hidden/ltspass_lite_opaque</strong>
+    <small>lilToon　<span>内部パス</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。lilToon が参照する内部パスです。利用元の材質と参照関係を維持します。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし lilToon 内部パス カスタム">
+    <summary><span class="number">69</span><span class="subject"><strong>Hidden/ltspass_opaque</strong>
+    <small>lilToon　<span>内部パス</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。lilToon が参照する内部パスです。利用元の材質と参照関係を維持します。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし lilToon 内部パス カスタム">
+    <summary><span class="number">70</span><span class="subject"><strong>Hidden/ltspass_transparent</strong>
+    <small>lilToon　<span>内部パス</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。lilToon が参照する内部パスです。利用元の材質と参照関係を維持します。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし UnlitWF カスタム カスタム">
+    <summary><span class="number">71</span><span class="subject"><strong>UnlitWF/WF_UnToon_Transparent</strong>
+    <small>UnlitWF　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。透明度の処理と描画順を維持します。透明用の変換対象は Unity 標準の Unlit 2 種です。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし UnlitWF カスタム カスタム パーティクル 粒子">
+    <summary><span class="number">72</span><span class="subject"><strong>UnlitWF/WF_Particle_Addition</strong>
+    <small>UnlitWF　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。専用のパーティクル処理と合成を維持します。Unity 標準のメッシュ粒子向け設定は適用しません。</p>
+    <p class="meta">インスタンシングの宣言　パーティクル用の宣言あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし UnlitWF カスタム カスタム">
+    <summary><span class="number">73</span><span class="subject"><strong>UnlitWF/WF_Gem_Opaque</strong>
+    <small>UnlitWF　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし UnlitWF カスタム カスタム">
+    <summary><span class="number">74</span><span class="subject"><strong>UnlitWF/WF_Water_Surface_Opaque</strong>
+    <small>UnlitWF　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。水面やガラスの専用シェーダーが持つ反射と合成を保ちます。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし VRC Light Volumes カスタム カスタム VRCLV">
+    <summary><span class="number">75</span><span class="subject"><strong>Light Volume Samples/Light Volume PBR Transparent</strong>
+    <small>VRC Light Volumes　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。透明度の処理と描画順を維持します。透明用の変換対象は Unity 標準の Unlit 2 種です。</p>
+    <p class="meta">インスタンシングの宣言　Surface Shader から生成される場合あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし XSToon カスタム カスタム">
+    <summary><span class="number">76</span><span class="subject"><strong>Xiexe/Toon3/Standard</strong>
+    <small>XSToon　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし XSToon カスタム カスタム">
+    <summary><span class="number">77</span><span class="subject"><strong>Xiexe/Toon3/Standard_Outlined</strong>
+    <small>XSToon　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。輪郭線の描画や追加パスを元のまま維持します。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし XSToon カスタム カスタム">
+    <summary><span class="number">78</span><span class="subject"><strong>Xiexe/Toon3/Stenciler</strong>
+    <small>XSToon　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。UI やマスクなど、重なり方に関わる専用設定を維持します。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし UniGLTF カスタム カスタム">
+    <summary><span class="number">79</span><span class="subject"><strong>UniGLTF/UniUnlit</strong>
+    <small>UniGLTF　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし MToon カスタム カスタム">
+    <summary><span class="number">80</span><span class="subject"><strong>VRM/MToon</strong>
+    <small>MToon　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし SCSS カスタム カスタム">
+    <summary><span class="number">81</span><span class="subject"><strong>Silent&#x27;s Cel Shading/Crosstone (Outline)</strong>
+    <small>SCSS　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。輪郭線の描画や追加パスを元のまま維持します。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし SCSS カスタム カスタム">
+    <summary><span class="number">82</span><span class="subject"><strong>Silent&#x27;s Cel Shading/Lightramp (Outline)</strong>
+    <small>SCSS　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。輪郭線の描画や追加パスを元のまま維持します。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし UTS カスタム カスタム">
+    <summary><span class="number">83</span><span class="subject"><strong>UnityChanToonShader/NoOutline/ToonColor_DoubleShadeWithFeather</strong>
+    <small>UTS　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし UTS カスタム カスタム">
+    <summary><span class="number">84</span><span class="subject"><strong>UnityChanToonShader/NoOutline/ToonColor_DoubleShadeWithFeather_Clipping</strong>
+    <small>UTS　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし UTS カスタム カスタム">
+    <summary><span class="number">85</span><span class="subject"><strong>UnityChanToonShader/NoOutline/ToonColor_ShadingGradeMap</strong>
+    <small>UTS　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし UTS カスタム カスタム">
+    <summary><span class="number">86</span><span class="subject"><strong>UnityChanToonShader/Toon_DoubleShadeWithFeather</strong>
+    <small>UTS　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし UTS カスタム カスタム">
+    <summary><span class="number">87</span><span class="subject"><strong>UnityChanToonShader/Toon_DoubleShadeWithFeather_Clipping</strong>
+    <small>UTS　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし UTS カスタム カスタム">
+    <summary><span class="number">88</span><span class="subject"><strong>UnityChanToonShader/Mobile/Toon_DoubleShadeWithFeather</strong>
+    <small>UTS　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし UTS カスタム カスタム">
+    <summary><span class="number">89</span><span class="subject"><strong>UnityChanToonShader/Mobile/Toon_DoubleShadeWithFeather_Clipping</strong>
+    <small>UTS　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし UTS カスタム カスタム">
+    <summary><span class="number">90</span><span class="subject"><strong>UnityChanToonShader/Toon_ShadingGradeMap</strong>
+    <small>UTS　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし UTS カスタム カスタム">
+    <summary><span class="number">91</span><span class="subject"><strong>UnityChanToonShader/Mobile/Toon_ShadingGradeMap</strong>
+    <small>UTS　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし UTS カスタム カスタム">
+    <summary><span class="number">92</span><span class="subject"><strong>Toon/Toon</strong>
+    <small>UTS　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし UTS カスタム カスタム">
+    <summary><span class="number">93</span><span class="subject"><strong>Toon/Toon (Tessellation)</strong>
+    <small>UTS　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。形状や頂点の専用処理を維持します。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Arktoon カスタム カスタム">
+    <summary><span class="number">94</span><span class="subject"><strong>arktoon/AlphaCutout</strong>
+    <small>Arktoon　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Arktoon カスタム カスタム">
+    <summary><span class="number">95</span><span class="subject"><strong>arktoon/Fade</strong>
+    <small>Arktoon　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。透明度の処理と描画順を維持します。透明用の変換対象は Unity 標準の Unlit 2 種です。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Arktoon カスタム カスタム">
+    <summary><span class="number">96</span><span class="subject"><strong>arktoon/Opaque</strong>
+    <small>Arktoon　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Arktoon カスタム カスタム">
+    <summary><span class="number">97</span><span class="subject"><strong>arktoon+T/AlphaCutout</strong>
+    <small>Arktoon　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Arktoon カスタム カスタム">
+    <summary><span class="number">98</span><span class="subject"><strong>arktoon+T/_Extra/EmissiveFreak/AlphaCutout</strong>
+    <small>Arktoon　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Arktoon カスタム カスタム">
+    <summary><span class="number">99</span><span class="subject"><strong>arktoon+T/_Extra/EmissiveFreak/Opaque</strong>
+    <small>Arktoon　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Arktoon カスタム カスタム">
+    <summary><span class="number">100</span><span class="subject"><strong>arktoon+T/_Extra/EmissiveWaves/AlphaCutout</strong>
+    <small>Arktoon　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Arktoon カスタム カスタム">
+    <summary><span class="number">101</span><span class="subject"><strong>arktoon+T/_Extra/EmissiveWaves/Opaque</strong>
+    <small>Arktoon　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Arktoon カスタム カスタム">
+    <summary><span class="number">102</span><span class="subject"><strong>arktoon+T/Fade</strong>
+    <small>Arktoon　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。透明度の処理と描画順を維持します。透明用の変換対象は Unity 標準の Unlit 2 種です。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Arktoon カスタム カスタム">
+    <summary><span class="number">103</span><span class="subject"><strong>arktoon+T/Opaque</strong>
+    <small>Arktoon　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Leviant カスタム カスタム">
+    <summary><span class="number">104</span><span class="subject"><strong>Leviant&#x27;s Shaders/ScreenSpace Ubershader v2.8</strong>
+    <small>Leviant　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。画面の取得や合成を伴う専用処理と描画順を維持します。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Neitri カスタム カスタム">
+    <summary><span class="number">105</span><span class="subject"><strong>Neitri/Avatar Shaders/Opaque + Outline</strong>
+    <small>Neitri　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。輪郭線の描画や追加パスを元のまま維持します。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Neitri カスタム カスタム">
+    <summary><span class="number">106</span><span class="subject"><strong>Neitri/Avatar Shaders/Opaque</strong>
+    <small>Neitri　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Neitri カスタム カスタム">
+    <summary><span class="number">107</span><span class="subject"><strong>Neitri/Avatar Shaders/Transparent</strong>
+    <small>Neitri　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。透明度の処理と描画順を維持します。透明用の変換対象は Unity 標準の Unlit 2 種です。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Neitri カスタム カスタム パーティクル 粒子">
+    <summary><span class="number">108</span><span class="subject"><strong>Neitri/GPU Particles/Render</strong>
+    <small>Neitri　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。専用のパーティクル処理と合成を維持します。Unity 標準のメッシュ粒子向け設定は適用しません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Neitri カスタム カスタム">
+    <summary><span class="number">109</span><span class="subject"><strong>Neitri/Graffiti Wall/Wall Surface</strong>
+    <small>Neitri　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　Surface Shader から生成される場合あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Neitri カスタム カスタム">
+    <summary><span class="number">110</span><span class="subject"><strong>Neitri/Clock V3</strong>
+    <small>Neitri　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Neitri カスタム カスタム">
+    <summary><span class="number">111</span><span class="subject"><strong>Neitri/Procedural Space Skybox</strong>
+    <small>Neitri　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。背景の生成方法と描画順を維持します。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Neitri カスタム カスタム">
+    <summary><span class="number">112</span><span class="subject"><strong>Neitri/Wireframe Fade</strong>
+    <small>Neitri　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。透明度の処理と描画順を維持します。透明用の変換対象は Unity 標準の Unlit 2 種です。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Neitri カスタム カスタム">
+    <summary><span class="number">113</span><span class="subject"><strong>Neitri/Wireframe Overlay</strong>
+    <small>Neitri　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。画面の取得や合成を伴う専用処理と描画順を維持します。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Neitri カスタム カスタム">
+    <summary><span class="number">114</span><span class="subject"><strong>Neitri/World Cutout Sphere</strong>
+    <small>Neitri　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし Neitri カスタム カスタム">
+    <summary><span class="number">115</span><span class="subject"><strong>Neitri/World Triplanar Mapped</strong>
+    <small>Neitri　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ソースで名前を確認しました。World Shaders はこの材質のインスタンシング設定を変更しません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし AudioLink 内部・確認用 カスタム 音 音楽">
+    <summary><span class="number">116</span><span class="subject"><strong>AudioLink/Internal/AudioLink</strong>
+    <small>AudioLink　<span>内部・確認用</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。音に連動する処理や内部データの参照を保ちます。AudioLink の材質や表示設定は変えません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし AudioLink カスタム カスタム 音 音楽">
+    <summary><span class="number">117</span><span class="subject"><strong>AudioLink/Examples/ColorChordLights</strong>
+    <small>AudioLink　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。音に連動する処理や内部データの参照を保ちます。AudioLink の材質や表示設定は変えません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし AudioLink カスタム カスタム 音 音楽">
+    <summary><span class="number">118</span><span class="subject"><strong>AudioLink/Examples/ColorChordStrip</strong>
+    <small>AudioLink　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。音に連動する処理や内部データの参照を保ちます。AudioLink の材質や表示設定は変えません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし AudioLink 内部・確認用 カスタム 音 音楽">
+    <summary><span class="number">119</span><span class="subject"><strong>AudioLink/Debug/AudioLinkQuickView</strong>
+    <small>AudioLink　<span>内部・確認用</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。音に連動する処理や内部データの参照を保ちます。AudioLink の材質や表示設定は変えません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし AudioLink 内部・確認用 カスタム 音 音楽">
+    <summary><span class="number">120</span><span class="subject"><strong>AudioLink/Internal/AudioLinkSpectrumUI</strong>
+    <small>AudioLink　<span>内部・確認用</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。音に連動する処理や内部データの参照を保ちます。AudioLink の材質や表示設定は変えません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし AudioLink カスタム カスタム 音 音楽">
+    <summary><span class="number">121</span><span class="subject"><strong>AudioLink/StandardLit</strong>
+    <small>AudioLink　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。音に連動する処理や内部データの参照を保ちます。AudioLink の材質や表示設定は変えません。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし AudioLink 内部・確認用 カスタム 音 音楽">
+    <summary><span class="number">122</span><span class="subject"><strong>AudioLink/Internal/AudioLinkUI</strong>
+    <small>AudioLink　<span>内部・確認用</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。音に連動する処理や内部データの参照を保ちます。AudioLink の材質や表示設定は変えません。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし AudioLink カスタム カスタム 音 音楽">
+    <summary><span class="number">123</span><span class="subject"><strong>AudioLink/Unlit</strong>
+    <small>AudioLink　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。音に連動する処理や内部データの参照を保ちます。AudioLink の材質や表示設定は変えません。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし AudioLink 内部・確認用 カスタム 音 音楽">
+    <summary><span class="number">124</span><span class="subject"><strong>AudioLink/Internal/AudioLink_4Band</strong>
+    <small>AudioLink　<span>内部・確認用</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。音に連動する処理や内部データの参照を保ちます。AudioLink の材質や表示設定は変えません。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし AudioLink カスタム カスタム 音 音楽">
+    <summary><span class="number">125</span><span class="subject"><strong>AudioLink/Surface/AudioReactiveSurface</strong>
+    <small>AudioLink　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。音に連動する処理や内部データの参照を保ちます。AudioLink の材質や表示設定は変えません。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし VRSL カスタム カスタム ステージ 照明">
+    <summary><span class="number">126</span><span class="subject"><strong>VRSL/AudioLink/Other/Discoball</strong>
+    <small>VRSL　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ステージ照明用の個別処理です。制御信号、投影、発光などの設定を保ちます。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし VRSL カスタム カスタム ステージ 照明">
+    <summary><span class="number">127</span><span class="subject"><strong>VRSL/Basic Laser/AudioLink</strong>
+    <small>VRSL　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ステージ照明用の個別処理です。制御信号、投影、発光などの設定を保ちます。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし VRSL カスタム カスタム ステージ 照明">
+    <summary><span class="number">128</span><span class="subject"><strong>VRSL/AudioLink/Standard Mover/Fixture</strong>
+    <small>VRSL　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ステージ照明用の個別処理です。制御信号、投影、発光などの設定を保ちます。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし VRSL カスタム カスタム ステージ 照明">
+    <summary><span class="number">129</span><span class="subject"><strong>VRSL/AudioLink/Standard Mover/Projection</strong>
+    <small>VRSL　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ステージ照明用の個別処理です。制御信号、投影、発光などの設定を保ちます。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし VRSL カスタム カスタム ステージ 照明">
+    <summary><span class="number">130</span><span class="subject"><strong>VRSL/AudioLink/Standard Mover/Volumetric</strong>
+    <small>VRSL　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ステージ照明用の個別処理です。制御信号、投影、発光などの設定を保ちます。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし VRSL カスタム カスタム ステージ 照明">
+    <summary><span class="number">131</span><span class="subject"><strong>VRSL/AudioLink/Standard Static/Fixture</strong>
+    <small>VRSL　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ステージ照明用の個別処理です。制御信号、投影、発光などの設定を保ちます。</p>
+    <p class="meta">インスタンシングの宣言　Surface Shader から生成される場合あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし VRSL カスタム カスタム ステージ 照明">
+    <summary><span class="number">132</span><span class="subject"><strong>VRSL/Standard Static/Surface Shaders/AlphaCutout</strong>
+    <small>VRSL　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ステージ照明用の個別処理です。制御信号、投影、発光などの設定を保ちます。</p>
+    <p class="meta">インスタンシングの宣言　Surface Shader から生成される場合あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし VRSL カスタム カスタム ステージ 照明">
+    <summary><span class="number">133</span><span class="subject"><strong>VRSL/Standard Static/Surface Shaders/Opaque Multi-Channel Bar</strong>
+    <small>VRSL　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ステージ照明用の個別処理です。制御信号、投影、発光などの設定を保ちます。</p>
+    <p class="meta">インスタンシングの宣言　Surface Shader から生成される場合あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし VRSL カスタム カスタム ステージ 照明">
+    <summary><span class="number">134</span><span class="subject"><strong>VRSL/Standard Static/Surface Shaders/Opaque</strong>
+    <small>VRSL　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ステージ照明用の個別処理です。制御信号、投影、発光などの設定を保ちます。</p>
+    <p class="meta">インスタンシングの宣言　Surface Shader から生成される場合あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし VRSL カスタム カスタム ステージ 照明">
+    <summary><span class="number">135</span><span class="subject"><strong>VRSL/Standard Static/Surface Shaders/Transparent</strong>
+    <small>VRSL　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ステージ照明用の個別処理です。制御信号、投影、発光などの設定を保ちます。</p>
+    <p class="meta">インスタンシングの宣言　Surface Shader から生成される場合あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし VRSL カスタム カスタム ステージ 照明">
+    <summary><span class="number">136</span><span class="subject"><strong>VRSL/Other/Discoball</strong>
+    <small>VRSL　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ステージ照明用の個別処理です。制御信号、投影、発光などの設定を保ちます。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし VRSL カスタム カスタム ステージ 照明">
+    <summary><span class="number">137</span><span class="subject"><strong>VRSL/Basic Laser/DMX</strong>
+    <small>VRSL　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ステージ照明用の個別処理です。制御信号、投影、発光などの設定を保ちます。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし VRSL カスタム カスタム ステージ 照明">
+    <summary><span class="number">138</span><span class="subject"><strong>VRSL/Standard Mover/Fixture</strong>
+    <small>VRSL　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ステージ照明用の個別処理です。制御信号、投影、発光などの設定を保ちます。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし VRSL カスタム カスタム ステージ 照明">
+    <summary><span class="number">139</span><span class="subject"><strong>VRSL/Standard Mover/Projection</strong>
+    <small>VRSL　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ステージ照明用の個別処理です。制御信号、投影、発光などの設定を保ちます。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし VRSL カスタム カスタム ステージ 照明">
+    <summary><span class="number">140</span><span class="subject"><strong>VRSL/Standard Mover/Volumetric</strong>
+    <small>VRSL　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ステージ照明用の個別処理です。制御信号、投影、発光などの設定を保ちます。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし VRSL カスタム カスタム ステージ 照明">
+    <summary><span class="number">141</span><span class="subject"><strong>VRSL/Other/Standard</strong>
+    <small>VRSL　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ステージ照明用の個別処理です。制御信号、投影、発光などの設定を保ちます。</p>
+    <p class="meta">インスタンシングの宣言　明示あり。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<details class="row keep" data-route="keep" data-scope="custom" data-keys="維持 変更なし VRSL カスタム カスタム ステージ 照明">
+    <summary><span class="number">142</span><span class="subject"><strong>VRSL/Other/Unlit</strong>
+    <small>VRSL　<span>カスタム</span></small></span>
+    <span class="tag">変更なし</span><i></i></summary>
+    <div class="info"><h3>Tools → Teleology → World Shaders</h3>
+    <p>元のシェーダーを使い続けます。解析結果で使用箇所を確認できます。ステージ照明用の個別処理です。制御信号、投影、発光などの設定を保ちます。</p>
+    <p class="meta">インスタンシングの宣言　参照ソース内で未確認。調査したソースの記録です。自動変更の対象外です。</p>
+    <button class="copy" type="button">シェーダー名をコピー</button></div></details>
+<div id="empty" hidden><strong>一致するシェーダーがありません</strong>
+<p>未登録のシェーダーは Auto Optimize の構造解析で確認してください。GPU Particle Volumes は専用ツールで扱います。</p><button id="showall">一覧に戻る</button></div>
+</div></section></div>
+<footer id="proof"><div class="metahead"><b>検証範囲と制限</b><a href="#top">先頭に戻る ↑</a></div>
+<p>Unity 6000.0、TextMeshPro、VRChat SDK 3.11.0-beta.3 のソースで、標準 22 種の名前を照合しました。World Shaders のカスタム欄は 120 種のうち 26 種を名前の完全一致で検査し、残りの 94 種は変更しません。内部パスと非表示のシェーダーも集計しています。公開ソースの調査対象は 19 リポジトリです。インスタンシング宣言は別の描画パイプラインにだけ存在する場合があります。今回調査した外部パッケージは別途導入してください。LTCGI と有料版は対象外です。</p>
+<p>0.13.0 では既知の名称にもソース・依存関係・描画パスの検査を行います。表は候補の一覧です。最終判定は対象シーンの解析結果で確認してください。</p><p>元のシェーダーによる一括描画と透明変換では、同じ描画条件が既定で 3 件以上必要です。固定壁を使った透明変換には例外があります。制御スクリプトや特殊効果を検出した材質は変更しません。World Shaders ではロック済みの Poiyomi と未登録のシェーダーは元の描画を維持します。Auto Optimize では未知の材質のうち、構造と描画の検査を通ったものを処理できます。</p>
+<p>MToon 10 の基本パスは単眼と両眼で比較しました。MatCap Lit ではプローブごとに遮蔽が変わる場合に差が出たため、該当する候補を外します。透明 2 種はソフトウェア描画で 128 組、計 192 枚を比較しました。描画順とインスタンスの組み合わせはテスト側で指定しています。Unity と VRChat の実機動作、実際のバッチ数、FPS は未検証です。World Shaders で Udon の処理は追加されません。</p>
+<p>外部制御の自動検出には限界があります。必要な材質は「変更しない材質」に指定してください。複製先にも同じ Blueprint ID が残るため、アップロード先に注意してください。</p>
+<p>GPU Particle Volumes は <b>Tools → Teleology → GPU Particle Volumes</b> を使います。標準 Particle System 用の設定とは別です。</p>
+</footer>
+</main>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector), all=selector=>Array.from(document.querySelectorAll(selector));
+const rows=all('.row'), routes=all('button[data-route]'), scopes=all('button[data-scope]'), q=$('#q');
+const normalize=value=>value.normalize('NFKC').toLowerCase().replace(/[\s/_.()-]+/g,'');
+const state={scope:'all',route:'all',report:null,customBlock:false};
+let active=[];
+for(const row of rows){
+ row.shader=row.querySelector('strong').textContent;
+ row.search=normalize([row.shader,row.dataset.keys,row.querySelector('.tag').textContent,row.querySelector('h3').textContent].join(' '));
+ row.addEventListener('toggle',updateExpand);
+}
+function updateExpand(){
+ const opened=active.length>0 && active.every(row=>row.open);
+ $('#expand').textContent=opened?'すべて閉じる':'すべて開く';
+ $('#expand').disabled=!active.length;
+}
+function filter(){
+ const terms=q.value.trim().split(/\s+/u).map(normalize).filter(Boolean);
+ const counts={all:0}, totals={all:0};
+ active=[];
+ for(const row of rows){
+  const {scope,route}=row.dataset;
+  const hit=terms.every(t=>(t==='透明'?row.search.replaceAll('不透明',''):row.search).includes(t));
+  const used=!$('#inUse').checked || (state.report?.get(row.shader)||0)>0;
+  const okScope=state.scope==='all'||scope===state.scope;
+  const okRoute=state.route==='all'||route===state.route;
+  if(hit&&okScope&&used){counts.all++;counts[route]=(counts[route]||0)+1}
+  if(hit&&okRoute&&used){totals.all++;totals[scope]=(totals[scope]||0)+1}
+  row.hidden=!(hit&&okRoute&&okScope&&used);
+  row.classList.remove('last');
+  if(!row.hidden)active.push(row);
+ }
+ if(active.length)active[active.length-1].classList.add('last');
+ for(const button of routes){
+  const id=button.dataset.route;
+  button.setAttribute('aria-pressed',String(state.route===id));
+  button.querySelector('b').textContent=counts[id]||0;
+ }
+ for(const button of scopes){
+  const id=button.dataset.scope;
+  button.setAttribute('aria-pressed',String(state.scope===id));
+  button.querySelector('b').textContent=totals[id]||0;
+ }
+ $('#status').textContent=active.length+' / '+rows.length+' 件';
+ $('#reset').hidden=!(q.value||state.scope!=='all'||state.route!=='all'||$('#inUse').checked);
+ $('#empty').hidden=!!active.length;
+ updateExpand();
+}
+function reset(){
+ state.route='all';state.scope='all';q.value='';$('#inUse').checked=false;filter();q.focus();
+}
+$('#showall').onclick=$('#reset').onclick=reset;
+$('#expand').onclick=()=>{
+ const open=active.some(r=>!r.open);
+ active.forEach(r=>r.open=open);updateExpand();
+};
+routes.forEach(b=>b.onclick=()=>{state.route=b.dataset.route;filter()});
+scopes.forEach(b=>b.onclick=()=>{
+ state.scope=b.dataset.scope;
+ if(state.scope==='custom'&&!state.customBlock)$('#inUse').checked=false;
+ filter();
+});
+q.oninput=filter;
+document.addEventListener('keydown',e=>{
+ if(e.key==='/'&&e.target!==q&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();q.focus();q.select()}
+ if(e.key==='Escape'&&e.target===q){q.value='';filter()}
+});
+for(const b of all('.copy'))b.onclick=async()=>{
+ const row=b.closest('.row'),node=row.querySelector('strong');
+ try{
+  await navigator.clipboard.writeText(row.shader);
+  b.textContent='コピーしました';
+ }catch(_){
+  const range=document.createRange();range.selectNodeContents(node);
+  const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+  let result=false;try{result=document.execCommand('copy')}catch(_){}
+  b.textContent=result?'コピーしました':'選択した名前をコピーしてください';
+ }
+ setTimeout(()=>b.textContent='シェーダー名をコピー',2200);
+};
+function showReport(report,customBlock=false,other=0){
+ state.report=report;
+ state.customBlock=customBlock;
+ $('#using').hidden=!report;
+ for(const row of rows){
+  row.querySelector('em')?.remove();
+  if(!report||!report.has(row.shader))continue;
+  const note=document.createElement('em');
+  note.textContent=report.get(row.shader).toLocaleString('ja-JP')+' 件';
+  row.querySelector('small').append(note);
+ }
+ const message=$('#message');
+ message.className='';
+ if(report){
+  const values=[...report.values()];
+  const n=kind=>rows.filter(r=>r.dataset.scope===kind && (report.get(r.shader)||0)>0).length;
+  message.textContent='標準 '+n('stock')+' 種'+(customBlock?'、カスタム '+n('custom')+' 種':'')+' を使用。掲載分は計 '+values.reduce((x,y)=>x+y,0).toLocaleString('ja-JP')+' スロット。'+(other?' 掲載外 '+other+' 種。':'')+(customBlock?'':' カスタム集計なし。');
+  state.scope=customBlock?'all':'stock';state.route='all';q.value='';
+ }else{message.textContent='';state.scope='all'}
+ $('#inUse').checked=false;
+ filter();
+}
+let reportRevision=0;
+$('#discard').onclick=()=>{reportRevision++;showReport(null)};
+$('#inUse').onchange=()=>{
+ if($('#inUse').checked&&!state.customBlock)state.scope='stock';
+ filter();
+};
+$('#report').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';
+ if(!file)return;
+ const revision=++reportRevision;
+ try{
+  // Keep counts only. Do not display object paths, material data or
+  // arbitrary names from user files. Older standard-only reports still work.
+  const text=await file.slice(0,1048576).text();
+  if(revision!==reportRevision)return;
+  const lines=text.split(/\r?\n/);
+  const stock=new Set(rows.filter(r=>r.dataset.scope==='stock').map(r=>r.shader));
+  const report=new Map(), custom=new Map();
+  const parse=line=>line.match(/^\s*([0-9]{1,10})\s+(.+?)\s*$/);
+  let i=0;
+  for(;i<lines.length&&report.size<stock.size;i++){
+   const match=parse(lines[i]);
+   if(!match||!stock.has(match[2]))continue;
+   if(report.has(match[2]))throw new Error('duplicate');
+   report.set(match[2],Number(match[1]));
+  }
+  if(report.size!==stock.size)throw new Error('incomplete');
+  while(i<lines.length&&!lines[i].trim())i++;
+  const customBlock=lines[i]?.trim().startsWith('カスタムの使用数')||false;
+  if(customBlock){
+   for(i++;i<lines.length&&lines[i].trim();i++){
+    const match=parse(lines[i]);
+    if(!match||stock.has(match[2])||custom.has(match[2]))throw new Error('custom count');
+    custom.set(match[2],Number(match[1]));
+   }
+   if(i===lines.length)throw new Error('incomplete');
+   for(const row of rows)if(row.dataset.scope==='custom'){
+    report.set(row.shader,custom.get(row.shader)||0);
+    custom.delete(row.shader);
+   }
+  }
+  showReport(report,customBlock,[...custom.values()].filter(x=>x>0).length);
+ }catch(_){
+  if(revision!==reportRevision)return;
+  showReport(null);
+  $('#message').className='error';
+  $('#message').textContent='使用数の集計を読み取れません。Auto Optimize の Plan.txt または World Shaders の Report.txt を指定してください。';
+ }
+};
+filter();
+</script>
+</body>
+</html>

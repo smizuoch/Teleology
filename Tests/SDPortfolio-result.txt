@@ -1,0 +1,5 @@
+PASS 750 random small scenes and explicit exhaustive controls including 65,536 binary assignments
+PASS 19 malformed and overflow inputs rejected
+PASS bounded 2,048 buckets, 12,288 alternatives, six repeatable portfolios within 64 MiB, best 67108295 bytes
+PASS 70,000-way bucket, constrained adversary, large non-binding budget exactness
+PASS 65881 assertions, synthetic objective, no frame-time measurement

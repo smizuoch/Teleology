@@ -1,0 +1,4 @@
+Randomized grid, estimated 64-byte line visits 36017 -> 3125
+Flat 65x65, triangles 8192 -> 6146, area 1, boundary fixed, movement 0.01562, candidate 0.03
+Architecture 8192 triangles, 4 chunks, held-out proxy reduction 0.6957
+PASS 803 checks

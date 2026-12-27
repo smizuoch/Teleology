@@ -1,0 +1,2440 @@
+{
+  "status": "pass",
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "scope": "Synthetic VRCLV on translated SPI shaders. RGBA32F readback. No native Unity, VRChat or HMD.",
+  "reference": "SD_PAIR",
+  "test": "SD_PAIR_EXACT",
+  "size_per_eye": [
+    128,
+    128
+  ],
+  "sources": {
+    "Expansion.shader": "12509ee3cdb7296177a2786dcc61341e68531212812ab8cb83263e9abf697830",
+    "SDLight.cginc": "222c38ce90b093164ff46f73754ac44acf21d77081d346da5e1f399e36e3e54c",
+    "SDNormals.cginc": "880ad9fde9a7ebc2f0e55b2cb1c6bf00299e913a28808d02fd57c2bf87c89287",
+    "StereoOcclusion.cginc": "752fec7fcbf322f40e48c16eebbabd3146031717d467e67585b2bbdc214df058",
+    "StereoLight.cginc": "b4bd1afebf800d28fb2096ec4c840a38dfa671a0a2e92b6c4eb8fc8aea8c9231",
+    "VRCLV/LightVolumes.cginc": "2a58b7643e5ed283576f33e1dd9a6b68e88d19880c9dc537f769e6653f3aa3d4",
+    "VRCLV/LightVolumesBuildConfig.cginc": "2cbfe32dd2b0bdabcc2b1207498b2f732bed1b50aca43fba013205db33928d28"
+  },
+  "stereo_comparisons": 98,
+  "draws": 196,
+  "separate_control_draws": 98,
+  "compared_pixels": 3211264,
+  "foreground": 786936,
+  "max_abs": 1.7881393432617188e-07,
+  "mismatched_float_pixels": 57433,
+  "mismatched_rgba8_pixels": 0,
+  "vertex_approximation_controls": {
+    "local_solid": {
+      "interior": {
+        "max_abs": 0.18236815929412842,
+        "mismatched_rgba8_pixels": 8190
+      },
+      "single_cell": {
+        "max_abs": 0.000912979245185852,
+        "mismatched_rgba8_pixels": 1156
+      },
+      "one_texel_differs": {
+        "max_abs": 0.0034881234169006348,
+        "mismatched_rgba8_pixels": 2444
+      },
+      "inside_island": {
+        "max_abs": 0.2521871030330658,
+        "mismatched_rgba8_pixels": 8190
+      },
+      "shadow_at_volume": {
+        "max_abs": 0.507885217666626,
+        "mismatched_rgba8_pixels": 8190
+      },
+      "mixed": {
+        "max_abs": 0.40476101636886597,
+        "mismatched_rgba8_pixels": 8140
+      }
+    },
+    "table_texture": {
+      "interior": {
+        "max_abs": 0.1614537537097931,
+        "mismatched_rgba8_pixels": 8192
+      },
+      "single_cell": {
+        "max_abs": 0.000651136040687561,
+        "mismatched_rgba8_pixels": 922
+      },
+      "one_texel_differs": {
+        "max_abs": 0.0036145150661468506,
+        "mismatched_rgba8_pixels": 2486
+      },
+      "inside_island": {
+        "max_abs": 0.26049888134002686,
+        "mismatched_rgba8_pixels": 8184
+      },
+      "shadow_at_volume": {
+        "max_abs": 0.32269173860549927,
+        "mismatched_rgba8_pixels": 8192
+      },
+      "mixed": {
+        "max_abs": 0.35798555612564087,
+        "mismatched_rgba8_pixels": 8133
+      }
+    }
+  },
+  "cases": {
+    "local_solid": {
+      "disabled": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          0
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          8192,
+          0,
+          0
+        ]
+      },
+      "empty": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          0
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "probe_smooth": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          0
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          8192,
+          0,
+          0
+        ]
+      },
+      "probe_isotropic_smooth": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          0
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "probe_flat_oblique": {
+        "foreground": [
+          4034,
+          4125
+        ],
+        "max_abs": 5.960464477539063e-08,
+        "mismatched_float_pixels": 2532,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          0
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8159,
+          0
+        ]
+      },
+      "probe_partial_strength": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          0
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "interior": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 1.1920928955078125e-07,
+        "mismatched_float_pixels": 5143,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "interior_fine": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 1.1920928955078125e-07,
+        "mismatched_float_pixels": 5155,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "uniform": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "uniform_smooth": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "single_cell": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          2,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "one_texel_differs": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          8,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "constant_l0_varying_l1": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          24,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "single_cell_flat_uniform": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          27,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "single_cell_oblique_uniform": {
+        "foreground": [
+          4034,
+          4125
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24477
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          27,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8159,
+          0
+        ]
+      },
+      "single_cell_smooth_uniform": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          27,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "single_cell_uniform_strength": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          27,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "single_cell_uniform_bias": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          27,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "single_cell_uniform_fine": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          297,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "single_cell_uniform_point": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "uniform_point_far": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          27,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "uniform_point_touching": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "uniform_additive_only": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          27,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "uniform_additive_only_point": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          8192,
+          0,
+          0
+        ]
+      },
+      "uniform_probe_and_additive": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          27,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "uniform_additive_and_regular": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          49152
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          54,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "uniform_additive_and_regular_limited": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          27,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "uniform_two_additive": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          49152
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          54,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "uniform_two_additive_limit_one": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          27,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "uniform_additive_crossing": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          12696
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          12696
+        ],
+        "routes_fallback_shared_selected": [
+          8192,
+          0,
+          0
+        ]
+      },
+      "outside_probes": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          0
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "outside_fallback": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          8192,
+          0,
+          0
+        ]
+      },
+      "transition": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          8664
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          8664
+        ],
+        "routes_fallback_shared_selected": [
+          8192,
+          0,
+          0
+        ]
+      },
+      "narrow_edge": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          8192,
+          0,
+          0
+        ]
+      },
+      "transition_smoothed": {
+        "foreground": [
+          4034,
+          4125
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          6924
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          6924
+        ],
+        "routes_fallback_shared_selected": [
+          8159,
+          0,
+          0
+        ]
+      },
+      "two_volumes": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          28536
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          28536
+        ],
+        "routes_fallback_shared_selected": [
+          8192,
+          0,
+          0
+        ]
+      },
+      "other_interior": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "inside_island": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          25248
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          25248
+        ],
+        "routes_fallback_shared_selected": [
+          8192,
+          0,
+          0
+        ]
+      },
+      "guard_extrapolated_samples": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          8664
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          2,
+          0,
+          8664
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "overlap_rotated": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          28536
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          28536
+        ],
+        "routes_fallback_shared_selected": [
+          8192,
+          0,
+          0
+        ]
+      },
+      "additive": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          33240
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          33240
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "additive_only": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          8664
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          8664
+        ],
+        "routes_fallback_shared_selected": [
+          8192,
+          0,
+          0
+        ]
+      },
+      "point_only": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          0
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          8192,
+          0,
+          0
+        ]
+      },
+      "point_out_of_range": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          0
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "point_at_volume": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 1.7881393432617188e-07,
+        "mismatched_float_pixels": 5520,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "shadow_at_volume": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 1.1920928955078125e-07,
+        "mismatched_float_pixels": 5569,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "point_moved": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 1.1920928955078125e-07,
+        "mismatched_float_pixels": 5660,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "mixed": {
+        "foreground": [
+          4034,
+          4125
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          39327
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          39327
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8159
+        ]
+      },
+      "visible_right_only": {
+        "foreground": [
+          0,
+          384
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          384
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          384
+        ],
+        "routes_fallback_shared_selected": [
+          384,
+          0,
+          0
+        ]
+      }
+    },
+    "table_texture": {
+      "disabled": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          0
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          8192,
+          0,
+          0
+        ]
+      },
+      "empty": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          0
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "probe_smooth": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          0
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          8192,
+          0,
+          0
+        ]
+      },
+      "probe_isotropic_smooth": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          0
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "probe_flat_oblique": {
+        "foreground": [
+          4034,
+          4125
+        ],
+        "max_abs": 5.960464477539063e-08,
+        "mismatched_float_pixels": 1031,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          0
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8159,
+          0
+        ]
+      },
+      "probe_partial_strength": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          0
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "interior": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 1.1920928955078125e-07,
+        "mismatched_float_pixels": 5067,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "interior_fine": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 1.1920928955078125e-07,
+        "mismatched_float_pixels": 5094,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "uniform": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "uniform_smooth": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "single_cell": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          2,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "one_texel_differs": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          8,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "constant_l0_varying_l1": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          24,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "single_cell_flat_uniform": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          27,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "single_cell_oblique_uniform": {
+        "foreground": [
+          4034,
+          4125
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24477
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          27,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8159,
+          0
+        ]
+      },
+      "single_cell_smooth_uniform": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          27,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "single_cell_uniform_strength": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          27,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "single_cell_uniform_bias": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          27,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "single_cell_uniform_fine": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          297,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "single_cell_uniform_point": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "uniform_point_far": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          27,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "uniform_point_touching": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "uniform_additive_only": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          27,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "uniform_additive_only_point": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          8192,
+          0,
+          0
+        ]
+      },
+      "uniform_probe_and_additive": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          27,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "uniform_additive_and_regular": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          49152
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          54,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "uniform_additive_and_regular_limited": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          27,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "uniform_two_additive": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          49152
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          54,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "uniform_two_additive_limit_one": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          27,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "uniform_additive_crossing": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          12696
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          12696
+        ],
+        "routes_fallback_shared_selected": [
+          8192,
+          0,
+          0
+        ]
+      },
+      "outside_probes": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          0
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "outside_fallback": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          8192,
+          0,
+          0
+        ]
+      },
+      "transition": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          8664
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          8664
+        ],
+        "routes_fallback_shared_selected": [
+          8192,
+          0,
+          0
+        ]
+      },
+      "narrow_edge": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          8192,
+          0,
+          0
+        ]
+      },
+      "transition_smoothed": {
+        "foreground": [
+          4034,
+          4125
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          6924
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          6924
+        ],
+        "routes_fallback_shared_selected": [
+          8159,
+          0,
+          0
+        ]
+      },
+      "two_volumes": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          28536
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          28536
+        ],
+        "routes_fallback_shared_selected": [
+          8192,
+          0,
+          0
+        ]
+      },
+      "other_interior": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "inside_island": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          25248
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          25248
+        ],
+        "routes_fallback_shared_selected": [
+          8192,
+          0,
+          0
+        ]
+      },
+      "guard_extrapolated_samples": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          8664
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          2,
+          0,
+          8664
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "overlap_rotated": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          28536
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          28536
+        ],
+        "routes_fallback_shared_selected": [
+          8192,
+          0,
+          0
+        ]
+      },
+      "additive": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          33240
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          33240
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "additive_only": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          8664
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          8664
+        ],
+        "routes_fallback_shared_selected": [
+          8192,
+          0,
+          0
+        ]
+      },
+      "point_only": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          0
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          8192,
+          0,
+          0
+        ]
+      },
+      "point_out_of_range": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          0
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          0
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          8192,
+          0
+        ]
+      },
+      "point_at_volume": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 1.7881393432617188e-07,
+        "mismatched_float_pixels": 5558,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "shadow_at_volume": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 1.1920928955078125e-07,
+        "mismatched_float_pixels": 5556,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "point_moved": {
+        "foreground": [
+          4096,
+          4096
+        ],
+        "max_abs": 1.1920928955078125e-07,
+        "mismatched_float_pixels": 5548,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          24576
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          24576
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8192
+        ]
+      },
+      "mixed": {
+        "foreground": [
+          4034,
+          4125
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          39327
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          39327
+        ],
+        "routes_fallback_shared_selected": [
+          0,
+          0,
+          8159
+        ]
+      },
+      "visible_right_only": {
+        "foreground": [
+          0,
+          384
+        ],
+        "max_abs": 0.0,
+        "mismatched_float_pixels": 0,
+        "mismatched_rgba8_pixels": 0,
+        "atlas_reads_vs_gs_fs_reference": [
+          0,
+          0,
+          384
+        ],
+        "atlas_reads_vs_gs_fs_test": [
+          0,
+          0,
+          384
+        ],
+        "routes_fallback_shared_selected": [
+          384,
+          0,
+          0
+        ]
+      }
+    }
+  }
+}

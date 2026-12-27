@@ -1,0 +1,1 @@
+PASS 1005 geometry accounting checks. Unlit mock renderers, no material slot meshes, no Unity.

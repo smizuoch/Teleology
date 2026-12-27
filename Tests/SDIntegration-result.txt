@@ -1,0 +1,2 @@
+Synthetic 16-trial run. 592 heuristic evaluations. 4 cells. Max ancestry 4. Veto #5, selected #6.
+PASS 37 integration checks, constrained plans, fallback, TSV and project cache

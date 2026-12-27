@@ -1,0 +1,36 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "size": 96,
+  "pass": "VRM10/MToon10 BiRP ForwardBase",
+  "objects": 3,
+  "variants": [
+    {
+      "spi": false,
+      "cutout": false,
+      "covered": 1670,
+      "max_rgba_error": 0.0,
+      "max_depth_error": 0.0
+    },
+    {
+      "spi": false,
+      "cutout": true,
+      "covered": 995,
+      "max_rgba_error": 0.0,
+      "max_depth_error": 0.0
+    },
+    {
+      "spi": true,
+      "cutout": false,
+      "covered": 3342,
+      "max_rgba_error": 0.0,
+      "max_depth_error": 0.0
+    },
+    {
+      "spi": true,
+      "cutout": true,
+      "covered": 2004,
+      "max_rgba_error": 0.0,
+      "max_depth_error": 0.0
+    }
+  ]
+}

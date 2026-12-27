@@ -1,0 +1,1 @@
+PASS 153 holdout assertions, injected SDR/HDR/depth faults in both eyes and all repetitions. Synthetic readback only.

@@ -1,0 +1,17 @@
+trial	depth	parent1	parent2	operator	mask	rank	recipe	late	swap	slice	side	acquisition	eligible	applied	bytes	ratio	noise	reward	cell	result
+1	1	0	0	基準	31	0	0	False	False	0	0	1.283914	True	31	561600	0.8015025	0.03	0.5054926	159	qualified
+2	1	0	0	再出発	31	2	8	True	True	16	2	1.125579	True	31	374400	0.855939	0.03	0.3421829	127	qualified
+3	2	2	0	機能選択	23	0	0	False	True	16	2	0.8887233	True	23	0	0.925	0.03	0.135	23	qualified
+4	1	0	0	再出発	13	2	15	True	False	0	0	0.9112933	False	13	166400	-	-	-0.42	-1	rejected
+5	1	0	0	再出発	27	1	1	False	True	2	2	0.9545942	True	27	499200	0.6347106	0.03	1	155	vetoed
+6	2	5	0	配置	27	1	0	False	True	2	2	1.155194	True	27	499200	0.6281065	0.03	1	155	selected
+7	2	5	0	順序	27	1	1	False	False	2	2	1.120432	False	27	499200	1.48	0.03	-1	-1	rejected
+8	2	2	1	交配	31	2	0	False	True	0	0	1.072764	True	31	499200	0.7313147	0.03	0.716056	159	qualified
+9	3	8	0	部分集合	31	2	0	False	True	1	2	1.081452	True	31	499200	0.7713147	0.03	0.596056	159	qualified
+10	3	8	0	配置	31	0	0	False	True	0	0	0.9204906	True	31	561600	0.7115025	0.03	0.7754926	159	qualified
+11	4	10	5	交配	31	0	0	False	True	2	2	0.9309918	False	31	561600	-	-	-0.42	-1	rejected
+12	4	5	10	交配	27	0	1	False	True	0	0	0.9628129	True	27	561600	0.6815025	0.03	0.8654926	155	qualified
+13	2	5	0	部分集合	27	1	1	False	True	1	2	0.9824063	True	27	499200	0.7347106	0.03	0.7058682	155	qualified
+14	4	10	0	機能選択	27	0	0	False	True	0	0	1.007757	True	27	561600	0.6815025	0.03	0.8654926	155	qualified
+15	4	10	0	配置	31	1	0	False	True	0	0	0.7940242	True	31	499200	0.7181065	0.03	0.7556804	159	qualified
+16	2	5	0	部分集合	27	1	1	False	True	0	0	0.9102154	True	27	499200	0.6947106	0.03	0.8258682	155	qualified

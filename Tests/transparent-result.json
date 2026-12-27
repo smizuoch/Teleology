@@ -1,0 +1,49 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "resolution": 96,
+  "programs": 52,
+  "comparisons": 128,
+  "eye_images": 192,
+  "checks": {
+    "Transparent_mono": {
+      "comparisons": 30,
+      "eye_images": 30,
+      "programs": 13,
+      "max_rgba_error": 0.0,
+      "max_depth_error": 0.0
+    },
+    "Cutout_mono": {
+      "comparisons": 34,
+      "eye_images": 34,
+      "programs": 13,
+      "max_rgba_error": 0.0,
+      "max_depth_error": 0.0
+    },
+    "Transparent_SPI": {
+      "comparisons": 30,
+      "eye_images": 60,
+      "programs": 13,
+      "max_rgba_error": 0.0,
+      "max_depth_error": 0.0
+    },
+    "Cutout_SPI": {
+      "comparisons": 34,
+      "eye_images": 68,
+      "programs": 13,
+      "max_rgba_error": 0.0,
+      "max_depth_error": 0.0
+    }
+  },
+  "sha256": {
+    "AlphaUnlit.cginc": "5ac88ffb14eef922d62276b06da37bab8922a1ea3b1fe0f9c5297dd5a8e6431b",
+    "Wall.cginc": "548e53bf1e371cf91545d2e07ee0e3a0589a2b0a0f9070245424884e95eebdc8",
+    "HiZ.cginc": "3dd6f5d96841975379420dd50142822bd328b2ce976c9a939e969b0756572b0c",
+    "VisibilityVariants.cginc": "f87e769bd3ae2061e0e90da57f118972354ca3a0c803cf80750193ba471c487e",
+    "UnityCG.cginc": "43a766dc7983449c8473915d0ca732ac52827935caf663cd8ac01cca48c85613",
+    "Unlit-Alpha.shader": "27e61dee6737334a0578622d7b7425241c2cc2bfa725ca3465dc75069fbb6d4f",
+    "Transparent.shader": "3a1d0d87a677824fdcfb17d073f07dec583d45adae291215fa381905bb421267",
+    "Unlit-AlphaTest.shader": "4a58f9c4c8a4e632f70c0bae79d8ee9509e0f540a3063d2584d015adafea731d",
+    "Cutout.shader": "56ca7c23502615002434d74b97b96a619913ce213250e51a740e7048017ba6be"
+  },
+  "scope": "Translated shader stages, manual state and order. No Unity player, VRChat or timing."
+}

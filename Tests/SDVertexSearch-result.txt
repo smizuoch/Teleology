@@ -1,0 +1,2 @@
+Refined 50/64 synthetic meshes, summed 64/128 byte line estimates 2376677 -> 2085253
+PASS 1597427 checks on index order, attributes, submeshes, cost guards and deterministic local search

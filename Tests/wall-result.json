@@ -1,0 +1,1 @@
+{"status": "pass", "seed": 48261, "controls": 10, "samples": 102400, "fully_hidden": 18649, "partially_hidden_corners": 12426, "rejected": 12594, "rejected_positive_side": 6353, "rejected_negative_side": 6241, "false_rejections": 0, "center_only_false_rejections": 4985}

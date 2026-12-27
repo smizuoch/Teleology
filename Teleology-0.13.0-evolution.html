@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Teleology 0.13.0 ｜ 自己進化の記録</title>
+<style>
+:root{--ink:#192433;--muted:#5a6778;--edge:#dfe5e9;--mint:#007664;--sea:#055b53;--blue:#315e9a;--red:#a3402e;--paper:#f4f6f8;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;font-variant-numeric:tabular-nums}
+button{color:inherit;font:inherit;cursor:pointer;border:0;border-radius:8px;background:transparent;padding:0}
+button:focus-visible,summary:focus-visible{outline:3px solid #3881ef;outline-offset:3px}
+button:hover{filter:brightness(.94)}
+header{background:#182532;color:#fff}
+.wrap{width:min(1200px,94%);margin:auto}
+.flex,.tools,.brand,.badges{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.flex{justify-content:space-between}
+header .wrap{padding:15px 0}
+.brand{font-size:19px;font-weight:650;letter-spacing:-.5px;gap:9px}
+.brand small{font:12px var(--mono);color:#adc3cc}
+.tools{gap:10px;font-size:13px}
+#open{background:#85ebcf;color:#10332d;font-weight:bold;padding:8px 15px}
+#reset{padding:6px 10px;color:#e2eced;border:1px solid #4b5a67}
+#source{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:20px;background:#dcf5eb;color:#175d51;font-size:12px;font-weight:700}
+#source.demo{background:#fff1d7;color:#804b02}
+main{padding-bottom:32px}
+.intro{margin:25px 0 16px;gap:8px}
+h1,h2,h3,p{margin:0}
+h1{font-size:24px;letter-spacing:.01em;line-height:1.4}
+h2{font-size:16px;line-height:1.4}
+h3{font-size:12px;color:var(--muted);margin:17px 0 6px}
+.tip,.small,footer{color:var(--muted);font-size:12px}
+#alert{background:#ffebe2;color:#97361f;padding:12px;border:1px solid #efd1c2;margin:12px 0;border-radius:8px}
+.card{background:white;border-radius:14px;border:1px solid var(--edge);box-shadow:0 2px 4px #172e4804;min-width:0}
+.summary{display:grid;grid-template-columns:minmax(190px,1.5fr) repeat(3,minmax(140px,1fr));margin-bottom:18px;overflow:hidden}
+.metric{padding:18px 22px}
+.metric+.metric{border-left:1px solid var(--edge)}
+.metric:first-child{color:#fff;background:#114e49;text-align:left;border-radius:0}
+.metric:first-child .small{color:#cfede8}
+.metric b{display:block;font-size:25px;line-height:1.45;font-weight:700}
+.metric .name{font-size:12px;font-weight:600}
+.layout{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(340px,1fr);gap:18px;align-items:start}
+.cardhead{padding:18px 20px 10px}
+.group{display:flex;gap:2px;padding:3px;background:#eef2f5;border-radius:9px;font-size:12px;color:var(--muted)}
+.group button{padding:4px 12px}
+.group button[aria-pressed="true"]{background:white;color:var(--ink);font-weight:700;box-shadow:0 1px 3px #213b571a;border-radius:6px}
+.grid{display:grid;grid-template-columns:45px 58px 58px minmax(90px,1fr) 84px 68px;align-items:center;text-align:left;gap:8px;width:100%;padding:0 19px}
+.thead{color:var(--muted);font-size:11px;min-height:39px;background:#f9fafb;border-block:1px solid var(--edge);margin-top:4px}
+.align{text-align:right}
+.row{min-height:47px;border-radius:0;border-bottom:1px solid #e9edf0;font-size:12px;position:relative}
+.row:hover{background:#f5f9fb;filter:none}
+.row[aria-current=true]{background:#edfaf6;box-shadow:inset 4px 0 var(--mint)}
+.id,.ratio,.axis{font-family:var(--mono)}
+.id{font-weight:700;font-size:14px}
+.ratio{font-size:13px;font-weight:bold}
+.ratio small{display:block;font:10.5px/1.2 var(--mono);color:var(--muted);margin:1px 0 2px}
+.track{display:block;position:relative;height:24px;--c:#4b73aa;background:linear-gradient(to right,#e5eaee,#e5eaee) 0 50%/100% 1px no-repeat}
+.track:before{content:"";position:absolute;height:47px;width:1px;background:#a8b5c2;left:var(--base);top:-11px}
+.axis{display:block;position:relative;height:18px;text-align:left}
+.axis span{position:absolute;left:var(--base);transform:translateX(-50%);white-space:nowrap;color:#384b60}
+.band{height:10px;position:absolute;border-radius:8px;top:7px;background:var(--c);opacity:.25}
+.dot{position:absolute;transform:translateX(-50%);height:10px;width:10px;top:7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px white}
+.track.selected{--c:var(--mint)}.track.rejected{--c:#8693a2}.track.vetoed{--c:var(--red)}
+.pill{font-size:11px;border-radius:5px;padding:3px 8px;background:#eaf1fc;color:#305489;font-weight:700;white-space:nowrap;text-align:center}
+.pill.selected{background:#d5f5e9;color:var(--sea)}.pill.rejected{background:#edf0f2;color:var(--muted)}.pill.vetoed{background:#ffebe6;color:var(--red)}
+.row .pill{justify-self:end}
+.legend{padding:14px 20px;font-size:12px;color:var(--muted);line-height:1.8}
+.legend b{color:var(--ink)}
+.noRows{text-align:center;padding:22px;color:var(--muted)}
+#info{position:sticky;top:12px;scroll-margin-top:12px;padding:19px 21px}
+#focusTitle{font-size:18px}
+#info .id{font-size:18px}
+#info p{font-size:12px}
+#info .tip{margin:6px 0}
+.break{margin:13px 0;border-top:1px solid var(--edge)}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 5px}
+#stats div{background:#f2f6f8;padding:10px 13px;border-radius:9px}
+#stats b{display:block;font:700 21px/1.5 var(--mono)}
+#assessment{color:var(--sea);font-weight:600}
+.badges{gap:6px}
+.jump,#back{font:600 13px var(--mono);padding:5px 9px;background:#eef4fa;color:#315b90;border:1px solid #d7e4f3;border-radius:6px}
+#changes p{margin-top:6px;line-height:1.8}
+.chip{background:#e4f5ee;color:var(--sea);border-radius:5px;padding:3px 7px;font-size:12px}
+.chip.skip{background:#edf0f2;color:#566170;text-decoration:line-through}
+#settings p{margin-top:6px}
+#back{display:none}
+details{padding:14px 18px;color:var(--muted);font-size:12px;margin-top:16px}
+summary{color:var(--ink);cursor:pointer;font-size:13px;font-weight:600}
+details p{margin-top:9px}
+footer{margin:15px 2px}
+body.drop:after{content:"Evolution.tsv をここにドロップ";position:fixed;inset:14px;border:3px dashed #20b996;border-radius:20px;background:#e5fff6ed;display:grid;place-items:center;font-weight:700;font-size:18px;color:#005e4e;pointer-events:none}
+@media(max-width:1020px){.layout{grid-template-columns:1fr}#info{position:static}#back{display:block;margin-top:16px;font-family:inherit}.metric{padding:15px}}
+@media(max-width:680px){
+.wrap{width:94%}header .wrap{padding:11px 0}.brand{font-size:17px}h1{font-size:21px}.intro{margin:18px 0 10px}.tools{gap:6px}
+.summary{grid-template-columns:1fr 1fr;gap:0}.metric{padding:12px}.metric:nth-child(3){border-left:0}.metric:nth-child(n+3){border-top:1px solid var(--edge)}
+.metric b{font-size:21px}.metric .small{font-size:11px}
+.grid{padding:0 11px;grid-template-columns:34px 47px minmax(44px,1fr) 65px 56px;gap:5px;font-size:11px}
+.gen{display:none}.pill{padding:3px 5px;font-size:10px}.ratio{font-size:12px}.ratio small{font-size:10px}.id{font-size:12px}.legend,.cardhead{padding:12px}.cardhead{gap:7px}
+.group button{padding:4px 8px}#info{padding:15px}.row{min-height:48px}
+}
+@media(max-width:370px){.grid{grid-template-columns:31px minmax(60px,1fr) 61px 56px}.op{display:none}}
+</style>
+<header><div class="wrap flex">
+<div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22V9h7m-7 7h11a7 7 0 0 0 7-7M6 16h11a7 7 0 0 1 7 7" fill="none" stroke="#88ebd1" stroke-width="2.2"/><g fill="#88ebd1"><circle cx="6" cy="23" r="3.5"/><circle cx="24" cy="7" r="3.5"/><circle cx="24" cy="25" r="3.5"/></g><circle cx="13" cy="9" r="3" fill="white"/></svg>Teleology <small>0.13.0</small></div>
+<div class="tools"><button id="reset">サンプル</button><button id="open">Evolution.tsv を開く</button><input id="file" type="file" accept=".tsv,text/tab-separated-values" hidden></div>
+</div></header>
+<main class="wrap">
+<div class="flex intro"><div class="flex"><h1>自己進化の記録</h1><span id="source" role="status"></span></div><div class="tip">ファイルはこの端末内で処理します。ドラッグ＆ドロップ対応</div></div>
+<p id="alert" role="alert" hidden></p>
+<div id="content" hidden>
+<section class="card summary" aria-label="探索結果">
+<button class="metric" id="winner"><span class="name">最終判断</span><b id="winId"></b><span class="small" id="winDesc"></span></button>
+<div class="metric"><div class="name">比較を通過した案</div><b id="count"></b><div class="small">最終検査の前</div></div>
+<div class="metric"><div class="name">最も深い世代</div><b id="depth"></b><div class="small">親のない案は第 1 世代</div></div>
+<div class="metric"><div class="name">特性の区分数</div><b id="cells"></b><div class="small">適用機能と配置容量で分類</div></div>
+</section>
+<div class="layout">
+<section class="card" id="chart">
+<div class="cardhead flex"><h2>試行別の描画時間比</h2><div class="group" aria-label="表示対象"><button id="all" aria-pressed="true">全試行</button><button id="passed" aria-pressed="false">比較通過</button></div></div>
+<div class="grid thead"><span>試行</span><span class="gen">世代</span><span class="op">操作</span><span class="axis"><span>100%</span></span><span class="align">元の時間比</span><span class="align">判定</span></div>
+<div id="list"></div>
+<div class="legend"><b>左ほど短時間</b>　縦線は変更前の時間、点は測定比、帯は判定幅です。各行を選ぶと親と変更点を確認できます。<br>読み戻しを除いた Unity Editor の Camera.Render 呼び出し時間です。VRChat の FPS や GPU 単体の実測値ではありません。</div>
+</section>
+<aside id="info" class="card" aria-label="試行の詳細" tabindex="-1">
+<div class="flex"><h2 id="focusTitle"></h2><span id="decision"></span></div>
+<p id="reason" class="tip"></p>
+<div id="stats"><div><span class="small">元の時間比</span><b id="ratio"></b></div><div><span class="small">判定幅</span><b id="noise"></b></div></div>
+<p id="assessment"></p>
+<div class="break"></div>
+<h3>親の試行と変更点</h3>
+<div id="parents" class="badges"></div>
+<div id="changes"></div>
+<h3>この案を使った次の試行</h3><div class="badges" id="children"></div>
+<div class="break"></div>
+<h3>提案した順序と適用段階</h3>
+<div id="stages" class="badges"></div>
+<p class="tip">緑は試行内で適用、取り消し線は見送りです。</p>
+<div id="settings"></div>
+<button id="back">↑ 一覧へ戻る</button>
+</aside>
+</div>
+<details class="card"><summary>記録の読み方と検査範囲</summary>
+<p>Auto Optimize で自己進化を使った後、生成先にある Evolution.tsv を開いてください。UTF-8、最大 128 KiB、24 試行まで対応します。ファイルは送信・保存されません。</p>
+<p>「比較通過」は探索中の基準を満たした案です。最終検査に進まない場合もあり、「採用」とは区別しています。最終結果の列がない途中記録では、時間の最小値から採用案を推定しません。</p>
+<p>色・深度・HDR の判定は指定したカメラの範囲に限られます。全視点、実機の両眼表示、鏡、すべての時間変化を保証するものではありません。詳しい理由は同じフォルダーの Build.txt で確認してください。</p>
+<p>判定幅は再描画のばらつきや視点間の差を含む比較用の目安です。統計的な信頼区間ではありません。報酬は次の候補を作るための学習値で、速度改善率ではありません。配置容量は統合と分割に使うバッファの推定量です。</p>
+</details>
+<footer>Teleology　/　Unity Editor 専用の探索ログ　・　ローカル表示</footer>
+</div>
+</main>
+<script>
+"use strict";
+const demo="trial\tdepth\tparent1\tparent2\toperator\tmask\trank\trecipe\tlate\tswap\tslice\tside\tacquisition\teligible\tapplied\tbytes\tratio\tnoise\treward\tcell\tresult\n1\t1\t0\t0\t基準\t31\t0\t0\tFalse\tFalse\t0\t0\t1.283914\tTrue\t31\t561600\t0.8015025\t0.03\t0.5054926\t159\tqualified\n2\t1\t0\t0\t再出発\t31\t2\t8\tTrue\tTrue\t16\t2\t1.125579\tTrue\t31\t374400\t0.855939\t0.03\t0.3421829\t127\tqualified\n3\t2\t2\t0\t機能選択\t23\t0\t0\tFalse\tTrue\t16\t2\t0.8887233\tTrue\t23\t0\t0.925\t0.03\t0.135\t23\tqualified\n4\t1\t0\t0\t再出発\t13\t2\t15\tTrue\tFalse\t0\t0\t0.9112933\tFalse\t13\t166400\t-\t-\t-0.42\t-1\trejected\n5\t1\t0\t0\t再出発\t27\t1\t1\tFalse\tTrue\t2\t2\t0.9545942\tTrue\t27\t499200\t0.6347106\t0.03\t1\t155\tvetoed\n6\t2\t5\t0\t配置\t27\t1\t0\tFalse\tTrue\t2\t2\t1.155194\tTrue\t27\t499200\t0.6281065\t0.03\t1\t155\tselected\n7\t2\t5\t0\t順序\t27\t1\t1\tFalse\tFalse\t2\t2\t1.120432\tFalse\t27\t499200\t1.48\t0.03\t-1\t-1\trejected\n8\t2\t2\t1\t交配\t31\t2\t0\tFalse\tTrue\t0\t0\t1.072764\tTrue\t31\t499200\t0.7313147\t0.03\t0.716056\t159\tqualified\n9\t3\t8\t0\t部分集合\t31\t2\t0\tFalse\tTrue\t1\t2\t1.081452\tTrue\t31\t499200\t0.7713147\t0.03\t0.596056\t159\tqualified\n10\t3\t8\t0\t配置\t31\t0\t0\tFalse\tTrue\t0\t0\t0.9204906\tTrue\t31\t561600\t0.7115025\t0.03\t0.7754926\t159\tqualified\n11\t4\t10\t5\t交配\t31\t0\t0\tFalse\tTrue\t2\t2\t0.9309918\tFalse\t31\t561600\t-\t-\t-0.42\t-1\trejected\n12\t4\t5\t10\t交配\t27\t0\t1\tFalse\tTrue\t0\t0\t0.9628129\tTrue\t27\t561600\t0.6815025\t0.03\t0.8654926\t155\tqualified\n13\t2\t5\t0\t部分集合\t27\t1\t1\tFalse\tTrue\t1\t2\t0.9824063\tTrue\t27\t499200\t0.7347106\t0.03\t0.7058682\t155\tqualified\n14\t4\t10\t0\t機能選択\t27\t0\t0\tFalse\tTrue\t0\t0\t1.007757\tTrue\t27\t561600\t0.6815025\t0.03\t0.8654926\t155\tqualified\n15\t4\t10\t0\t配置\t31\t1\t0\tFalse\tTrue\t0\t0\t0.7940242\tTrue\t31\t499200\t0.7181065\t0.03\t0.7556804\t159\tqualified\n16\t2\t5\t0\t部分集合\t27\t1\t1\tFalse\tTrue\t0\t0\t0.9102154\tTrue\t27\t499200\t0.6947106\t0.03\t0.8258682\t155\tqualified\n";
+const $=id=>document.getElementById(id);
+const put=(id,s)=>{$(id).textContent=s};
+function el(tag,cls,s){const node=document.createElement(tag);node.className=cls;if(s!==undefined)node.textContent=s;return node}
+const limit=128*1024, keys="trial depth parent1 parent2 operator mask rank recipe late swap slice side acquisition eligible applied bytes ratio noise reward cell".split(" ");
+const names={1:"既知材質",2:"未知材質",4:"遮蔽",8:"配置",16:"単体メッシュ"};
+const decisions={selected:"採用",vetoed:"最終保留",qualified:"比較通過",rejected:"見送り"};
+const explain={
+selected:"最終検査を通過し、保存対象に選ばれた案です。",
+vetoed:"探索中の比較は通過しましたが、最終検査で見送られました。",
+qualified:"探索中の比較を通過しました。最終検査の通過を意味しません。",
+rejected:"変更なし、検査差、時間条件などで保留。詳細は Build.txt を参照してください。"
+};
+const ops=["基準","機能選択","順序","配置","部分集合","交配","再出発"];
+function requireRow(ok){if(!ok)throw new Error("invalid")}
+function parse(text){
+  requireRow(text.length<=limit);
+  let lines=text.replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n").replace(/\n+$/,"").split("\n");
+  const head=lines.shift(), final=head===keys.concat("result").join("\t");
+  requireRow((final||head===keys.join("\t"))&&lines.length>0&&lines.length<=24);
+  let rows=[],winner=null;
+  function integer(s,min,max){requireRow(/^-?\d{1,15}$/.test(s)&&Number(s)>=min&&Number(s)<=max);return Number(s)}
+  function real(s,min=-1e12,max=1e12){
+    requireRow(s.length<=32&&/^-?\d+(?:\.\d+)?(?:[Ee][+-]?\d{1,3})?$/.test(s)&&Number(s)>=min&&Number(s)<=max);
+    return Number(s)
+  }
+  function bool(s){requireRow(/^(true|false)$/i.test(s));return s.toLowerCase()==="true"}
+  for(let i=0;i<lines.length;i++){
+    const v=lines[i].split("\t");requireRow(v.length===20+Number(final));
+    const q={id:integer(v[0],i+1,i+1),depth:integer(v[1],1,i+1),p:integer(v[2],0,i),b:integer(v[3],0,i),op:v[4],
+      mask:integer(v[5],1,31),rank:integer(v[6],0,7),recipe:integer(v[7],0,15),late:bool(v[8]),swap:bool(v[9]),
+      slice:integer(v[10],0,16),side:integer(v[11],0,2),acq:real(v[12]),ok:bool(v[13]),applied:integer(v[14],0,31),
+      bytes:integer(v[15],0,999999999999999),ratio:v[16]==="-"?null:real(v[16],0),noise:v[17]==="-"?null:real(v[17],0),
+      reward:real(v[18],-1,1),cell:integer(v[19],-1,159)};
+    requireRow(ops.includes(q.op)&&(q.op==="基準")===(i===0));
+    requireRow((q.op==="交配")===!!q.b&&(!q.b||(q.p!==0&&q.p!==q.b)));
+    q.parents=[q.p,q.b].filter(Boolean).map(id=>rows[id-1]);
+    requireRow(q.parents.every(p=>p.ok)&&q.depth===1+Math.max(0,...q.parents.map(p=>p.depth)));
+    requireRow(!(q.applied&~q.mask)&&(!q.late||(q.mask&12)===12)&&(!q.swap||(q.mask&3)===3));
+    requireRow((q.mask&8)||(!q.rank&&!q.recipe));
+    requireRow(q.slice?[1,2,16].includes(q.slice)&&(q.slice&q.mask)&&q.side:!q.side);
+    requireRow((q.ratio===null)===(q.noise===null)&&(q.ratio===null||q.ratio>0));
+    requireRow(q.ok?q.applied>0&&q.ratio!==null&&q.cell>=0&&(q.cell&31)===q.applied:q.cell===-1);
+    q.status=final?v[20]:q.ok?"qualified":"rejected";
+    requireRow(Object.prototype.hasOwnProperty.call(decisions,q.status)&&((q.status!=="rejected")===q.ok));
+    if(q.status==="selected"){requireRow(!winner);winner=q}
+    rows.push(q)
+  }
+  return {rows,winner,final}
+}
+let state,focusRow,filter=false,request=0;
+const id=n=>"#"+String(n).padStart(2,"0");
+const pct=n=>n===null?"—":(n>99?(100*n).toExponential(1):(100*n).toFixed(1))+"%";
+const num=n=>(Math.abs(n)>999?n.toExponential(2):n.toFixed(3));
+function stages(q){
+  let bits=q.swap?[2,1]:[1,2];
+  return bits.concat(q.late?[8,4]:[4,8],16).filter(b=>q.mask&b)
+}
+const slice=q=>q.slice?names[q.slice]+"の部分 "+q.side+" から開始":"全体から開始";
+function diff(p,q){
+  let list=[];
+  for(const b of [1,2,4,8,16])if((p.mask^q.mask)&b)list.push(names[b]+((q.mask&b)?"を追加":"を除外"));
+  if(q.late!==p.late&&(q.mask&12)===12)list.push(q.late?"配置の後に遮蔽":"配置の前に遮蔽");
+  if(q.swap!==p.swap&&(q.mask&3)===3)list.push(q.swap?"未知材質を先に処理":"既知材質を先に処理");
+  if((q.mask&8)&&(p.mask&8)){
+    if(p.rank!==q.rank)list.push("配置順位 "+(p.rank+1)+" → "+(q.rank+1));
+    if(p.recipe!==q.recipe)list.push("配置式 "+p.recipe+" → "+q.recipe)
+  }
+  if(p.slice!==q.slice||p.side!==q.side)list.push(slice(q));
+  return list.join("、")||"同じ構成"
+}
+function jumpToTrial(q){
+  select(q,true);
+  if(!matchMedia("(max-width:1020px)").matches)$("trial"+q.id).scrollIntoView({block:"nearest"})
+}
+function links(key,arr,empty){
+  const box=$(key);box.replaceChildren();
+  if(!arr.length)box.append(el("span","small",empty));
+  for(const q of arr){
+    const b=el("button","jump",id(q.id)+" · "+q.op);
+    b.onclick=()=>jumpToTrial(q);
+    box.append(b)
+  }
+}
+function select(q,jump=false){
+  focusRow=q;
+  if(filter&&!q.ok){setFilter(false);if(jump)showInfo();return}
+  for(const b of $("list").querySelectorAll("button"))b.setAttribute("aria-current",String(b.id==="trial"+q.id));
+  put("focusTitle",id(q.id)+"　"+q.op+" ・ 第 "+q.depth+" 世代");
+  $("decision").className="pill "+q.status;put("decision",decisions[q.status]);put("reason",explain[q.status]);
+  put("ratio",pct(q.ratio));put("noise",q.noise===null?"—":"±"+pct(q.noise));
+  const msg=q.ratio===null?"有効な時間記録なし":q.noise>.35?"ばらつき大。短縮の根拠には使いません。":
+    Math.abs(q.ratio-1)<=q.noise?"判定幅の範囲内で、差は不明確です。":"変更前より "+pct(Math.abs(1-q.ratio))+(q.ratio<1?" 短い記録":" 長い記録");
+  put("assessment",msg);
+  links("parents",q.parents,q.op==="基準"?"基準の構成から開始":"親を使わずに生成");
+  $("changes").replaceChildren(...q.parents.map(p=>el("p","",id(p.id)+" から　"+diff(p,q))));
+  links("children",state.rows.filter(r=>r.parents.includes(q)),"この記録内に子はありません");
+  $("stages").replaceChildren(...stages(q).map((bit,i)=>el("span","chip"+(bit&q.applied?"":" skip"),(i+1)+"  "+names[bit])));
+  let meta=[];
+  if(q.mask&8)meta.push("第 "+(q.rank+1)+" 配置案から試行　式 "+q.recipe+"　統合範囲 "+(100-20*(q.recipe&3))+"%　容量上限 "+(100-15*(q.recipe>>2))+"%");
+  meta.push(slice(q)+"　配置容量 "+q.bytes.toLocaleString("ja-JP")+" B");
+  meta.push("区分 "+(q.cell===-1?"—":q.cell)+"　報酬 "+num(q.reward)+"　獲得関数 "+num(q.acq));
+  $("settings").replaceChildren(...meta.map(s=>el("p","small",s)));
+  if(jump)showInfo()
+}
+function showInfo(){
+  if(matchMedia("(max-width:1020px)").matches){$("info").scrollIntoView({block:"start"});$("info").focus({preventScroll:true})}
+}
+function setFilter(f){
+  filter=f;$("all").setAttribute("aria-pressed",String(!f));$("passed").setAttribute("aria-pressed",String(f));
+  const shown=state.rows.filter(r=>!f||r.ok), valid=state.rows.filter(r=>r.ratio!==null);
+  const lo=Math.min(.9,...valid.map(r=>r.ratio-r.noise)), hi=Math.max(1.1,...valid.map(r=>r.ratio+r.noise));
+  const x=n=>8+84*(n-lo)/(hi-lo);
+  $("chart").style.setProperty("--base",x(1)+"%");
+  const list=$("list");list.replaceChildren();
+  for(const q of shown){
+    const row=el("button","row grid");row.id="trial"+q.id;
+    row.append(el("span","id",id(q.id)),el("span","gen","第 "+q.depth),el("span","op",q.op));
+    const track=el("span","track "+q.status);track.setAttribute("aria-hidden","true");
+    const label=el("span","ratio align",pct(q.ratio));
+    if(q.ratio!==null){
+      let band=el("span","band"),dot=el("span","dot");
+      band.style.left=x(q.ratio-q.noise)+"%";band.style.width=(x(q.ratio+q.noise)-x(q.ratio-q.noise))+"%";
+      dot.style.left=x(q.ratio)+"%";track.append(band,dot);label.append(el("small","","±"+pct(q.noise)))
+    }
+    row.append(track,label,el("span","pill "+q.status,decisions[q.status]));row.onclick=()=>select(q,true);list.append(row)
+  }
+  if(!shown.length){list.append(el("p","noRows","比較を通過した案はありません。"));$("info").hidden=true;return}
+  $("info").hidden=false;
+  select(shown.includes(focusRow)?focusRow:shown[0])
+}
+function render(text,isDemo){
+  state=parse(text);const {rows,winner,final}=state;
+  const passed=rows.filter(q=>q.ok);
+  $("alert").hidden=true;$("content").hidden=false;
+  $("source").className=isDemo?"demo":"";put("source",isDemo?"合成サンプル ・ 実測ではありません":"読み込んだ記録");
+  put("winId",winner?id(winner.id)+" を採用":final?"採用案なし":"未確定");
+  put("winDesc",winner?"時間比 "+pct(winner.ratio)+"　詳細を表示 ↘":final?"元の状態を維持":"最終結果の列なし");
+  $("winner").disabled=!winner;
+  $("winner").onclick=winner?()=>jumpToTrial(winner):null;
+  put("count",passed.length+" / "+rows.length);put("depth","第 "+Math.max(...rows.map(q=>q.depth))+" 世代");
+  put("cells",new Set(passed.map(q=>q.cell)).size+" 区分");
+  focusRow=winner||rows[0];setFilter(false)
+}
+function fail(){
+  state=null;focusRow=null;$("content").hidden=true;put("source","読込エラー");$("source").className="demo";
+  $("alert").hidden=false;
+  put("alert","形式を確認できません。Teleology 0.13.0 の Evolution.tsv を 1 件選んでください。上限は 128 KiB、24 試行です。")
+}
+async function read(files){
+  const token=++request;
+  try{
+    requireRow(files.length===1&&files[0].size>0&&files[0].size<=limit);
+    const buffer=await files[0].arrayBuffer();
+    if(token!==request)return;
+    render(new TextDecoder("utf-8",{fatal:true}).decode(buffer),false)
+  }catch(e){if(token===request)fail()}
+}
+$("open").onclick=()=>$("file").click();
+$("file").onchange=event=>{if(event.target.files.length)read(event.target.files);event.target.value=""};
+$("all").onclick=()=>setFilter(false);$("passed").onclick=()=>setFilter(true);
+$("back").onclick=()=>{const b=$("trial"+focusRow.id);b.scrollIntoView({block:"center"});b.focus({preventScroll:true})};
+document.addEventListener("dragover",e=>{e.preventDefault();document.body.classList.add("drop")});
+document.addEventListener("dragleave",e=>{if(!e.relatedTarget)document.body.classList.remove("drop")});
+document.addEventListener("drop",e=>{e.preventDefault();document.body.classList.remove("drop");read(e.dataTransfer.files)});
+function sample(){request++;render(demo,true)}
+$("reset").onclick=sample;sample();
+</script>
+</html>

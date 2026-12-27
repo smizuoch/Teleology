@@ -1,0 +1,2557 @@
+{
+  "status": "pass",
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "scope": "Translated particle HLSL. Synthetic occluders plus HiZTests.cs atlas. No Unity, VRChat or live depth.",
+  "sources": {
+    "ParticleSimple.shader": "222d1a201fae4d7a1beb9c8009f40b0bddb3f33c0e89535c85c4e011b599e62b",
+    "ParticleAdditive.shader": "c6d0d2caea95ecc3458034e81bbfba6fbb50943c806ca5a968ee31100fb39654",
+    "Particle.cginc": "11335ab8df1062471440e7b6a11696ea4fb2f1a531f75aed3ff7e468fc7baa3a",
+    "HiZ.cginc": "ed05765cfd93d3ca4a5950a00bd8547b49e291c3f53bb2d13df1576530911882",
+    "Wall.cginc": "b724d738cb572fd15083b9e62c16c9d415ca03e9a09b8f5e6ba28b7c97e72cd9",
+    "StereoOcclusion.cginc": "752fec7fcbf322f40e48c16eebbabd3146031717d467e67585b2bbdc214df058",
+    "VRCLV/LightVolumes.cginc": "2a58b7643e5ed283576f33e1dd9a6b68e88d19880c9dc537f769e6653f3aa3d4",
+    "VRCLV/LightVolumesBuildConfig.cginc": "2cbfe32dd2b0bdabcc2b1207498b2f732bed1b50aca43fba013205db33928d28"
+  },
+  "atlas_sha256": "a8c4ea5d33c6d51c0ce66937819e0f206a09b9d1937f6dc1406a82df9a87b55a",
+  "size_per_eye": [
+    192,
+    192
+  ],
+  "linked_programs": 24,
+  "compiled_stages": 72,
+  "draws": 656,
+  "comparisons": 328,
+  "eye_images": 512,
+  "compared_pixels": 18874368,
+  "unexpected_pixels": 0,
+  "variants": {
+    "ParticleSimple_mono_unlit_wall": {
+      "wall_occluded": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_in_front": {
+        "foreground": [
+          144
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "wall_crossing": {
+        "foreground": [
+          100
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "wall_outside": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "wall_billboard_edge": {
+        "foreground": [
+          90
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "mirror_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "facemirror_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "camera_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "orthographic_flag": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      }
+    },
+    "ParticleSimple_mono_unlit_probe": {
+      "probe_occluded": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "probe_in_front": {
+        "foreground": [
+          144
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "probe_outside": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "probe_billboard_edge": {
+        "foreground": [
+          110
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "outside_probe_radius": {
+        "foreground": [
+          20
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "mirror_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "facemirror_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "camera_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "orthographic_flag": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      }
+    },
+    "ParticleSimple_mono_unlit_multi": {
+      "wall_occluded": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_in_front": {
+        "foreground": [
+          144
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "wall_crossing": {
+        "foreground": [
+          100
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "wall_outside": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "wall_billboard_edge": {
+        "foreground": [
+          90
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "wall_slot_2": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_slot_3": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_slot_4": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "probe_occluded": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "probe_in_front": {
+        "foreground": [
+          144
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "probe_outside": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "probe_billboard_edge": {
+        "foreground": [
+          110
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "outside_probe_radius": {
+        "foreground": [
+          20
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "both_occlusion_tests": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "mirror_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "facemirror_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "camera_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "orthographic_flag": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      }
+    },
+    "ParticleSimple_mono_lit_wall": {
+      "wall_occluded": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_in_front": {
+        "foreground": [
+          144
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "wall_crossing": {
+        "foreground": [
+          100
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "wall_outside": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "wall_billboard_edge": {
+        "foreground": [
+          90
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "mirror_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "facemirror_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "camera_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "orthographic_flag": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      }
+    },
+    "ParticleSimple_mono_lit_probe": {
+      "probe_occluded": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "probe_in_front": {
+        "foreground": [
+          144
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "probe_outside": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "probe_billboard_edge": {
+        "foreground": [
+          110
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "outside_probe_radius": {
+        "foreground": [
+          20
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "mirror_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "facemirror_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "camera_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "orthographic_flag": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      }
+    },
+    "ParticleSimple_mono_lit_multi": {
+      "wall_occluded": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_in_front": {
+        "foreground": [
+          144
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "wall_crossing": {
+        "foreground": [
+          100
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "wall_outside": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "wall_billboard_edge": {
+        "foreground": [
+          90
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "wall_slot_2": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_slot_3": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_slot_4": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "probe_occluded": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "probe_in_front": {
+        "foreground": [
+          144
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "probe_outside": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "probe_billboard_edge": {
+        "foreground": [
+          110
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "outside_probe_radius": {
+        "foreground": [
+          20
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "both_occlusion_tests": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "mirror_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "facemirror_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "camera_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "orthographic_flag": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      }
+    },
+    "ParticleSimple_spi_unlit_wall": {
+      "wall_occluded": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_in_front": {
+        "foreground": [
+          156,
+          156
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "wall_crossing": {
+        "foreground": [
+          90,
+          90
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "wall_outside": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "wall_billboard_edge": {
+        "foreground": [
+          100,
+          100
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "wall_right_eye_only": {
+        "foreground": [
+          0,
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "wall_left_eye_only": {
+        "foreground": [
+          16,
+          0
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "different_tiles": {
+        "foreground": [
+          12,
+          0
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "mirror_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "facemirror_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "camera_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "orthographic_flag": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      }
+    },
+    "ParticleSimple_spi_unlit_probe": {
+      "probe_occluded": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "probe_in_front": {
+        "foreground": [
+          156,
+          156
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "probe_outside": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "probe_billboard_edge": {
+        "foreground": [
+          110,
+          110
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "outside_probe_radius": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "probe_right_eye_only": {
+        "foreground": [
+          0,
+          20
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "probe_left_eye_only": {
+        "foreground": [
+          20,
+          0
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "mirror_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "facemirror_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "camera_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "orthographic_flag": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      }
+    },
+    "ParticleSimple_spi_unlit_multi": {
+      "wall_occluded": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_in_front": {
+        "foreground": [
+          156,
+          156
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "wall_crossing": {
+        "foreground": [
+          90,
+          90
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "wall_outside": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "wall_billboard_edge": {
+        "foreground": [
+          100,
+          100
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "wall_right_eye_only": {
+        "foreground": [
+          0,
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "wall_left_eye_only": {
+        "foreground": [
+          16,
+          0
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "different_tiles": {
+        "foreground": [
+          12,
+          0
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "wall_slot_2": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_slot_3": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_slot_4": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "probe_occluded": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "probe_in_front": {
+        "foreground": [
+          156,
+          156
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "probe_outside": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "probe_billboard_edge": {
+        "foreground": [
+          110,
+          110
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "outside_probe_radius": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "probe_right_eye_only": {
+        "foreground": [
+          0,
+          20
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "probe_left_eye_only": {
+        "foreground": [
+          20,
+          0
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "both_occlusion_tests": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "mirror_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "facemirror_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "camera_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "orthographic_flag": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      }
+    },
+    "ParticleSimple_spi_lit_wall": {
+      "wall_occluded": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_in_front": {
+        "foreground": [
+          156,
+          156
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "wall_crossing": {
+        "foreground": [
+          90,
+          90
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "wall_outside": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "wall_billboard_edge": {
+        "foreground": [
+          100,
+          100
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "wall_right_eye_only": {
+        "foreground": [
+          0,
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "wall_left_eye_only": {
+        "foreground": [
+          16,
+          0
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "different_tiles": {
+        "foreground": [
+          12,
+          0
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "mirror_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "facemirror_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "camera_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "orthographic_flag": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      }
+    },
+    "ParticleSimple_spi_lit_probe": {
+      "probe_occluded": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "probe_in_front": {
+        "foreground": [
+          156,
+          156
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "probe_outside": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "probe_billboard_edge": {
+        "foreground": [
+          110,
+          110
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "outside_probe_radius": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "probe_right_eye_only": {
+        "foreground": [
+          0,
+          20
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "probe_left_eye_only": {
+        "foreground": [
+          20,
+          0
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "mirror_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "facemirror_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "camera_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "orthographic_flag": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      }
+    },
+    "ParticleSimple_spi_lit_multi": {
+      "wall_occluded": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_in_front": {
+        "foreground": [
+          156,
+          156
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "wall_crossing": {
+        "foreground": [
+          90,
+          90
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "wall_outside": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "wall_billboard_edge": {
+        "foreground": [
+          100,
+          100
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "wall_right_eye_only": {
+        "foreground": [
+          0,
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "wall_left_eye_only": {
+        "foreground": [
+          16,
+          0
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "different_tiles": {
+        "foreground": [
+          12,
+          0
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "wall_slot_2": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_slot_3": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_slot_4": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "probe_occluded": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "probe_in_front": {
+        "foreground": [
+          156,
+          156
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "probe_outside": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "probe_billboard_edge": {
+        "foreground": [
+          110,
+          110
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "outside_probe_radius": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "probe_right_eye_only": {
+        "foreground": [
+          0,
+          20
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "probe_left_eye_only": {
+        "foreground": [
+          20,
+          0
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "both_occlusion_tests": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "mirror_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "facemirror_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "camera_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "orthographic_flag": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      }
+    },
+    "ParticleAdditive_mono_unlit_wall": {
+      "wall_occluded": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_in_front": {
+        "foreground": [
+          144
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "wall_crossing": {
+        "foreground": [
+          100
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "wall_outside": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "wall_billboard_edge": {
+        "foreground": [
+          90
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "mirror_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "facemirror_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "camera_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "orthographic_flag": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      }
+    },
+    "ParticleAdditive_mono_unlit_probe": {
+      "probe_occluded": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "probe_in_front": {
+        "foreground": [
+          144
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "probe_outside": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "probe_billboard_edge": {
+        "foreground": [
+          110
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "outside_probe_radius": {
+        "foreground": [
+          20
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "mirror_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "facemirror_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "camera_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "orthographic_flag": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      }
+    },
+    "ParticleAdditive_mono_unlit_multi": {
+      "wall_occluded": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_in_front": {
+        "foreground": [
+          144
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "wall_crossing": {
+        "foreground": [
+          100
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "wall_outside": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "wall_billboard_edge": {
+        "foreground": [
+          90
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "wall_slot_2": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_slot_3": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_slot_4": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "probe_occluded": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "probe_in_front": {
+        "foreground": [
+          144
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "probe_outside": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "probe_billboard_edge": {
+        "foreground": [
+          110
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "outside_probe_radius": {
+        "foreground": [
+          20
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "both_occlusion_tests": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "mirror_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "facemirror_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "camera_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "orthographic_flag": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      }
+    },
+    "ParticleAdditive_mono_lit_wall": {
+      "wall_occluded": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_in_front": {
+        "foreground": [
+          144
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "wall_crossing": {
+        "foreground": [
+          100
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "wall_outside": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "wall_billboard_edge": {
+        "foreground": [
+          90
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "mirror_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "facemirror_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "camera_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "orthographic_flag": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      }
+    },
+    "ParticleAdditive_mono_lit_probe": {
+      "probe_occluded": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "probe_in_front": {
+        "foreground": [
+          144
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "probe_outside": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "probe_billboard_edge": {
+        "foreground": [
+          110
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "outside_probe_radius": {
+        "foreground": [
+          20
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "mirror_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "facemirror_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "camera_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "orthographic_flag": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      }
+    },
+    "ParticleAdditive_mono_lit_multi": {
+      "wall_occluded": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_in_front": {
+        "foreground": [
+          144
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "wall_crossing": {
+        "foreground": [
+          100
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "wall_outside": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "wall_billboard_edge": {
+        "foreground": [
+          90
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "wall_slot_2": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_slot_3": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_slot_4": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "probe_occluded": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "probe_in_front": {
+        "foreground": [
+          144
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "probe_outside": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "probe_billboard_edge": {
+        "foreground": [
+          110
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "outside_probe_radius": {
+        "foreground": [
+          20
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "both_occlusion_tests": {
+        "foreground": [
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "mirror_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "facemirror_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "camera_bypass": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "orthographic_flag": {
+        "foreground": [
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      }
+    },
+    "ParticleAdditive_spi_unlit_wall": {
+      "wall_occluded": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_in_front": {
+        "foreground": [
+          156,
+          156
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "wall_crossing": {
+        "foreground": [
+          90,
+          90
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "wall_outside": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "wall_billboard_edge": {
+        "foreground": [
+          100,
+          100
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "wall_right_eye_only": {
+        "foreground": [
+          0,
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "wall_left_eye_only": {
+        "foreground": [
+          16,
+          0
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "different_tiles": {
+        "foreground": [
+          12,
+          0
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "mirror_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "facemirror_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "camera_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "orthographic_flag": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      }
+    },
+    "ParticleAdditive_spi_unlit_probe": {
+      "probe_occluded": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "probe_in_front": {
+        "foreground": [
+          156,
+          156
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "probe_outside": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "probe_billboard_edge": {
+        "foreground": [
+          110,
+          110
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "outside_probe_radius": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "probe_right_eye_only": {
+        "foreground": [
+          0,
+          20
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "probe_left_eye_only": {
+        "foreground": [
+          20,
+          0
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "mirror_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "facemirror_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "camera_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "orthographic_flag": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      }
+    },
+    "ParticleAdditive_spi_unlit_multi": {
+      "wall_occluded": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_in_front": {
+        "foreground": [
+          156,
+          156
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "wall_crossing": {
+        "foreground": [
+          90,
+          90
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "wall_outside": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "wall_billboard_edge": {
+        "foreground": [
+          100,
+          100
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "wall_right_eye_only": {
+        "foreground": [
+          0,
+          16
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "wall_left_eye_only": {
+        "foreground": [
+          16,
+          0
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "different_tiles": {
+        "foreground": [
+          12,
+          0
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "wall_slot_2": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_slot_3": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_slot_4": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "probe_occluded": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "probe_in_front": {
+        "foreground": [
+          156,
+          156
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "probe_outside": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "probe_billboard_edge": {
+        "foreground": [
+          110,
+          110
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "outside_probe_radius": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "probe_right_eye_only": {
+        "foreground": [
+          0,
+          20
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "probe_left_eye_only": {
+        "foreground": [
+          20,
+          0
+        ],
+        "vertices": 4,
+        "atlas": 0
+      },
+      "both_occlusion_tests": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "mirror_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "facemirror_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "camera_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      },
+      "orthographic_flag": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 0
+      }
+    },
+    "ParticleAdditive_spi_lit_wall": {
+      "wall_occluded": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_in_front": {
+        "foreground": [
+          156,
+          156
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "wall_crossing": {
+        "foreground": [
+          90,
+          90
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "wall_outside": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "wall_billboard_edge": {
+        "foreground": [
+          100,
+          100
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "wall_right_eye_only": {
+        "foreground": [
+          0,
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "wall_left_eye_only": {
+        "foreground": [
+          16,
+          0
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "different_tiles": {
+        "foreground": [
+          12,
+          0
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "mirror_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "facemirror_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "camera_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "orthographic_flag": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      }
+    },
+    "ParticleAdditive_spi_lit_probe": {
+      "probe_occluded": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "probe_in_front": {
+        "foreground": [
+          156,
+          156
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "probe_outside": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "probe_billboard_edge": {
+        "foreground": [
+          110,
+          110
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "outside_probe_radius": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "probe_right_eye_only": {
+        "foreground": [
+          0,
+          20
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "probe_left_eye_only": {
+        "foreground": [
+          20,
+          0
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "mirror_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "facemirror_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "camera_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "orthographic_flag": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      }
+    },
+    "ParticleAdditive_spi_lit_multi": {
+      "wall_occluded": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_in_front": {
+        "foreground": [
+          156,
+          156
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "wall_crossing": {
+        "foreground": [
+          90,
+          90
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "wall_outside": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "wall_billboard_edge": {
+        "foreground": [
+          100,
+          100
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "wall_right_eye_only": {
+        "foreground": [
+          0,
+          16
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "wall_left_eye_only": {
+        "foreground": [
+          16,
+          0
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "different_tiles": {
+        "foreground": [
+          12,
+          0
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "wall_slot_2": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_slot_3": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "wall_slot_4": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "probe_occluded": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "probe_in_front": {
+        "foreground": [
+          156,
+          156
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "probe_outside": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "probe_billboard_edge": {
+        "foreground": [
+          110,
+          110
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "outside_probe_radius": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "probe_right_eye_only": {
+        "foreground": [
+          0,
+          20
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "probe_left_eye_only": {
+        "foreground": [
+          20,
+          0
+        ],
+        "vertices": 4,
+        "atlas": 1
+      },
+      "both_occlusion_tests": {
+        "foreground": [
+          0,
+          0
+        ],
+        "vertices": 0,
+        "atlas": 0
+      },
+      "mirror_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "facemirror_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "camera_bypass": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      },
+      "orthographic_flag": {
+        "foreground": [
+          20,
+          20
+        ],
+        "vertices": 8,
+        "atlas": 1
+      }
+    }
+  }
+}

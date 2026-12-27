@@ -1,0 +1,36 @@
+{
+  "status": "pass",
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "compiled_stages": 20,
+  "scope": "Translated actual lit stages, additional debug outputs. Synthetic atlas, no Unity/VRChat.",
+  "sources": {
+    "Resident.shader": "520bd65b6db27336212ebd571931ae0674e71dfec3e8f5e0f23ff1b6065ad2c7",
+    "Expansion.shader": "12509ee3cdb7296177a2786dcc61341e68531212812ab8cb83263e9abf697830",
+    "Moving.shader": "6afc686b96c6fe19cfed1ec282e487aede060c71f54c6ee9489dc991a07ce514",
+    "OpaqueUnlit.cginc": "c71e47fb6dfd7cca23caae3e6123906cb050708f561b20d9c549731a852a4b89",
+    "SDNormals.cginc": "880ad9fde9a7ebc2f0e55b2cb1c6bf00299e913a28808d02fd57c2bf87c89287",
+    "SDLight.cginc": "222c38ce90b093164ff46f73754ac44acf21d77081d346da5e1f399e36e3e54c",
+    "VRCLV/LightVolumes.cginc": "2a58b7643e5ed283576f33e1dd9a6b68e88d19880c9dc537f769e6653f3aa3d4",
+    "VRCLV/LightVolumesBuildConfig.cginc": "2cbfe32dd2b0bdabcc2b1207498b2f732bed1b50aca43fba013205db33928d28"
+  },
+  "linked_programs": 8,
+  "draws": 104,
+  "interior_pixels": 70832,
+  "case_pixels": {
+    "Resident_Diffuse": 8854,
+    "Resident_Specular": 8854,
+    "Moving_Diffuse": 8854,
+    "Moving_Specular": 8854,
+    "Expansion_Diffuse": 8854,
+    "Expansion_Specular": 8854,
+    "Expansion_Local_Diffuse": 8854,
+    "Expansion_Local_Specular": 8854
+  },
+  "max_abs_error": {
+    "rgb": 1.9028019511146965e-06,
+    "world_position": 8.295779941810966e-08,
+    "normal": 4.0692960445731785e-07,
+    "uv": 2.71762509607143e-07
+  },
+  "absolute_tolerance": 3e-05
+}

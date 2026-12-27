@@ -1,0 +1,84 @@
+{
+  "shader": "VRChat/Mobile/MatCap Lit",
+  "sdk": "3.11.0-beta.3",
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "resolution": 96,
+  "programs": 8,
+  "objects": 6,
+  "triangles_per_object": 8,
+  "checks": {
+    "mono_ambient": {
+      "comparisons": 8,
+      "eye_images": 8,
+      "max_rgba_error": 0.0,
+      "max_depth_error": 0.0,
+      "separate_calls": 48,
+      "instanced_calls": 8,
+      "changed_pixels": {
+        "identity_inverse": 2214,
+        "uv_reset": 2219,
+        "ambient_only": 2219
+      }
+    },
+    "mono_probes": {
+      "comparisons": 8,
+      "eye_images": 8,
+      "max_rgba_error": 0.0,
+      "max_depth_error": 0.0,
+      "separate_calls": 48,
+      "instanced_calls": 8,
+      "changed_pixels": {
+        "identity_inverse": 2215,
+        "uv_reset": 2219,
+        "ambient_only": 2219,
+        "constant_probe": 1875
+      },
+      "variable_baked_visibility_diagnostic": {
+        "max_rgba_error": 0.10471683740615845,
+        "different_pixels": 1875
+      }
+    },
+    "SPI_ambient": {
+      "comparisons": 8,
+      "eye_images": 16,
+      "max_rgba_error": 0.0,
+      "max_depth_error": 0.0,
+      "separate_calls": 48,
+      "instanced_calls": 8,
+      "changed_pixels": {
+        "identity_inverse": 4423,
+        "uv_reset": 4435,
+        "ambient_only": 4435
+      }
+    },
+    "SPI_probes": {
+      "comparisons": 8,
+      "eye_images": 16,
+      "max_rgba_error": 0.0,
+      "max_depth_error": 0.0,
+      "separate_calls": 48,
+      "instanced_calls": 8,
+      "changed_pixels": {
+        "identity_inverse": 4426,
+        "uv_reset": 4435,
+        "ambient_only": 4435,
+        "constant_probe": 3749
+      },
+      "variable_baked_visibility_diagnostic": {
+        "max_rgba_error": 0.10432687401771545,
+        "different_pixels": 3749
+      }
+    }
+  },
+  "sha256": {
+    "VRChat-Mobile-MatCapLit.shader": "2ea0477c01d97fc74fae91c5e92c18c21d4558040fb1a29b7ffb5722a0a32b98",
+    "UnityInstancing.cginc": "b0f282a2cc8dcccdd7155275d03edeca9d5308ce326129e2cb6a44d717cb470d",
+    "UnityCG.cginc": "43a766dc7983449c8473915d0ca732ac52827935caf663cd8ac01cca48c85613",
+    "UnityShadowLibrary.cginc": "2cf3a44f4789c500319b6918d53d17dbccf9f9af4a8acdecd0530f7634084c57"
+  },
+  "scope": "Parity set uses full light visibility. Variable baked visibility reported separately. Translated SDK forward stages, manually submitted draws. No Unity batch selection, client or timing.",
+  "comparisons": 32,
+  "eye_images": 48,
+  "separate_calls": 192,
+  "instanced_calls": 32
+}

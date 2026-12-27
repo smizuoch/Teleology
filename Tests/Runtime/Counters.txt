@@ -1,0 +1,70 @@
+Occlusion, synthetic
+b'llvmpipe (LLVM 19.1.7, 256 bits)'
+SD_WALL diff 0 hidden 11635 Load/Extents [    0. 29564.] [    0. 29564.]
+SD_WALL SD_PAIRED diff 0 hidden 29741 Load/Extents [    0. 64632.] [    0. 29621.]
+SD_HIZ diff 0 hidden 27665 Load/Extents [121058.  64628.] [105043.  64628.]
+SD_HIZ SD_PAIRED diff 0 hidden 40554 Load/Extents [127997.  64632.] [110964.  64632.]
+SD_WALL SD_MANY diff 0 hidden 14653 Load/Extents [    0. 73059.] [    0. 51480.]
+SD_WALL SD_MANY SD_PAIRED diff 0 hidden 31747 Load/Extents [     0. 142467.] [    0. 51775.]
+SD_WALL SD_HIZ diff 0 hidden 31586 Load/Extents [121058.  76613.] [105043.  76613.]
+SD_WALL SD_HIZ SD_PAIRED diff 0 hidden 43142 Load/Extents [127997. 101866.] [110964.  76768.]
+SD_WALL SD_HIZ SD_MANY diff 0 hidden 32548 Load/Extents [121058.  92787.] [105043.  84705.]
+SD_WALL SD_HIZ SD_MANY SD_PAIRED diff 0 hidden 43766 Load/Extents [127997. 151220.] [110964.  85032.]
+SD_WALL SD_HIZ SD_MANY SD_WALL_FIRST diff 0 hidden 32548 Load/Extents [ 87253. 123034.] [ 73379. 101455.]
+
+Hi-Z, bundled C# atlas
+b'llvmpipe (LLVM 19.1.7, 256 bits)'
+SD_HIZ diff 0 hidden 37482 read 116446.0 112311.0
+SD_HIZ SD_PAIRED diff 0 hidden 42144 read 125399.0 120934.0
+
+LiveDepth, LayerMask
+b'llvmpipe (LLVM 19.1.7, 256 bits)'
+LiveDepth samples 131072 hits 59790 diff 0 reads 5.026304e+06 4.307518e+06
+LayerMask samples 4608 hits 1132 diff 0 reads 202612.0 142714.0
+
+Stereo edge, intentional negative control
+b'llvmpipe (LLVM 19.1.7, 256 bits)'
+diff 0 eyes 416 first only 151 second only 265
+control diff 4568
+
+Times, column order: coherent, defines, before_ms, after_ms, before/after
+b'llvmpipe (LLVM 19.1.7, 256 bits)'
+False SD_WALL 1.8832 1.7573 1.07
+False SD_WALL SD_PAIRED 1.6389 1.4700 1.11
+False SD_HIZ 1.4927 1.5387 0.97
+False SD_HIZ SD_PAIRED 2.8781 2.9135 0.99
+False SD_WALL SD_MANY 5.0803 5.1810 0.98
+False SD_WALL SD_MANY SD_PAIRED 3.5273 3.6832 0.96
+False SD_WALL SD_HIZ SD_MANY 3.8086 3.4697 1.10
+False SD_WALL SD_HIZ SD_MANY SD_PAIRED 6.2947 4.7933 1.31
+True SD_WALL 3.2637 2.3152 1.41
+True SD_WALL SD_PAIRED 1.1595 0.9385 1.24
+True SD_HIZ 3.2246 2.8987 1.11
+True SD_HIZ SD_PAIRED 1.5389 1.3952 1.10
+True SD_WALL SD_MANY 2.7731 1.8093 1.53
+True SD_WALL SD_MANY SD_PAIRED 2.4238 2.1435 1.13
+True SD_WALL SD_HIZ SD_MANY 4.4296 4.0325 1.10
+True SD_WALL SD_HIZ SD_MANY SD_PAIRED 7.3606 5.5817 1.32
+
+VRCLV 3D atlas, point lights
+b'llvmpipe (LLVM 19.1.7, 256 bits)'
+['SD_EXACT_LIGHT'] error 0.0 RGB diffs 0 calls 425920.0 93448.0 tex 354694.0 354694.0 routes (array([ 0.,  1.,  2., 66.], dtype=float32), array([ 3965,  9232,  7716, 44623]))
+['SD_EXACT_LIGHT', 'UNITY_COLORSPACE_GAMMA'] error 0.0 RGB diffs 0 calls 425920.0 93448.0 tex 354694.0 354694.0 routes (array([ 0.,  1.,  2., 66.], dtype=float32), array([ 3965,  9232,  7716, 44623]))
+['SD_LV_SPECULAR'] error 0.0 RGB diffs 0 calls 467472.0 467472.0 tex 169656.0 169656.0 routes (array([0.], dtype=float32), array([65536]))
+
+VRCLV 0-16 point lights
+b'llvmpipe (LLVM 19.1.7, 256 bits)'
+['SD_EXACT_LIGHT'] error 0.0 RGB diffs 0 calls 2.005943e+06 1.56654e+06 tex 805910.0 805910.0 routes (array([ 0.,  2., 66.], dtype=float32), array([ 52429, 121158,  88557]))
+
+Resident rows
+b'llvmpipe (LLVM 19.1.7, 256 bits)'
+PASS 409600 point sampled transform, row data, tint
+
+Particle counters, True=before, False=after, last column=loop iterations
+b'llvmpipe (LLVM 19.1.7, 256 bits)'
+ True [122968.  34027.  12580.  34825.]
+ False [122090.  34027.  12580.  34027.]
+SD_WALL True [122968.  21807.   8159.  47585.]
+SD_WALL False [122090.  21807.   8159.  34027.]
+SD_WALL SD_HIZ True [122968.  16692.   6304.  53924.]
+SD_WALL SD_HIZ False [122090.  16692.   6304.  34027.]

@@ -1,0 +1,92 @@
+#pragma kernel Reduce
+#pragma kernel Classify
+#pragma target 5.0
+
+Texture2D<float> _InputDepth;
+RWTexture2D<float> _MaxDepth;
+[numthreads(8,8,1)]
+void Reduce(uint3 tid : SV_DispatchThreadID)
+{
+    uint width,height;
+    _MaxDepth.GetDimensions(width,height);
+    if(tid.x>=width || tid.y>=height) return;
+    int3 p=int3(tid.xy*2,0);
+    float a=_InputDepth.Load(p);
+    float b=_InputDepth.Load(p+int3(1,0,0));
+    float c=_InputDepth.Load(p+int3(0,1,0));
+    float d=_InputDepth.Load(p+int3(1,1,0));
+    _MaxDepth[tid.xy]=max(max(a,b),max(c,d));
+}
+
+struct TransformRows { float4 a,b,c; };
+StructuredBuffer<TransformRows> _Transforms;
+AppendStructuredBuffer<uint> _Visible;
+Texture2D<float> _Level0,_Level1,_Level2,_Level3,_Level4;
+Texture2D<float> _Level5,_Level6,_Level7,_Level8,_Level9;
+float4 _Planes[6];
+float4 _Center,_Extent,_DepthAxis;
+float4x4 _ViewProjection;
+float _Near,_Far,_YSign;
+int _Count,_UseDepth;
+float Tile(int level,int2 pixel)
+{
+    int3 p=int3(pixel,0);
+    switch(level)
+    {
+        case 0: return _Level0.Load(p);
+        case 1: return _Level1.Load(p);
+        case 2: return _Level2.Load(p);
+        case 3: return _Level3.Load(p);
+        case 4: return _Level4.Load(p);
+        case 5: return _Level5.Load(p);
+        case 6: return _Level6.Load(p);
+        case 7: return _Level7.Load(p);
+        case 8: return _Level8.Load(p);
+        default: return _Level9.Load(p);
+    }
+}
+bool Covered(float3 center,float3 extent)
+{
+    float z=dot(_DepthAxis,float4(center,1))-dot(abs(_DepthAxis.xyz),extent);
+    if(!(z>_Near+.01 && z<_Far)) return false;
+    float2 lo=1, hi=0;
+    [unroll] for(uint i=0;i<8;i++)
+    {
+        float3 s=float3(i&1u,(i>>1u)&1u,(i>>2u)&1u)*2.0-1.0;
+        float4 h=mul(_ViewProjection,float4(center+s*extent,1));
+        if(!(h.w>1e-6)) return false;
+        float2 uv=(h.xy/h.w)*float2(.5,.5*_YSign)+.5;
+        lo=min(lo,uv); hi=max(hi,uv);
+    }
+    if(!all(lo>=0) || !all(hi<=1) || any(hi<lo)) return false;
+    int2 a=max(0,(int2)floor(lo*512.0)-1);
+    int2 b=min(511,(int2)floor(hi*512.0)+1);
+    int width=max(b.x-a.x,b.y-a.y)+1;
+    int level=width<=1 ? 0 : (int)firstbithigh((uint)(width-1))+1;
+    a=a>>level; b=b>>level;
+    float maximum=Tile(level,a);
+    [branch] if(any(a!=b))
+    {
+        maximum=max(maximum,Tile(level,b));
+        [branch] if(all(a!=b))
+            maximum=max(maximum,max(Tile(level,int2(a.x,b.y)),Tile(level,int2(b.x,a.y))));
+    }
+    return maximum>0 && maximum<1 && maximum*_Far+max(.01,z*.00002)<z;
+}
+[numthreads(64,1,1)]
+void Classify(uint3 tid : SV_DispatchThreadID)
+{
+    uint id=tid.x;
+    if(id>=(uint)_Count) return;
+    TransformRows t=_Transforms[id];
+    float4 p=float4(_Center.xyz,1);
+    float3 c=float3(dot(t.a,p),dot(t.b,p),dot(t.c,p));
+    float3 e=float3(dot(abs(t.a.xyz),_Extent.xyz),dot(abs(t.b.xyz),_Extent.xyz),dot(abs(t.c.xyz),_Extent.xyz))+.0005;
+    [unroll] for(int k=0;k<6;k++)
+        if(dot(_Planes[k],float4(c,1))+dot(abs(_Planes[k].xyz),e)<-.001) return;
+    [branch] if(_UseDepth!=0)
+    {
+        if(Covered(c,e)) return;
+    }
+    _Visible.Append(id);
+}

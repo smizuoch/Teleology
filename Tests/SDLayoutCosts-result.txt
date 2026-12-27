@@ -1,0 +1,5 @@
+PASS visibility, projected pixel load, CPU/GPU weights, independent held-out views and merged envelopes
+PASS 3 -> 2 -> 1 -> 0 affordable groups, recomputed costs including all singles, split vs merge, six deterministic whole-scene alternatives
+PASS 120 randomized groups, 2740 independently repriced layouts, up to 63 cameras
+PASS 38 malformed cost and conflict tests
+PASS 77308 assertions, modeled costs only

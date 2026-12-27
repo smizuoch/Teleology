@@ -1,0 +1,68 @@
+{
+  "status": "pass",
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "scope": "Translated HLSL on EGL, synthetic source depth, no Unity or VRChat run.",
+  "sources": {
+    "Cull.compute": "5c5bd2a7d8b66037cc934a3b35ef79bfc5459bb3ebcbcbc8407acdd98692f54d",
+    "Draw.shader": "d8787f1b557f5ed244e3a34ab0a29a19aa9dbe760cbdd3d4dcf1d867e8c1d5ed"
+  },
+  "pre_draw_readbacks": 0,
+  "indexed_indirect_draws": 10,
+  "reduction_levels_checked": 90,
+  "pixels_checked": 2359296,
+  "mismatched_pixels": 0,
+  "cases": {
+    "empty": {
+      "input": 4096,
+      "visible": 4096,
+      "lit_pixels": 65536
+    },
+    "disabled": {
+      "input": 4096,
+      "visible": 4096,
+      "lit_pixels": 65536
+    },
+    "hidden": {
+      "input": 4096,
+      "visible": 0,
+      "lit_pixels": 0
+    },
+    "single_hole": {
+      "input": 4096,
+      "visible": 1,
+      "lit_pixels": 16
+    },
+    "sparse_front": {
+      "input": 4096,
+      "visible": 18,
+      "lit_pixels": 288
+    },
+    "perspective": {
+      "input": 4096,
+      "visible": 3584,
+      "lit_pixels": 57344
+    },
+    "flipped": {
+      "input": 4096,
+      "visible": 3584,
+      "lit_pixels": 57344
+    },
+    "depth_bias": {
+      "input": 4096,
+      "visible": 4096,
+      "lit_pixels": 65536
+    },
+    "ragged": {
+      "input": 4079,
+      "visible": 2781,
+      "lit_pixels": 44496
+    },
+    "boundary": {
+      "input": 6,
+      "visible_ids": [
+        0,
+        1
+      ]
+    }
+  }
+}

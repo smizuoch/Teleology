@@ -1,0 +1,58 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teleology 0.7.0 ｜ 拡散光の両眼比較</title>
+<style>
+:root{color-scheme:dark;--mint:#79e2cd;--line:#334448;--muted:#b0c2c7}
+*{box-sizing:border-box}body{margin:0;background:#10191d;color:#f1f5f5;font:16px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,92%);margin:32px auto 50px}h1{margin:6px 0;font-size:clamp(23px,4vw,36px);font-weight:670}
+strong,small{color:var(--mint)}small{letter-spacing:2px;font-weight:bold}p{margin:5px 0;color:var(--muted);font-size:14px}
+section,header,nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap}header,nav{justify-content:space-between}
+nav{padding:18px 0}nav div{display:flex;gap:4px}select,button{font:inherit;border:1px solid #526268;padding:8px 14px;color:inherit;background:#19282f;border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{color:#10191d;background:var(--mint);border-color:var(--mint)}
+figure{margin:0;flex:1;min-width:0}figcaption{padding:10px 0;font-size:15px}canvas{width:100%;display:block;background:#080d10;image-rendering:pixelated;border-radius:6px}
+aside{margin:22px 0 14px;border-block:1px solid var(--line);padding:16px 0;display:grid;gap:8px;grid-template-columns:1fr 1fr}
+aside b{display:block;font-size:20px;font-weight:600}aside span{font-size:13px;color:var(--muted)}output{font-size:14px;display:block;margin-top:7px}
+@media(max-width:620px){main{margin-top:18px}section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}figcaption,output{font-size:12px}aside b{font-size:16px}aside{gap:13px}nav{gap:10px}select{width:100%}}
+</style>
+<main><header><small>TELEOLOGY　／　0.7.0</small><p>VRCLV 3.0.1　・　128 × 128 px / 眼</p></header>
+<h1>左右の拡散光を比較する</h1>
+<p>同じ場面の描画結果です。明暗の境界や細い影を、左の基準画像と見比べてください。</p>
+<nav><select id="scene" aria-label="場面"></select><div><button aria-pressed="true">左眼</button><button aria-pressed="false">右眼</button></div></nav>
+<section>
+<figure><figcaption>画素ごとに計算</figcaption><canvas width="128" height="128"></canvas><output>比較の基準</output></figure>
+<figure><figcaption>頂点近似</figcaption><canvas width="128" height="128"></canvas><output></output></figure>
+<figure><figcaption><strong>0.7 画質優先</strong></figcaption><canvas width="128" height="128"></canvas><output></output></figure>
+</section>
+<aside><div><span>画質優先で使った処理</span><b id="mode"></b></div><div><span>両眼のアトラス読み取り回数</span><b id="loads"></b></div></aside>
+<p id="note">比較画像を読み込んでいます。表示されない場合は HTML を保存し、新しいブラウザーで開いてください。</p>
+<p>単色の面に合成照明を当て、Mesa llvmpipe で変換後のシェーダーを実行しました。表示は各チャンネルを 8 ビットに丸めた値です。読み取り回数は頂点・ジオメトリ・画素の各段階の合計で、実機の描画時間や FPS は測定していません。</p>
+</main>
+<script>
+const testScenes=/*FRAMEBUFFERS*/[];
+const scene=document.querySelector('select'), buttons=[...document.querySelectorAll('button')], num=x=>x.toLocaleString('ja-JP');
+testScenes.forEach(([label],i)=>scene.add(new Option(label,i)));
+let eye=0, pending=0;
+async function show(){
+const ticket=++pending, [,src,ref,next,counts]=testScenes[+scene.value];
+const raw=Uint8Array.from(atob(src),x=>x.charCodeAt(0));
+const pic=new Uint8ClampedArray(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+if(ticket!==pending)return;
+buttons.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===eye));
+const panels=document.querySelectorAll('figure'), buf=[];
+for(let k=0;k<3;k++){
+ const img=new ImageData(128,128);
+ for(let row=0;row<128;row++){
+  const start=((2*k+eye)*128+127-row)*512;
+  img.data.set(pic.subarray(start,start+512),row*512);
+ }
+ panels[k].querySelector('canvas').getContext('2d').putImageData(img,0,0);buf.push(new Uint32Array(img.data.buffer));
+ if(k){let n=0;for(let j=0;j<buf[0].length;j++)if(buf[0][j]!==buf[k][j])n++;
+ panels[k].querySelector('output').textContent='差分 '+num(n)+' 画素';}
+}
+const idx=counts.indexOf(Math.max(...counts));
+document.getElementById('mode').textContent=['画素ごとに計算','拡散光の結果を共有','照明ボリュームの選択を共有'][idx];
+document.getElementById('note').textContent=['面が境界をまたぐなど、同じ光だと確認できない場合は従来の処理に戻ります。','範囲内で同じと確認した拡散光を両眼に渡しました。','照明の参照先を両眼で決め、光の強さや影は各画素の位置で評価しました。'][idx];
+const total=x=>num(x.reduce((a,b)=>a+b,0));document.getElementById('loads').textContent=total(ref)+' → '+total(next)+' 回';
+}
+buttons.forEach((b,i)=>b.onclick=()=>{eye=i;show()}); scene.onchange=show;show();
+</script></html>

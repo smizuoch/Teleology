@@ -1,0 +1,1 @@
+PASS signature, marginal wall costs, 500000 bounds, nonfinite guard, 12069408 probe cells across all sampled mips and 1-4 slots

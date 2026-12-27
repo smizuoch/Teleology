@@ -1,0 +1,5 @@
+PASS 8192 schedules, 27941 variants, mask dependencies, order, count and rank bounds
+PASS paired medians, odd/even deviation, 3% and 0.08 ms floors, repeated-view jitter, outlier and winner selection
+PASS 500 paired timing arrays against independent oracle
+PASS 40 invalid length, timing and overflow cases
+PASS 242487 assertions on synthetic input, no real frame times

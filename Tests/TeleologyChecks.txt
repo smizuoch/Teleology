@@ -1,0 +1,9 @@
+mode,readbacks,blits,mask_reads,mask_writes,eye_queries,validity_checks,time_reads,eye_rotations,layer_distances
+off,0,0,0,0,0,0,0,0,0
+vr_hidden,1,5,900,1,1800,8100,901,1798,1
+desktop_hidden,1,5,900,1,0,8100,901,0,1
+vr_clear,1,5,1,0,2,121,901,0,0
+PASS ReadbackTests: 66 scenarios, 152 checks (mock camera and GPU callbacks)
+PASS 303 checks over 142 names. 30 exact mesh candidates including 26 custom.
+118 native material checks passed
+PASS 8 synthetic conversions, 31 rejected inputs, no outstanding snapshots

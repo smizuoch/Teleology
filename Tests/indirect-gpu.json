@@ -1,0 +1,52 @@
+{
+  "status": "pass",
+  "scope": "OpenGL reference only. No Unity or VRChat integration or timing.",
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "version": "4.5 (Core Profile) Mesa 25.0.7-2+deb13u1",
+  "indexed_indirect_draws": 8,
+  "pre_draw_readbacks": 0,
+  "pixels_checked": 131072,
+  "mismatched_pixels": 0,
+  "cases": {
+    "all": {
+      "input": 4096,
+      "visible": 4096,
+      "drawn_pixels": 16384
+    },
+    "none": {
+      "input": 4096,
+      "visible": 0,
+      "drawn_pixels": 0
+    },
+    "sparse": {
+      "input": 4096,
+      "visible": 15,
+      "drawn_pixels": 60
+    },
+    "non_multiple": {
+      "input": 4079,
+      "visible": 4079,
+      "drawn_pixels": 16316
+    },
+    "view_left": {
+      "input": 4079,
+      "visible": 649,
+      "drawn_pixels": 2596
+    },
+    "view_right": {
+      "input": 4079,
+      "visible": 616,
+      "drawn_pixels": 2464
+    },
+    "view_left_again": {
+      "input": 4079,
+      "visible": 649,
+      "drawn_pixels": 2596
+    },
+    "near_tangent": {
+      "input": 3,
+      "visible": 2,
+      "drawn_pixels": 8
+    }
+  }
+}

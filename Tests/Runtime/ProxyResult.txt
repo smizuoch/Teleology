@@ -1,0 +1,11 @@
+PASS 1011 resident templates, 1348 packed, 2359 total, 4891146 indexed corners, 10 safety checks
+Vertex references 1632152 -> 1133408; packet bytes 22861000 -> 13621956
+Resident cube x256 lit=False solid=False vertices 6144->4096, index count 9216
+Packed cube x256 lit=False solid=False vertices 6144->4096, index count 9216, vertex bytes 122880->81920
+Resident cube x256 lit=False solid=True vertices 6144->2048, index count 9216
+Packed cube x256 lit=False solid=True vertices 6144->2048, index count 9216, vertex bytes 122880->24576
+Resident cube x256 lit=True solid=False vertices 6144->6144, index count 9216
+Packed cube x256 lit=True solid=False vertices 6144->6144, index count 9216, vertex bytes 196608->196608
+Resident cube x256 lit=True solid=True vertices 6144->6144, index count 9216
+Packed cube x256 lit=True solid=True vertices 6144->6144, index count 9216, vertex bytes 196608->147456
+PASS cube corners 73728

@@ -1,0 +1,8 @@
+b'llvmpipe (LLVM 19.1.7, 256 bits)'
+SD_HIZ difference 0 hidden 27665 fetches early/fixed 105043.0 204728.0
+SD_HIZ SD_PAIRED difference 0 hidden 40554 fetches early/fixed 110964.0 217104.0
+SD_WALL SD_HIZ difference 0 hidden 31586 fetches early/fixed 105043.0 204728.0
+SD_WALL SD_HIZ SD_PAIRED difference 0 hidden 43142 fetches early/fixed 110964.0 217104.0
+SD_WALL SD_HIZ SD_MANY difference 0 hidden 32548 fetches early/fixed 105043.0 204728.0
+SD_WALL SD_HIZ SD_MANY SD_PAIRED difference 0 hidden 43766 fetches early/fixed 110964.0 217104.0
+SD_WALL SD_HIZ SD_MANY SD_WALL_FIRST difference 0 hidden 32548 fetches early/fixed 73379.0 148912.0

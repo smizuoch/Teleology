@@ -1,0 +1,4 @@
+PASS 1115 checks with synthetic CPU/GPU timing pairs. 241 vote splits, 100 jitter windows, 1 neutralized for inconsistent medians.
+Submission   submit 1.600   vertex 0.850   pixel 0.850
+GPU   submit 0.750   vertex 1.450   pixel 1.450
+Capped   submit 1.000   vertex 1.000   pixel 1.000

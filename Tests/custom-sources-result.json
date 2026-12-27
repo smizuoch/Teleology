@@ -1,0 +1,1144 @@
+{
+  "scope": "Static source declarations, including hidden shaders and pass providers. UsePass and generator results identify evidence in the provider file. A pragma may occur only in a non-Built-in subshader. This does not establish a compiled variant, runtime batching or visual parity.",
+  "repositories": 19,
+  "source_files": 130,
+  "shader_declarations": 120,
+  "by_evidence": {
+    "explicit": 51,
+    "procedural": 2,
+    "none observed": 45,
+    "generator template": 7,
+    "UsePass provider": 5,
+    "surface-generated candidate": 10
+  },
+  "grab_pass_declarations": 11,
+  "shaders": {
+    "Mochie/Glass": {
+      "url": "https://raw.githubusercontent.com/MochiesCode/Mochies-Unity-Shaders/8c4ae88590e17f62d46db79afd890c78824228f9/Mochie/Glass%20Shader/Glass.shader",
+      "sha256": "be355679465146d6a3ec940e7acce75711ef0aec303276a25f3c4d674d69d6be",
+      "pragmas": {
+        "multi_compile_instancing": 3
+      },
+      "grab_pass": true,
+      "instancing_source": "explicit"
+    },
+    "Mochie/Glass (Two Pass)": {
+      "url": "https://raw.githubusercontent.com/MochiesCode/Mochies-Unity-Shaders/8c4ae88590e17f62d46db79afd890c78824228f9/Mochie/Glass%20Shader/Glass%20Two%20Pass.shader",
+      "sha256": "25ce903e0231f27acba78693fc5f297a764183551bea5164a16dd2b6b4a73458",
+      "pragmas": {
+        "multi_compile_instancing": 5
+      },
+      "grab_pass": true,
+      "instancing_source": "explicit"
+    },
+    "Mochie/LED Screen": {
+      "url": "https://raw.githubusercontent.com/MochiesCode/Mochies-Unity-Shaders/8c4ae88590e17f62d46db79afd890c78824228f9/Mochie/LED%20Shader/LED%20Screen.shader",
+      "sha256": "a969c4a7e77a4ba71dad6ec9681b2e721e68099530a9918a01f74e8a4217fad4",
+      "pragmas": {
+        "multi_compile_instancing": 4,
+        "instancing_options lodfade": 1
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "Mochie/Particles": {
+      "url": "https://raw.githubusercontent.com/MochiesCode/Mochies-Unity-Shaders/8c4ae88590e17f62d46db79afd890c78824228f9/Mochie/Particle%20Shader/Particles.shader",
+      "sha256": "5ab663eb670b8cbec8788d3bacf04904e91409948b0216997a89ddff623b36f8",
+      "pragmas": {
+        "multi_compile_instancing": 3,
+        "instancing_options procedural:vertInstancingSetup": 3
+      },
+      "grab_pass": true,
+      "instancing_source": "procedural"
+    },
+    "Mochie/Screen FX": {
+      "url": "https://raw.githubusercontent.com/MochiesCode/Mochies-Unity-Shaders/8c4ae88590e17f62d46db79afd890c78824228f9/Mochie/ScreenFX%20Shader/ScreenFX.shader",
+      "sha256": "3f42c6e347010da854c201b76aebe0f78f76dc0de087734c973a97aa6673914e",
+      "grab_pass": true,
+      "instancing_source": "none observed"
+    },
+    "Mochie/Standard": {
+      "url": "https://raw.githubusercontent.com/MochiesCode/Mochies-Unity-Shaders/8c4ae88590e17f62d46db79afd890c78824228f9/Mochie/Standard%20Shader/Standard.shader",
+      "sha256": "1a8daa2bf2e7ce8044429511e8c65cf083c9c55702b21a91006d297e19e17dfb",
+      "pragmas": {
+        "multi_compile_instancing": 3
+      },
+      "grab_pass": true,
+      "instancing_source": "explicit"
+    },
+    "Mochie/Standard Mobile": {
+      "url": "https://raw.githubusercontent.com/MochiesCode/Mochies-Unity-Shaders/8c4ae88590e17f62d46db79afd890c78824228f9/Mochie/Standard%20Shader/Standard%20Mobile.shader",
+      "sha256": "c8e94fab29aff2eb53a49cb51f3a79937789bc01896d2ae45da7d514237c3541",
+      "pragmas": {
+        "multi_compile_instancing": 3
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "Mochie/Uber": {
+      "url": "https://raw.githubusercontent.com/MochiesCode/Mochies-Unity-Shaders/8c4ae88590e17f62d46db79afd890c78824228f9/Mochie/Uber%20Shader/Uber.shader",
+      "sha256": "36c1c6918744cd2c3e5c011b94345c5fe43a0c3f099302e8df12f2a220936459",
+      "pragmas": {
+        "multi_compile_instancing": 3
+      },
+      "grab_pass": true,
+      "instancing_source": "explicit"
+    },
+    "Mochie/Uber (Outline)": {
+      "url": "https://raw.githubusercontent.com/MochiesCode/Mochies-Unity-Shaders/8c4ae88590e17f62d46db79afd890c78824228f9/Mochie/Uber%20Shader/Uber%20%28Outline%29.shader",
+      "sha256": "fec4ae7bfa6b25df8d57ab4ec8fa2a16a6cb346cfdb5d8bb3e9dcc45e0b9730a",
+      "pragmas": {
+        "multi_compile_instancing": 4
+      },
+      "grab_pass": true,
+      "instancing_source": "explicit"
+    },
+    "Mochie/Water": {
+      "url": "https://raw.githubusercontent.com/MochiesCode/Mochies-Unity-Shaders/8c4ae88590e17f62d46db79afd890c78824228f9/Mochie/Water%20Shader/Water.shader",
+      "sha256": "8ec9d0ceb6658a24aa33d5d365c5f826d234aad8edb480a3eafe9e2addf65c0f",
+      "pragmas": {
+        "multi_compile_instancing": 10
+      },
+      "grab_pass": true,
+      "instancing_source": "explicit"
+    },
+    "Mochie/Water Mobile": {
+      "url": "https://raw.githubusercontent.com/MochiesCode/Mochies-Unity-Shaders/8c4ae88590e17f62d46db79afd890c78824228f9/Mochie/Water%20Shader/Water%20Mobile.shader",
+      "sha256": "b5b38bcddf3e6737c4f4d417068f4e3505bd8939bc326eb845a24faeb591627f",
+      "pragmas": {
+        "multi_compile_instancing": 5
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "Hidden/Mochie/Underwater": {
+      "url": "https://raw.githubusercontent.com/MochiesCode/Mochies-Unity-Shaders/8c4ae88590e17f62d46db79afd890c78824228f9/Mochie/Water%20Shader/Underwater.shader",
+      "sha256": "4c7eeb266c50a3c79496d3e4e954cd6e2875cc1a1e0c3edf1314817046382cd0",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "Hidden/Mochie/Wetness Map": {
+      "url": "https://raw.githubusercontent.com/MochiesCode/Mochies-Unity-Shaders/8c4ae88590e17f62d46db79afd890c78824228f9/Mochie/Water%20Shader/WetnessMap.shader",
+      "sha256": "ac2b0aaad8b9c4a435fd5da0d167b452fc059fa919cb8d3048affaae7b2c64a1",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "orels1/Standard": {
+      "url": "https://raw.githubusercontent.com/orels1/orels-Unity-Shaders/03caf6d28781347a2544bdfd531e6b66c7008ce0/Packages/sh.orels.shaders/Runtime/Shaders/ORL%20Standard.orlshader",
+      "sha256": "2987a8aed156328a6e20c1faea8d513cbc059d6b47ddaa7994b93e445be5ddbc",
+      "grab_pass": false,
+      "lighting_model": "PBR",
+      "template": "PBR.orltemplate",
+      "instancing_source": "generator template"
+    },
+    "orels1/Standard Foliage": {
+      "url": "https://raw.githubusercontent.com/orels1/orels-Unity-Shaders/03caf6d28781347a2544bdfd531e6b66c7008ce0/Packages/sh.orels.shaders/Runtime/Shaders/ORL%20Standard%20Cutout.orlshader",
+      "sha256": "3bfcc6d88de8a9b0a4c998f7770888473556429e18b7be2c9e556c448a4eb260",
+      "grab_pass": false,
+      "includes": "ORL Standard.orlshader",
+      "lighting_model": "PBR",
+      "template": "PBR.orltemplate",
+      "instancing_source": "generator template"
+    },
+    "orels1/Toon/Main": {
+      "url": "https://raw.githubusercontent.com/orels1/orels-Unity-Shaders/03caf6d28781347a2544bdfd531e6b66c7008ce0/Packages/sh.orels.shaders/Runtime/Shaders/ORL%20Toon.orlshader",
+      "sha256": "877d57b65d014352721484cab1237c4f80e51c50ddeebbaf528ed9cdaead1ef7",
+      "grab_pass": false,
+      "lighting_model": "Toon",
+      "template": "Toon.orltemplate",
+      "instancing_source": "generator template"
+    },
+    "orels1/Toon/Transparent": {
+      "url": "https://raw.githubusercontent.com/orels1/orels-Unity-Shaders/03caf6d28781347a2544bdfd531e6b66c7008ce0/Packages/sh.orels.shaders/Runtime/Shaders/ORL%20Toon%20Transparent.orlshader",
+      "sha256": "b6963156ea96eb264a2ef0e3c6095e5502e40f8181242f4d055c50b0c07731a0",
+      "grab_pass": false,
+      "includes": "ORL Toon.orlshader",
+      "lighting_model": "Toon",
+      "template": "Toon.orltemplate",
+      "instancing_source": "generator template"
+    },
+    "orels1/Toon/v2/Main": {
+      "url": "https://raw.githubusercontent.com/orels1/orels-Unity-Shaders/03caf6d28781347a2544bdfd531e6b66c7008ce0/Packages/sh.orels.shaders/Runtime/Shaders/Toon/ORL%20Toon%20v2.orlshader",
+      "sha256": "4d7fea54f5cf537d676b46f0cfa0f9b9a824dbedc72f56bb811d35a86a91b94b",
+      "grab_pass": false,
+      "lighting_model": "Toon_v2",
+      "template": "Toon.orltemplate",
+      "instancing_source": "generator template"
+    },
+    "orels1/UI/Main": {
+      "url": "https://raw.githubusercontent.com/orels1/orels-Unity-Shaders/03caf6d28781347a2544bdfd531e6b66c7008ce0/Packages/sh.orels.shaders/Runtime/Shaders/UI/ORL%20UI.orlshader",
+      "sha256": "248e2a3fe1be4d822e7cbfa371e1b4edc52cc2cd7cb3e3fa4f4d9ad4befee72d",
+      "grab_pass": false,
+      "lighting_model": "UI",
+      "template": "VFX.orltemplate",
+      "instancing_source": "generator template"
+    },
+    "orels1/VFX/Clouds": {
+      "url": "https://raw.githubusercontent.com/orels1/orels-Unity-Shaders/03caf6d28781347a2544bdfd531e6b66c7008ce0/Packages/sh.orels.shaders/Runtime/Shaders/VFX/ORL%20VFX%20Clouds.orlshader",
+      "sha256": "2a8817e089ef0f40207d4cba0a269cb7dd6f2f1c527e6983602aabfb26101b3c",
+      "grab_pass": false,
+      "lighting_model": "VFX",
+      "template": "VFX.orltemplate",
+      "instancing_source": "generator template"
+    },
+    "lilToon": {
+      "url": "https://raw.githubusercontent.com/lilxyzw/lilToon/e698a2f791bd28dd1aabf227c74f14bedeca3587/Assets/lilToon/Shader/lts.shader",
+      "sha256": "5206bec25e82db5f8009b27fcc5ba94d7c41113031d4b6b0a2c25ca324a9c704",
+      "grab_pass": false,
+      "use_pass": [
+        "Hidden/ltspass_opaque/FORWARD",
+        "Hidden/ltspass_opaque/FORWARD_ADD",
+        "Hidden/ltspass_opaque/SHADOW_CASTER",
+        "Hidden/ltspass_opaque/META"
+      ],
+      "providers_with_instancing_pragma": [
+        "Hidden/ltspass_opaque"
+      ],
+      "instancing_source": "UsePass provider"
+    },
+    "Hidden/lilToonCutout": {
+      "url": "https://raw.githubusercontent.com/lilxyzw/lilToon/e698a2f791bd28dd1aabf227c74f14bedeca3587/Assets/lilToon/Shader/lts_cutout.shader",
+      "sha256": "c83d73a26ab86e933f8cacb8c71307d8715fcc1693cdc08d209011bb0f836178",
+      "grab_pass": false,
+      "use_pass": [
+        "Hidden/ltspass_cutout/FORWARD",
+        "Hidden/ltspass_cutout/FORWARD_ADD",
+        "Hidden/ltspass_cutout/SHADOW_CASTER",
+        "Hidden/ltspass_cutout/META"
+      ],
+      "providers_with_instancing_pragma": [
+        "Hidden/ltspass_cutout"
+      ],
+      "instancing_source": "UsePass provider"
+    },
+    "Hidden/lilToonOutline": {
+      "url": "https://raw.githubusercontent.com/lilxyzw/lilToon/e698a2f791bd28dd1aabf227c74f14bedeca3587/Assets/lilToon/Shader/lts_o.shader",
+      "sha256": "bbd886afd367d73ba3e2208aa42086e9149ccf826564ce4bb4f571d16861aa36",
+      "grab_pass": false,
+      "use_pass": [
+        "Hidden/ltspass_opaque/FORWARD",
+        "Hidden/ltspass_opaque/FORWARD_OUTLINE",
+        "Hidden/ltspass_opaque/FORWARD_ADD",
+        "Hidden/ltspass_opaque/FORWARD_ADD_OUTLINE",
+        "Hidden/ltspass_opaque/SHADOW_CASTER_OUTLINE",
+        "Hidden/ltspass_opaque/META"
+      ],
+      "providers_with_instancing_pragma": [
+        "Hidden/ltspass_opaque"
+      ],
+      "instancing_source": "UsePass provider"
+    },
+    "Hidden/lilToonTransparent": {
+      "url": "https://raw.githubusercontent.com/lilxyzw/lilToon/e698a2f791bd28dd1aabf227c74f14bedeca3587/Assets/lilToon/Shader/lts_trans.shader",
+      "sha256": "ea247d3cd6ecb09ad4aeefdcad37480c0dffa40d594a3b457624097f2372ba13",
+      "grab_pass": false,
+      "use_pass": [
+        "Hidden/ltspass_transparent/FORWARD",
+        "Hidden/ltspass_transparent/FORWARD_ADD",
+        "Hidden/ltspass_transparent/SHADOW_CASTER",
+        "Hidden/ltspass_transparent/META"
+      ],
+      "providers_with_instancing_pragma": [
+        "Hidden/ltspass_transparent"
+      ],
+      "instancing_source": "UsePass provider"
+    },
+    "Hidden/lilToonLite": {
+      "url": "https://raw.githubusercontent.com/lilxyzw/lilToon/e698a2f791bd28dd1aabf227c74f14bedeca3587/Assets/lilToon/Shader/ltsl.shader",
+      "sha256": "636b178bb1a28bfaba218e5a80fe8aacb5fc4dcf80990fc860dbb7c7db07ed9f",
+      "grab_pass": false,
+      "use_pass": [
+        "Hidden/ltspass_lite_opaque/FORWARD",
+        "Hidden/ltspass_lite_opaque/FORWARD_ADD",
+        "Hidden/ltspass_lite_opaque/SHADOW_CASTER",
+        "Hidden/ltspass_lite_opaque/META"
+      ],
+      "providers_with_instancing_pragma": [
+        "Hidden/ltspass_lite_opaque"
+      ],
+      "instancing_source": "UsePass provider"
+    },
+    "_lil/lilToonMulti": {
+      "url": "https://raw.githubusercontent.com/lilxyzw/lilToon/e698a2f791bd28dd1aabf227c74f14bedeca3587/Assets/lilToon/Shader/ltsmulti.shader",
+      "sha256": "4f315e96c088c640b53d9df0b7d0a5ffce6b83e734a9955a7a83e563206696e6",
+      "pragmas": {
+        "multi_compile_instancing": 3
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "Hidden/ltspass_cutout": {
+      "url": "https://raw.githubusercontent.com/lilxyzw/lilToon/e698a2f791bd28dd1aabf227c74f14bedeca3587/Assets/lilToon/Shader/ltspass_cutout.shader",
+      "sha256": "63e4dca74c4caeb714a1d4bf5cab23babd3fad9d42d4a7bb787dd415cea435e4",
+      "pragmas": {
+        "multi_compile_instancing": 6
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "Hidden/ltspass_lite_opaque": {
+      "url": "https://raw.githubusercontent.com/lilxyzw/lilToon/e698a2f791bd28dd1aabf227c74f14bedeca3587/Assets/lilToon/Shader/ltspass_lite_opaque.shader",
+      "sha256": "1e017f89f3be6ecbabe898339da89ea3eb9af7575c73161c1dc7dbdae31f71e9",
+      "pragmas": {
+        "multi_compile_instancing": 6
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "Hidden/ltspass_opaque": {
+      "url": "https://raw.githubusercontent.com/lilxyzw/lilToon/e698a2f791bd28dd1aabf227c74f14bedeca3587/Assets/lilToon/Shader/ltspass_opaque.shader",
+      "sha256": "fe32b23b3b69d9d74a184c422e196a4e340e286ee7105697b5021695b9d61725",
+      "pragmas": {
+        "multi_compile_instancing": 6
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "Hidden/ltspass_transparent": {
+      "url": "https://raw.githubusercontent.com/lilxyzw/lilToon/e698a2f791bd28dd1aabf227c74f14bedeca3587/Assets/lilToon/Shader/ltspass_transparent.shader",
+      "sha256": "f99549d936adfed259bbb20e8f99b2d564250c7ae4ab19fc27f4e748ed56795c",
+      "pragmas": {
+        "multi_compile_instancing": 7
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    ".poiyomi/Poiyomi Toon": {
+      "url": "https://raw.githubusercontent.com/poiyomi/PoiyomiToonShader/8fbca591c93c439295d6751508a5c9156f1b6fc7/_PoiyomiShaders/Shaders/10.0/Toon/Poiyomi%20Toon.shader",
+      "sha256": "6cb47305113f23266127aae7dc84b1c19a8eff625f0b8d0caf2e74242f47d542",
+      "pragmas": {
+        "multi_compile_instancing": 5
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    ".poiyomi/Poiyomi Toon World": {
+      "url": "https://raw.githubusercontent.com/poiyomi/PoiyomiToonShader/8fbca591c93c439295d6751508a5c9156f1b6fc7/_PoiyomiShaders/Shaders/10.0/Toon/Poiyomi%20Toon%20World.shader",
+      "sha256": "25730b322d2fc8185a312a47ec8ea510f11c39a32e8cd872edf68d42ea88e9f2",
+      "pragmas": {
+        "multi_compile_instancing": 5
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    ".poiyomi/Old Versions/9.3/Poiyomi Toon": {
+      "url": "https://raw.githubusercontent.com/poiyomi/PoiyomiToonShader/8fbca591c93c439295d6751508a5c9156f1b6fc7/_PoiyomiShaders/Shaders/9.3/Toon/Poiyomi%20Toon.shader",
+      "sha256": "c812d4d39ce3352b6198fdfcb5de87eb07678739a4bce7e4afd18cea28be19f4",
+      "pragmas": {
+        "multi_compile_instancing": 5
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    ".poiyomi/Old Versions/9.3/Poiyomi Toon World": {
+      "url": "https://raw.githubusercontent.com/poiyomi/PoiyomiToonShader/8fbca591c93c439295d6751508a5c9156f1b6fc7/_PoiyomiShaders/Shaders/9.3/Toon/Poiyomi%20Toon%20World.shader",
+      "sha256": "a8f8eab07fdcf029c4106c71ff6a68a635d8e84fd729a68a75d5672f6766a4fa",
+      "pragmas": {
+        "multi_compile_instancing": 6
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "Silent/Filamented": {
+      "url": "https://raw.githubusercontent.com/s-ilent/filamented/e3a03b4aacb6259cb3cd1bef6f906b44d21c17e7/Filamented/Standard.shader",
+      "sha256": "c7e7f5fdd0d17fefc36723ee5240d19f398c75f1377f407c2b3b72711313da06",
+      "pragmas": {
+        "multi_compile_instancing": 3
+      },
+      "grab_pass": false,
+      "use_pass": [
+        "Standard/DEFERRED",
+        "Standard/META"
+      ],
+      "instancing_source": "explicit"
+    },
+    "Silent/Filamented (Cloth setup)": {
+      "url": "https://raw.githubusercontent.com/s-ilent/filamented/e3a03b4aacb6259cb3cd1bef6f906b44d21c17e7/Filamented/StandardCloth.shader",
+      "sha256": "7d9be5f8ed70b19e9019aacc7ef8b2e4614e08540650df6d6730ca4e370e2a68",
+      "pragmas": {
+        "multi_compile_instancing": 3
+      },
+      "grab_pass": false,
+      "use_pass": [
+        "Standard/DEFERRED",
+        "Standard/META"
+      ],
+      "instancing_source": "explicit"
+    },
+    "Silent/Filamented (Roughness setup)": {
+      "url": "https://raw.githubusercontent.com/s-ilent/filamented/e3a03b4aacb6259cb3cd1bef6f906b44d21c17e7/Filamented/StandardRoughness.shader",
+      "sha256": "1d79c9d8c17bb56142d4efa1ad3f9324ccf26d3f22ce1e0d41571b1de5dc134c",
+      "pragmas": {
+        "multi_compile_instancing": 3
+      },
+      "grab_pass": false,
+      "use_pass": [
+        "Standard/DEFERRED",
+        "Standard/META"
+      ],
+      "instancing_source": "explicit"
+    },
+    "Silent/Filamented (Specular setup)": {
+      "url": "https://raw.githubusercontent.com/s-ilent/filamented/e3a03b4aacb6259cb3cd1bef6f906b44d21c17e7/Filamented/StandardSpecular.shader",
+      "sha256": "c63ddc1ed63294515946096386965ebb7b979d059705a911402f8df5227e66e1",
+      "pragmas": {
+        "multi_compile_instancing": 3
+      },
+      "grab_pass": false,
+      "use_pass": [
+        "Standard/DEFERRED",
+        "Standard/META"
+      ],
+      "instancing_source": "explicit"
+    },
+    "UnlitWF/WF_UnToon_Opaque": {
+      "url": "https://raw.githubusercontent.com/whiteflare/Unlit_WF_ShaderSuite/bf16758017a61274b68e9866267a9aebb638eeb2/Shaders/Unlit_WF_UnToon_Opaque.shader",
+      "sha256": "a6050fcd21a4a1195de59145bf1f32888968e58a1cd80d7e32c5d0ceb4fd9d4a",
+      "pragmas": {
+        "multi_compile_instancing": 2
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "UnlitWF/WF_UnToon_TransCutout": {
+      "url": "https://raw.githubusercontent.com/whiteflare/Unlit_WF_ShaderSuite/bf16758017a61274b68e9866267a9aebb638eeb2/Shaders/Unlit_WF_UnToon_TransCutout.shader",
+      "sha256": "2e9efe8c832260b8fc53422d11f72eb383be157e254b68473200ad8569ff7e79",
+      "pragmas": {
+        "multi_compile_instancing": 2
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "UnlitWF/WF_UnToon_Transparent": {
+      "url": "https://raw.githubusercontent.com/whiteflare/Unlit_WF_ShaderSuite/bf16758017a61274b68e9866267a9aebb638eeb2/Shaders/Unlit_WF_UnToon_Transparent.shader",
+      "sha256": "de9c83bc35cd00ef5804aaed3f0ced9a1ce0e69c78912a7472a28e799cf07da0",
+      "pragmas": {
+        "multi_compile_instancing": 4
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "UnlitWF/WF_Particle_Addition": {
+      "url": "https://raw.githubusercontent.com/whiteflare/Unlit_WF_ShaderSuite/bf16758017a61274b68e9866267a9aebb638eeb2/Shaders/Unlit_WF_Particle_Addition.shader",
+      "sha256": "bd5104d1eba1d5c219972593f65be052dba8a51d2c359590cc67318dc7846b1d",
+      "pragmas": {
+        "instancing_options procedural:vertInstancingSetup": 3,
+        "multi_compile_instancing": 3
+      },
+      "grab_pass": false,
+      "instancing_source": "procedural"
+    },
+    "UnlitWF/WF_Gem_Opaque": {
+      "url": "https://raw.githubusercontent.com/whiteflare/Unlit_WF_ShaderSuite/bf16758017a61274b68e9866267a9aebb638eeb2/Shaders/Unlit_WF_Gem_Opaque.shader",
+      "sha256": "d7e176a9d2ce32418339dc8eaf24069b5e360a1677c04dc9f08f17d9489e9449",
+      "pragmas": {
+        "multi_compile_instancing": 1
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "UnlitWF/WF_Water_Surface_Opaque": {
+      "url": "https://raw.githubusercontent.com/whiteflare/Unlit_WF_ShaderSuite/bf16758017a61274b68e9866267a9aebb638eeb2/Shaders/Unlit_WF_Water_Surface_Opaque.shader",
+      "sha256": "ee84ad503e83d54a83d0b47fbd37ed81720b535fcb62e176d28d6702ef754fb0",
+      "pragmas": {
+        "multi_compile_instancing": 1
+      },
+      "grab_pass": false,
+      "use_pass": [
+        "Hidden/UnlitWF/WF_UnToon_Hidden/META"
+      ],
+      "instancing_source": "explicit"
+    },
+    "Light Volume Samples/Light Volume PBR": {
+      "url": "https://raw.githubusercontent.com/REDSIM/VRCLightVolumes/f52e23ebf503c5811f5aaba8ecbcd42850f7d306/Packages/red.sim.lightvolumes/Shaders/ASE%20Shaders/Light%20Volume%20PBR.shader",
+      "sha256": "a8c067fbc317adadf59e193fa4e786b7822054678bb5d1e1b0874e430ddd0175",
+      "pragmas": {
+        "surface surf Standard keepalpha fullforwardshadows exclude_path:deferred noambient": 1
+      },
+      "grab_pass": false,
+      "instancing_source": "surface-generated candidate"
+    },
+    "Light Volume Samples/Light Volume PBR Cutout": {
+      "url": "https://raw.githubusercontent.com/REDSIM/VRCLightVolumes/f52e23ebf503c5811f5aaba8ecbcd42850f7d306/Packages/red.sim.lightvolumes/Shaders/ASE%20Shaders/Light%20Volume%20PBR%20Cutout.shader",
+      "sha256": "fea427674cd2e6659123367e67528903e6e7e5e43896af0a18bd859097543eda",
+      "pragmas": {
+        "surface surf Standard keepalpha fullforwardshadows exclude_path:deferred noambient": 1
+      },
+      "grab_pass": false,
+      "instancing_source": "surface-generated candidate"
+    },
+    "Light Volume Samples/Light Volume PBR Transparent": {
+      "url": "https://raw.githubusercontent.com/REDSIM/VRCLightVolumes/f52e23ebf503c5811f5aaba8ecbcd42850f7d306/Packages/red.sim.lightvolumes/Shaders/ASE%20Shaders/Light%20Volume%20PBR%20Transparent.shader",
+      "sha256": "9ba6780368cdef50884920a2fb169b93df2219adafff7f9d0bbe57553875ce14",
+      "pragmas": {
+        "surface surf Standard keepalpha fullforwardshadows exclude_path:deferred noambient": 1
+      },
+      "grab_pass": false,
+      "instancing_source": "surface-generated candidate"
+    },
+    "Xiexe/Toon3/Standard": {
+      "url": "https://raw.githubusercontent.com/Xiexe/Xiexes-Unity-Shaders/46d540c2caf7b16b78adce3e4dfdf9140d5a4213/Main/Shaders/XSToon3.0.shader",
+      "sha256": "7a996bb38c29b2143c43a842d03927afed5962a4d0ca87fbe11e9118b5b7f007",
+      "pragmas": {
+        "multi_compile_instancing": 2
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "Xiexe/Toon3/Standard_Outlined": {
+      "url": "https://raw.githubusercontent.com/Xiexe/Xiexes-Unity-Shaders/46d540c2caf7b16b78adce3e4dfdf9140d5a4213/Main/Shaders/XSToon3.0_Outlined.shader",
+      "sha256": "f259aca5cb90a1a52a184722fe374953bf47d7a38d8e6d18707236b6a1da5f02",
+      "pragmas": {
+        "multi_compile_instancing": 2
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "Xiexe/Toon3/Stenciler": {
+      "url": "https://raw.githubusercontent.com/Xiexe/Xiexes-Unity-Shaders/46d540c2caf7b16b78adce3e4dfdf9140d5a4213/Main/Shaders/XSToonStenciler.shader",
+      "sha256": "b04acf4df2a1b4e11e37c8336cbd65956d440dbaa730cafdbeb48b142aa1a9ff",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "UniGLTF/UniUnlit": {
+      "url": "https://raw.githubusercontent.com/vrm-c/UniVRM/0c9d3359e661af860938ec250eec79a0ac92df46/Packages/UniGLTF/UniUnlit/Shaders/UniUnlit.shader",
+      "sha256": "310e227534845dbe4f04d8fa8938eb6e38eba5af29964e8dc0ad9d6624abf485",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "VRM/MToon": {
+      "url": "https://raw.githubusercontent.com/vrm-c/UniVRM/0c9d3359e661af860938ec250eec79a0ac92df46/Packages/VRM/MToon/Shaders/MToon.shader",
+      "sha256": "4b61ffcd3e0b42e504457e5084dd13b378e683639f93c74f1de425d43bfe2c5f",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "VRM10/MToon10": {
+      "url": "https://raw.githubusercontent.com/vrm-c/UniVRM/0c9d3359e661af860938ec250eec79a0ac92df46/Packages/VRM10/MToon10/Shaders/vrmc_materials_mtoon.shader",
+      "sha256": "0406c5e6bbb8bdd24b53eac23a59a9fe582617ad00f73e95eb2617b09a0f1a1f",
+      "pragmas": {
+        "multi_compile_instancing": 4
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "Silent's Cel Shading/Crosstone": {
+      "url": "https://raw.githubusercontent.com/s-ilent/SCSS/c32f37a368204a6326ad99ed0f752b55668311ba/Runtime/Shaders/Crosstone%20%28No%20Outline%29.shader",
+      "sha256": "37216751532b2dfef759e49d4d20b4b0d56d2884d68b372f5748bc335745aa5a",
+      "pragmas": {
+        "instancing_options maxcount:128 forcemaxcount:128": 6,
+        "multi_compile_instancing": 5
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "Silent's Cel Shading/Crosstone (Outline)": {
+      "url": "https://raw.githubusercontent.com/s-ilent/SCSS/c32f37a368204a6326ad99ed0f752b55668311ba/Runtime/Shaders/Crosstone.shader",
+      "sha256": "e6e943a56e4d62ae57724ab630b36d2b42be9b5339a5722d5a1cdbe211aa00cb",
+      "pragmas": {
+        "instancing_options maxcount:128 forcemaxcount:128": 6,
+        "multi_compile_instancing": 5
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "Silent's Cel Shading/Lightramp": {
+      "url": "https://raw.githubusercontent.com/s-ilent/SCSS/c32f37a368204a6326ad99ed0f752b55668311ba/Runtime/Shaders/Flat%20Lit%20Toon%20%28No%20Outline%29.shader",
+      "sha256": "acdbb64bd5de1957e2ceae518c1e898ee67c376f82eb1a2723a52e92c265dc29",
+      "pragmas": {
+        "instancing_options maxcount:128 forcemaxcount:128": 6,
+        "multi_compile_instancing": 5
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "Silent's Cel Shading/Lightramp (Outline)": {
+      "url": "https://raw.githubusercontent.com/s-ilent/SCSS/c32f37a368204a6326ad99ed0f752b55668311ba/Runtime/Shaders/Flat%20Lit%20Toon.shader",
+      "sha256": "e685eacd730277a2e24cb73d53f29dece808fdd75475867232a90c52beda9002",
+      "pragmas": {
+        "instancing_options maxcount:128 forcemaxcount:128": 6,
+        "multi_compile_instancing": 5
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "UnityChanToonShader/NoOutline/ToonColor_DoubleShadeWithFeather": {
+      "url": "https://raw.githubusercontent.com/unity3d-jp/UnityChanToonShaderVer2_Project/add3a5afb97f7cc62393b6d63f91ce2525d3ebbb/Assets/Toon/Shader/ToonColor_DoubleShadeWithFeather.shader",
+      "sha256": "d53bd3e579ce7468be68a0df024d72c03f7bde24559eaca4e13ccd4b1f87353b",
+      "grab_pass": false,
+      "use_pass": [
+        "UnityChanToonShader/Toon_DoubleShadeWithFeather/FORWARD",
+        "UnityChanToonShader/Toon_DoubleShadeWithFeather/FORWARD_DELTA",
+        "UnityChanToonShader/Toon_DoubleShadeWithFeather/SHADOWCASTER"
+      ],
+      "instancing_source": "none observed"
+    },
+    "UnityChanToonShader/NoOutline/ToonColor_DoubleShadeWithFeather_Clipping": {
+      "url": "https://raw.githubusercontent.com/unity3d-jp/UnityChanToonShaderVer2_Project/add3a5afb97f7cc62393b6d63f91ce2525d3ebbb/Assets/Toon/Shader/ToonColor_DoubleShadeWithFeather_Clipping.shader",
+      "sha256": "bec7659f26415661308419afba9a28d55722c0e063347f55a348948d1d9d6429",
+      "grab_pass": false,
+      "use_pass": [
+        "UnityChanToonShader/Toon_DoubleShadeWithFeather_Clipping/FORWARD",
+        "UnityChanToonShader/Toon_DoubleShadeWithFeather_Clipping/FORWARD_DELTA",
+        "UnityChanToonShader/Toon_DoubleShadeWithFeather_Clipping/SHADOWCASTER"
+      ],
+      "instancing_source": "none observed"
+    },
+    "UnityChanToonShader/NoOutline/ToonColor_ShadingGradeMap": {
+      "url": "https://raw.githubusercontent.com/unity3d-jp/UnityChanToonShaderVer2_Project/add3a5afb97f7cc62393b6d63f91ce2525d3ebbb/Assets/Toon/Shader/ToonColor_ShadingGradeMap.shader",
+      "sha256": "dccf0333548acfab7a2d2496db09e7904a85ecd7492bb22e8749f3b8c3f1a50a",
+      "grab_pass": false,
+      "use_pass": [
+        "UnityChanToonShader/Toon_ShadingGradeMap/FORWARD",
+        "UnityChanToonShader/Toon_ShadingGradeMap/FORWARD_DELTA",
+        "UnityChanToonShader/Toon_ShadingGradeMap/SHADOWCASTER"
+      ],
+      "instancing_source": "none observed"
+    },
+    "UnityChanToonShader/Toon_DoubleShadeWithFeather": {
+      "url": "https://raw.githubusercontent.com/unity3d-jp/UnityChanToonShaderVer2_Project/add3a5afb97f7cc62393b6d63f91ce2525d3ebbb/Assets/Toon/Shader/Toon_DoubleShadeWithFeather.shader",
+      "sha256": "63b2df52c2334affdcb4977133791f54f88dfdf2fd226120db1d8eb5fef89481",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "UnityChanToonShader/Toon_DoubleShadeWithFeather_Clipping": {
+      "url": "https://raw.githubusercontent.com/unity3d-jp/UnityChanToonShaderVer2_Project/add3a5afb97f7cc62393b6d63f91ce2525d3ebbb/Assets/Toon/Shader/Toon_DoubleShadeWithFeather_Clipping.shader",
+      "sha256": "b31736ab1aa6882ffce8d32e72e240a77bad6b944d1ee2948a9dc76c9619dd8d",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "UnityChanToonShader/Mobile/Toon_DoubleShadeWithFeather": {
+      "url": "https://raw.githubusercontent.com/unity3d-jp/UnityChanToonShaderVer2_Project/add3a5afb97f7cc62393b6d63f91ce2525d3ebbb/Assets/Toon/Shader/Toon_DoubleShadeWithFeather_Mobile.shader",
+      "sha256": "43aa13b14679d112162abc8e93e9319a4de8720bb1bb01e1d6bfeaf3e68c79d0",
+      "grab_pass": false,
+      "use_pass": [
+        "UnityChanToonShader/Toon_DoubleShadeWithFeather/OUTLINE",
+        "UnityChanToonShader/Toon_DoubleShadeWithFeather/FORWARD",
+        "UnityChanToonShader/Toon_DoubleShadeWithFeather/SHADOWCASTER"
+      ],
+      "instancing_source": "none observed"
+    },
+    "UnityChanToonShader/Mobile/Toon_DoubleShadeWithFeather_Clipping": {
+      "url": "https://raw.githubusercontent.com/unity3d-jp/UnityChanToonShaderVer2_Project/add3a5afb97f7cc62393b6d63f91ce2525d3ebbb/Assets/Toon/Shader/Toon_DoubleShadeWithFeather_Mobile_Clipping.shader",
+      "sha256": "c92528ce8c9d69a0618b2ddd2caafc9fabe8c53a0b4934c8d09d46e9a5919a64",
+      "grab_pass": false,
+      "use_pass": [
+        "UnityChanToonShader/Toon_DoubleShadeWithFeather_Clipping/OUTLINE",
+        "UnityChanToonShader/Toon_DoubleShadeWithFeather_Clipping/FORWARD",
+        "UnityChanToonShader/Toon_DoubleShadeWithFeather_Clipping/SHADOWCASTER"
+      ],
+      "instancing_source": "none observed"
+    },
+    "UnityChanToonShader/Toon_ShadingGradeMap": {
+      "url": "https://raw.githubusercontent.com/unity3d-jp/UnityChanToonShaderVer2_Project/add3a5afb97f7cc62393b6d63f91ce2525d3ebbb/Assets/Toon/Shader/Toon_ShadingGradeMap.shader",
+      "sha256": "d4056ca0f6a84d47f814d840322434883fd172aa0884a104db5d17ed89988d3c",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "UnityChanToonShader/Mobile/Toon_ShadingGradeMap": {
+      "url": "https://raw.githubusercontent.com/unity3d-jp/UnityChanToonShaderVer2_Project/add3a5afb97f7cc62393b6d63f91ce2525d3ebbb/Assets/Toon/Shader/Toon_ShadingGradeMap_Mobile.shader",
+      "sha256": "eaf3fa85df47964e2e37fd4688029c67ae4bab778c0259f916c911cf1002857b",
+      "grab_pass": false,
+      "use_pass": [
+        "UnityChanToonShader/Toon_ShadingGradeMap/OUTLINE",
+        "UnityChanToonShader/Toon_ShadingGradeMap/FORWARD",
+        "UnityChanToonShader/Toon_ShadingGradeMap/SHADOWCASTER"
+      ],
+      "instancing_source": "none observed"
+    },
+    "Toon/Toon": {
+      "url": "https://raw.githubusercontent.com/Unity-Technologies/com.unity.toonshader/5c39e457710e9932117bd43d610d78e139363169/com.unity.toonshader/Runtime/Shaders/UnityToon.shader",
+      "sha256": "33dc96076bba67276b30abbfb526b2b6ae80c26fee09b7acb8f1fd6f3a5b23ff",
+      "pragmas": {
+        "multi_compile_instancing": 5,
+        "instancing_options renderinglayer": 1
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "Toon/Toon (Tessellation)": {
+      "url": "https://raw.githubusercontent.com/Unity-Technologies/com.unity.toonshader/5c39e457710e9932117bd43d610d78e139363169/com.unity.toonshader/Runtime/Shaders/UnityToonTessellation.shader",
+      "sha256": "fe94cd48458547e7d98fc0f243fe52c9a5d0659f07212787ebe4997884da655c",
+      "pragmas": {
+        "multi_compile_instancing": 6,
+        "instancing_options renderinglayer": 2
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "arktoon/AlphaCutout": {
+      "url": "https://raw.githubusercontent.com/esetomo/Arktoon-Shaders/1e6cb292027adf8c702a37891b4730ef7da4e0af/Assets/arktoon%20Shaders/Shaders/Cutout.shader",
+      "sha256": "19aae317fcc8bddb3cba4de1588549a845a088d0816ee63a6248da54519bc11d",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "arktoon/Fade": {
+      "url": "https://raw.githubusercontent.com/esetomo/Arktoon-Shaders/1e6cb292027adf8c702a37891b4730ef7da4e0af/Assets/arktoon%20Shaders/Shaders/Fade.shader",
+      "sha256": "07fd7c559baac4acd149b58fd38c12dbc2d79f520757e8fc0e5a4bc6bb8da34c",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "arktoon/Opaque": {
+      "url": "https://raw.githubusercontent.com/esetomo/Arktoon-Shaders/1e6cb292027adf8c702a37891b4730ef7da4e0af/Assets/arktoon%20Shaders/Shaders/Opaque.shader",
+      "sha256": "3c0458099ff184958897a28b235bf52c835f3519d6d1237a44ff3b90472e0270",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "arktoon+T/AlphaCutout": {
+      "url": "https://raw.githubusercontent.com/TokageItLab/ArktoonPlusT-Shaders/68529cd86de5ed78b115d9f8d0ecca1a836b4d52/Src/ArktoonPlusTShaders/Shaders/Cutout.shader",
+      "sha256": "a8501032179cb6f2a653a75a09614571d4a1efba38e2fb9652375f603b4d08f6",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "arktoon+T/_Extra/EmissiveFreak/AlphaCutout": {
+      "url": "https://raw.githubusercontent.com/TokageItLab/ArktoonPlusT-Shaders/68529cd86de5ed78b115d9f8d0ecca1a836b4d52/Src/ArktoonPlusTShaders/Shaders/EmissiveFreakCutout.shader",
+      "sha256": "5cd9e619110797c86eba7d575057e585820d22532bb46776f8cdaa28bde20239",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "arktoon+T/_Extra/EmissiveFreak/Opaque": {
+      "url": "https://raw.githubusercontent.com/TokageItLab/ArktoonPlusT-Shaders/68529cd86de5ed78b115d9f8d0ecca1a836b4d52/Src/ArktoonPlusTShaders/Shaders/EmissiveFreakOpaque.shader",
+      "sha256": "140794535101b01c17389606f7b74361974b857db7c875bb13a21e4d32c811c9",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "arktoon+T/_Extra/EmissiveWaves/AlphaCutout": {
+      "url": "https://raw.githubusercontent.com/TokageItLab/ArktoonPlusT-Shaders/68529cd86de5ed78b115d9f8d0ecca1a836b4d52/Src/ArktoonPlusTShaders/Shaders/EmissiveWavesCutout.shader",
+      "sha256": "fb7077fccefe2cf6e16f63284a4da1f1de7f9200bfc0bbf4a3fbc5ff1ebf619e",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "arktoon+T/_Extra/EmissiveWaves/Opaque": {
+      "url": "https://raw.githubusercontent.com/TokageItLab/ArktoonPlusT-Shaders/68529cd86de5ed78b115d9f8d0ecca1a836b4d52/Src/ArktoonPlusTShaders/Shaders/EmissiveWavesOpaque.shader",
+      "sha256": "bffe0964e658fce565927218c1621bc637c80bc725bc04dd2260f57d792177ac",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "arktoon+T/Fade": {
+      "url": "https://raw.githubusercontent.com/TokageItLab/ArktoonPlusT-Shaders/68529cd86de5ed78b115d9f8d0ecca1a836b4d52/Src/ArktoonPlusTShaders/Shaders/Fade.shader",
+      "sha256": "b8cd36d1c75ddd3f9ec0510d7ebd5d3a9301213c17597ff6bc3a7c802baefb90",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "arktoon+T/Opaque": {
+      "url": "https://raw.githubusercontent.com/TokageItLab/ArktoonPlusT-Shaders/68529cd86de5ed78b115d9f8d0ecca1a836b4d52/Src/ArktoonPlusTShaders/Shaders/Opaque.shader",
+      "sha256": "568de322dfc674c97b44130634cd2516b1d2ee0c66848f8499dc7496dfe05388",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "Lit Variants/Old/Lit v2": {
+      "url": "https://raw.githubusercontent.com/z3y/shaders/63141f6f7f27b3991ba0e89f8a207039dfa0a311/Shaders/Lit/Lit%20v2/Lit.shader",
+      "sha256": "6f70c82229f40d7afa126bb9804b9ea46286f445aceaea2343b89adf0e967863",
+      "pragmas": {
+        "multi_compile_instancing": 3
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "Mobile/Quest Lite": {
+      "url": "https://raw.githubusercontent.com/z3y/shaders/63141f6f7f27b3991ba0e89f8a207039dfa0a311/Shaders/Quest%20Lite.shader",
+      "sha256": "c81c956b10fafc27190aa8a3079f49b45c32128eed3bb4f797723f1c98cb6ac1",
+      "pragmas": {
+        "multi_compile_instancing": 1
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "Leviant's Shaders/ScreenSpace Ubershader v2.8": {
+      "url": "https://raw.githubusercontent.com/Leviant/ScreenSpace_Ubershader/725382a933b9c09612857aaed9992c88476dd607/ScreenSpace%20Ubershader.shader",
+      "sha256": "f85a3467ed3d25c325153790b9bd486218b2332f345a1d7b64813f076271462d",
+      "grab_pass": true,
+      "instancing_source": "none observed"
+    },
+    "Neitri/Avatar Shaders/Opaque + Outline": {
+      "url": "https://raw.githubusercontent.com/netri/Neitri-Unity-Shaders/cacf3d8a7cea8abdfa3f2e2a3254a804c06836db/Avatar%20Shaders/Opaque%20%2B%20Outline.shader",
+      "sha256": "14686315256b67ee6b997ceb694b5a1faecef7c73cc8770cba2687c91052b0a0",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "Neitri/Avatar Shaders/Opaque": {
+      "url": "https://raw.githubusercontent.com/netri/Neitri-Unity-Shaders/cacf3d8a7cea8abdfa3f2e2a3254a804c06836db/Avatar%20Shaders/Opaque.shader",
+      "sha256": "116fce87be5db9ce6dece7d18b4be616e3bee85effb173b3cec82db635f41e8c",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "Neitri/Avatar Shaders/Transparent": {
+      "url": "https://raw.githubusercontent.com/netri/Neitri-Unity-Shaders/cacf3d8a7cea8abdfa3f2e2a3254a804c06836db/Avatar%20Shaders/Transparent.shader",
+      "sha256": "725fea9cdac59589932046099a57d88351678598809b8c7794cd213289b575e1",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "Neitri/GPU Particles/Render": {
+      "url": "https://raw.githubusercontent.com/netri/Neitri-Unity-Shaders/cacf3d8a7cea8abdfa3f2e2a3254a804c06836db/GPU%20Particles/Render.shader",
+      "sha256": "39f787a8da4323eb80e4861987b3edfce8e325eca073690cdafed0237fcb4eeb",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "Neitri/Graffiti Wall/Wall Surface": {
+      "url": "https://raw.githubusercontent.com/netri/Neitri-Unity-Shaders/cacf3d8a7cea8abdfa3f2e2a3254a804c06836db/Graffiti%20Wall/Wall%20Surface.shader",
+      "sha256": "7ba9589b3bb7afd3ea763339e75a3eb5308cb78d3196e7290e43eab9b51eb6a7",
+      "pragmas": {
+        "surface surf Standard fullforwardshadows": 1
+      },
+      "grab_pass": false,
+      "instancing_source": "surface-generated candidate"
+    },
+    "Neitri/Clock V3": {
+      "url": "https://raw.githubusercontent.com/netri/Neitri-Unity-Shaders/cacf3d8a7cea8abdfa3f2e2a3254a804c06836db/Neitri%20Clock/V3/Clock%20V3.shader",
+      "sha256": "b493507ede9722a565b2351c8353fea8d056e4598be3ed056e8c91aec9e860a7",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "Neitri/Procedural Space Skybox": {
+      "url": "https://raw.githubusercontent.com/netri/Neitri-Unity-Shaders/cacf3d8a7cea8abdfa3f2e2a3254a804c06836db/Procedural%20Space%20Skybox.shader",
+      "sha256": "fb27d4cebf51101335fd3580bdbf30e0464826b11f71b126e6ce669d81c414a8",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "Neitri/Test Grid": {
+      "url": "https://raw.githubusercontent.com/netri/Neitri-Unity-Shaders/cacf3d8a7cea8abdfa3f2e2a3254a804c06836db/Test%20Grid.shader",
+      "sha256": "c46d8cc274892460c86ed228dfcbfb36ab5db47a7ec13034d32d44a53effccab",
+      "pragmas": {
+        "surface surf Standard fullforwardshadows": 1
+      },
+      "grab_pass": false,
+      "instancing_source": "surface-generated candidate"
+    },
+    "Neitri/Wireframe Fade": {
+      "url": "https://raw.githubusercontent.com/netri/Neitri-Unity-Shaders/cacf3d8a7cea8abdfa3f2e2a3254a804c06836db/Wireframe%20Fade.shader",
+      "sha256": "59376661677151323029c09224f1265ae0d73651912188ce96d7e0070c7006ee",
+      "grab_pass": true,
+      "instancing_source": "none observed"
+    },
+    "Neitri/Wireframe Overlay": {
+      "url": "https://raw.githubusercontent.com/netri/Neitri-Unity-Shaders/cacf3d8a7cea8abdfa3f2e2a3254a804c06836db/Wireframe%20Overlay.shader",
+      "sha256": "359e5dfcf96230e409222eed8f5c19a260197e5b0b6e209b5aa29eb182802163",
+      "grab_pass": true,
+      "instancing_source": "none observed"
+    },
+    "Neitri/World Cutout Sphere": {
+      "url": "https://raw.githubusercontent.com/netri/Neitri-Unity-Shaders/cacf3d8a7cea8abdfa3f2e2a3254a804c06836db/World%20Cutout%20Sphere.shader",
+      "sha256": "06f634e144f1f024e90c1c60c7148a860abb383c0898900565288e5d062cec9e",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "Neitri/World Triplanar Mapped": {
+      "url": "https://raw.githubusercontent.com/netri/Neitri-Unity-Shaders/cacf3d8a7cea8abdfa3f2e2a3254a804c06836db/World%20Triplanar%20Mapped.shader",
+      "sha256": "2bb968ce34e527fdeb81608db1549bc4400f50ffa2c78148b78a5b9e77974e00",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "AudioLink/Internal/AudioLink": {
+      "url": "https://raw.githubusercontent.com/llealloo/audiolink/dbed1803163113cbdc4ca92e0da398ebe7772900/Packages/com.llealloo.audiolink/Runtime/Shaders/AudioLink.shader",
+      "sha256": "233953dcf22364ffa9929112e1f1e57ca69887f9ab9bf737f215623b785f7d0d",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "AudioLink/Examples/ColorChordLights": {
+      "url": "https://raw.githubusercontent.com/llealloo/audiolink/dbed1803163113cbdc4ca92e0da398ebe7772900/Packages/com.llealloo.audiolink/Runtime/Shaders/AudioLinkExamples_ColorChordLights.shader",
+      "sha256": "daac6cee9b56a72fa265cf75280f4baf8a05489e26a473dc65dae57acf8e34e1",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "AudioLink/Examples/ColorChordStrip": {
+      "url": "https://raw.githubusercontent.com/llealloo/audiolink/dbed1803163113cbdc4ca92e0da398ebe7772900/Packages/com.llealloo.audiolink/Runtime/Shaders/AudioLinkExamples_ColorChordStrip.shader",
+      "sha256": "309cb3cdcd1bee36ee0002337c0da5935c310f4612493027e01ca89242617f9e",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "AudioLink/Debug/AudioLinkQuickView": {
+      "url": "https://raw.githubusercontent.com/llealloo/audiolink/dbed1803163113cbdc4ca92e0da398ebe7772900/Packages/com.llealloo.audiolink/Runtime/Shaders/AudioLinkQuickView.shader",
+      "sha256": "7593d985f5e5989166d6baa42af2fc87d4cff80238e211e907529eae63364b85",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "AudioLink/Internal/AudioLinkSpectrumUI": {
+      "url": "https://raw.githubusercontent.com/llealloo/audiolink/dbed1803163113cbdc4ca92e0da398ebe7772900/Packages/com.llealloo.audiolink/Runtime/Shaders/AudioLinkSpectrumUI.shader",
+      "sha256": "744d386b3647d68226fd0a6ec7a8126aa7b4b63053150651ebb7344e28b70f1e",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "AudioLink/StandardLit": {
+      "url": "https://raw.githubusercontent.com/llealloo/audiolink/dbed1803163113cbdc4ca92e0da398ebe7772900/Packages/com.llealloo.audiolink/Runtime/Shaders/AudioLinkStandardLit.shader",
+      "sha256": "01c5b6b1888bf6e36952246743f6fbc7ebe66fbcf71627a3755cabb34bad27f5",
+      "pragmas": {
+        "multi_compile_instancing": 7,
+        "instancing_options renderinglayer": 2
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "AudioLink/Internal/AudioLinkUI": {
+      "url": "https://raw.githubusercontent.com/llealloo/audiolink/dbed1803163113cbdc4ca92e0da398ebe7772900/Packages/com.llealloo.audiolink/Runtime/Shaders/AudioLinkUI.shader",
+      "sha256": "72c67ed9503516c62746d334ee6a0a99500468688dc29f5b71c7c25d7b4e2b26",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "AudioLink/Unlit": {
+      "url": "https://raw.githubusercontent.com/llealloo/audiolink/dbed1803163113cbdc4ca92e0da398ebe7772900/Packages/com.llealloo.audiolink/Runtime/Shaders/AudioLinkUnlit.shader",
+      "sha256": "7704ab8b11394371c78b98ac022b8c30c654806b87e849ccaf0245c336e178c9",
+      "pragmas": {
+        "multi_compile_instancing": 2
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "AudioLink/Internal/AudioLink_4Band": {
+      "url": "https://raw.githubusercontent.com/llealloo/audiolink/dbed1803163113cbdc4ca92e0da398ebe7772900/Packages/com.llealloo.audiolink/Runtime/Shaders/AudioLink_4Band.shader",
+      "sha256": "46ff1c60e319b07e38b15a1b38ef06406a3d7e58b314f38834821e330bef25ef",
+      "pragmas": {
+        "multi_compile_instancing": 3
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "AudioLink/Surface/AudioReactiveSurface": {
+      "url": "https://raw.githubusercontent.com/llealloo/audiolink/dbed1803163113cbdc4ca92e0da398ebe7772900/Packages/com.llealloo.audiolink/Runtime/Shaders/AudioReactiveSurface.shader",
+      "sha256": "0eae024605a6422fd5af59acd12dc2fce5b8881506908e56620ebc51c7673dbb",
+      "pragmas": {
+        "multi_compile_instancing": 8
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "VRSL/AudioLink/Other/Discoball": {
+      "url": "https://raw.githubusercontent.com/AcChosen/VR-Stage-Lighting/57e53d5cc5a50db1f9cca4cf3c63c04ff16ffc64/Packages/com.acchosen.vr-stage-lighting/Runtime/Shaders/AudioLink/Discoball/VRSL-AudioLink-Discoball.shader",
+      "sha256": "9ebed6d4207eed6c36a4b0c6918e11ee5dbd38f206873a03e31798be97e2088c",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "VRSL/Basic Laser/AudioLink": {
+      "url": "https://raw.githubusercontent.com/AcChosen/VR-Stage-Lighting/57e53d5cc5a50db1f9cca4cf3c63c04ff16ffc64/Packages/com.acchosen.vr-stage-lighting/Runtime/Shaders/AudioLink/MovingLights/VRSL-AudioLink-BasicLaser.shader",
+      "sha256": "76c1cedc680849c4de5e73c3c89bf32832181b8d5a2127769ff2108b8275856b",
+      "pragmas": {
+        "multi_compile_instancing": 2
+      },
+      "grab_pass": false,
+      "use_pass": [
+        "Universal Render Pipeline/Lit/DepthOnly",
+        "Universal Render Pipeline/Lit/DepthNormals"
+      ],
+      "instancing_source": "explicit"
+    },
+    "VRSL/AudioLink/Standard Mover/Fixture": {
+      "url": "https://raw.githubusercontent.com/AcChosen/VR-Stage-Lighting/57e53d5cc5a50db1f9cca4cf3c63c04ff16ffc64/Packages/com.acchosen.vr-stage-lighting/Runtime/Shaders/AudioLink/MovingLights/VRSL-AudioLink-StandardMover-FixtureMesh.shader",
+      "sha256": "17eb6fee3c47d2b875bf7ddf35dc469b5764418cfdda5ec88623ef5b1104e907",
+      "pragmas": {
+        "multi_compile_instancing": 4
+      },
+      "grab_pass": false,
+      "use_pass": [
+        "Universal Render Pipeline/Lit/DepthOnly",
+        "Universal Render Pipeline/Lit/DepthNormals"
+      ],
+      "instancing_source": "explicit"
+    },
+    "VRSL/AudioLink/Standard Mover/Projection": {
+      "url": "https://raw.githubusercontent.com/AcChosen/VR-Stage-Lighting/57e53d5cc5a50db1f9cca4cf3c63c04ff16ffc64/Packages/com.acchosen.vr-stage-lighting/Runtime/Shaders/AudioLink/MovingLights/VRSL-AudioLink-StandardMover-ProjectionMesh.shader",
+      "sha256": "0982e5b279c3a4991c9054f3ca2ae0567362e809e4630135792bad8d00624dd7",
+      "pragmas": {
+        "multi_compile_instancing": 2,
+        "instancing_options assumeuniformscaling": 2
+      },
+      "grab_pass": false,
+      "use_pass": [
+        "Universal Render Pipeline/Lit/DepthOnly",
+        "Universal Render Pipeline/Lit/DepthNormals"
+      ],
+      "instancing_source": "explicit"
+    },
+    "VRSL/AudioLink/Standard Mover/Volumetric": {
+      "url": "https://raw.githubusercontent.com/AcChosen/VR-Stage-Lighting/57e53d5cc5a50db1f9cca4cf3c63c04ff16ffc64/Packages/com.acchosen.vr-stage-lighting/Runtime/Shaders/AudioLink/MovingLights/VRSL-AudioLink-StandardMover-VolumetricMesh.shader",
+      "sha256": "ae0a6cd41aa3ba62a8d56ff39c2f9759e4005090e958f1f7bd5bfce7c6cfda00",
+      "pragmas": {
+        "multi_compile_instancing": 2,
+        "instancing_options assumeuniformscaling": 2
+      },
+      "grab_pass": false,
+      "use_pass": [
+        "Universal Render Pipeline/Lit/DepthOnly",
+        "Universal Render Pipeline/Lit/DepthNormals"
+      ],
+      "instancing_source": "explicit"
+    },
+    "VRSL/AudioLink/Standard Static/Fixture": {
+      "url": "https://raw.githubusercontent.com/AcChosen/VR-Stage-Lighting/57e53d5cc5a50db1f9cca4cf3c63c04ff16ffc64/Packages/com.acchosen.vr-stage-lighting/Runtime/Shaders/AudioLink/StaticLights/VRSL-AudioLink-StaticLight-FixtureMesh.shader",
+      "sha256": "a0f5b977f57f06b9cc60cbe0f5e7108ff27b9f05bedc4d1ae05f0fdccfaf1837",
+      "pragmas": {
+        "surface surf Standard fullforwardshadows": 1
+      },
+      "grab_pass": false,
+      "instancing_source": "surface-generated candidate"
+    },
+    "VRSL/Standard Static/Surface Shaders/AlphaCutout": {
+      "url": "https://raw.githubusercontent.com/AcChosen/VR-Stage-Lighting/57e53d5cc5a50db1f9cca4cf3c63c04ff16ffc64/Packages/com.acchosen.vr-stage-lighting/Runtime/Shaders/Basic%20Surface%20Shaders/VRSL-StandardSurface-AlphaCutout.shader",
+      "sha256": "5644c27735fd252e58d64f64a6ec1a048c3ddeabc45ff434644fb60c2750fa69",
+      "pragmas": {
+        "surface surf StandardDefaultGI addshadow": 1
+      },
+      "grab_pass": false,
+      "instancing_source": "surface-generated candidate"
+    },
+    "VRSL/Standard Static/Surface Shaders/Opaque Multi-Channel Bar": {
+      "url": "https://raw.githubusercontent.com/AcChosen/VR-Stage-Lighting/57e53d5cc5a50db1f9cca4cf3c63c04ff16ffc64/Packages/com.acchosen.vr-stage-lighting/Runtime/Shaders/Basic%20Surface%20Shaders/VRSL-StandardSurface-Opaque%2012%20Channel%20Bar.shader",
+      "sha256": "e77e4ca78136f9960e948c56b3f9e87c91a16fd82e9354c0fa69fe7478fd4ed0",
+      "pragmas": {
+        "surface surf StandardDefaultGI": 1
+      },
+      "grab_pass": false,
+      "instancing_source": "surface-generated candidate"
+    },
+    "VRSL/Standard Static/Surface Shaders/Opaque": {
+      "url": "https://raw.githubusercontent.com/AcChosen/VR-Stage-Lighting/57e53d5cc5a50db1f9cca4cf3c63c04ff16ffc64/Packages/com.acchosen.vr-stage-lighting/Runtime/Shaders/Basic%20Surface%20Shaders/VRSL-StandardSurface-Opaque.shader",
+      "sha256": "639443195eb1179f1c8501b0b3b522bf099b5962707248c4689be9069edbb3ba",
+      "pragmas": {
+        "surface surf StandardDefaultGI": 1
+      },
+      "grab_pass": false,
+      "instancing_source": "surface-generated candidate"
+    },
+    "VRSL/Standard Static/Surface Shaders/Transparent": {
+      "url": "https://raw.githubusercontent.com/AcChosen/VR-Stage-Lighting/57e53d5cc5a50db1f9cca4cf3c63c04ff16ffc64/Packages/com.acchosen.vr-stage-lighting/Runtime/Shaders/Basic%20Surface%20Shaders/VRSL-StandardSurface-Transparent.shader",
+      "sha256": "e115b8b99137cbf2ca52f42b3343ad470b5649a9f32a968bb3a34ae34bace437",
+      "pragmas": {
+        "surface surf StandardDefaultGI alpha:blend": 1
+      },
+      "grab_pass": false,
+      "instancing_source": "surface-generated candidate"
+    },
+    "VRSL/Other/Discoball": {
+      "url": "https://raw.githubusercontent.com/AcChosen/VR-Stage-Lighting/57e53d5cc5a50db1f9cca4cf3c63c04ff16ffc64/Packages/com.acchosen.vr-stage-lighting/Runtime/Shaders/Discoball/VRSL-Discoball.shader",
+      "sha256": "c525f27bccbc1602b38cecd76b8138165d853c78ba2a33b2dd45ad9a7eea0bd2",
+      "grab_pass": false,
+      "instancing_source": "none observed"
+    },
+    "VRSL/Basic Laser/DMX": {
+      "url": "https://raw.githubusercontent.com/AcChosen/VR-Stage-Lighting/57e53d5cc5a50db1f9cca4cf3c63c04ff16ffc64/Packages/com.acchosen.vr-stage-lighting/Runtime/Shaders/MovingLights/VRSL-BasicLaser-DMX.shader",
+      "sha256": "fe2a1f6f06745b41792ed16c214fc413eed254b0ef97f9a922a5df271fa8a405",
+      "pragmas": {
+        "multi_compile_instancing": 2
+      },
+      "grab_pass": false,
+      "use_pass": [
+        "Universal Render Pipeline/Lit/DepthOnly",
+        "Universal Render Pipeline/Lit/DepthNormals"
+      ],
+      "instancing_source": "explicit"
+    },
+    "VRSL/Standard Mover/Fixture": {
+      "url": "https://raw.githubusercontent.com/AcChosen/VR-Stage-Lighting/57e53d5cc5a50db1f9cca4cf3c63c04ff16ffc64/Packages/com.acchosen.vr-stage-lighting/Runtime/Shaders/MovingLights/VRSL-StandardMover-FixtureMesh.shader",
+      "sha256": "ea17a30817ba0c8b388de78f77effd16e0bf8641b4c16b6ce4ffb6a010ab2fce",
+      "pragmas": {
+        "multi_compile_instancing": 6
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "VRSL/Standard Mover/Projection": {
+      "url": "https://raw.githubusercontent.com/AcChosen/VR-Stage-Lighting/57e53d5cc5a50db1f9cca4cf3c63c04ff16ffc64/Packages/com.acchosen.vr-stage-lighting/Runtime/Shaders/MovingLights/VRSL-StandardMover-ProjectionMesh.shader",
+      "sha256": "e970e14a3f738dbf9d38a1519684c44695fbebeb66e33b82be35cdff1d919d2c",
+      "pragmas": {
+        "multi_compile_instancing": 2,
+        "instancing_options assumeuniformscaling": 2
+      },
+      "grab_pass": false,
+      "use_pass": [
+        "Universal Render Pipeline/Lit/DepthOnly",
+        "Universal Render Pipeline/Lit/DepthNormals"
+      ],
+      "instancing_source": "explicit"
+    },
+    "VRSL/Standard Mover/Volumetric": {
+      "url": "https://raw.githubusercontent.com/AcChosen/VR-Stage-Lighting/57e53d5cc5a50db1f9cca4cf3c63c04ff16ffc64/Packages/com.acchosen.vr-stage-lighting/Runtime/Shaders/MovingLights/VRSL-StandardMover-VolumetricMesh.shader",
+      "sha256": "935cbb5970803e5037936e058439dfd22f84541b8dd13219d1600669580dc640",
+      "pragmas": {
+        "multi_compile_instancing": 2,
+        "instancing_options assumeuniformscaling": 2
+      },
+      "grab_pass": false,
+      "use_pass": [
+        "Universal Render Pipeline/Lit/DepthOnly",
+        "Universal Render Pipeline/Lit/DepthNormals"
+      ],
+      "instancing_source": "explicit"
+    },
+    "VRSL/Other/Standard": {
+      "url": "https://raw.githubusercontent.com/AcChosen/VR-Stage-Lighting/57e53d5cc5a50db1f9cca4cf3c63c04ff16ffc64/Packages/com.acchosen.vr-stage-lighting/Runtime/Shaders/Other/VRSL-Standard.shader",
+      "sha256": "1b2fdc0922aed9cca821e6342a688280d91de065461c3e2ec185b336192cb53b",
+      "pragmas": {
+        "multi_compile_instancing": 5,
+        "instancing_options renderinglayer": 2
+      },
+      "grab_pass": false,
+      "instancing_source": "explicit"
+    },
+    "VRSL/Other/Unlit": {
+      "url": "https://raw.githubusercontent.com/AcChosen/VR-Stage-Lighting/57e53d5cc5a50db1f9cca4cf3c63c04ff16ffc64/Packages/com.acchosen.vr-stage-lighting/Runtime/Shaders/Other/VRSL-Unlit.shader",
+      "sha256": "95fda7f88c3e122f4519fc92bbed58922c1c00d34b3470017a4cb3c07b8a34e0",
+      "grab_pass": false,
+      "use_pass": [
+        "Universal Render Pipeline/Lit/DepthOnly",
+        "Universal Render Pipeline/Lit/DepthNormals"
+      ],
+      "instancing_source": "none observed"
+    }
+  },
+  "generator_default_model": "PBR",
+  "generator_templates_by_model": {
+    "PBR": "PBR",
+    "Toon": "Toon",
+    "Toon_v2": "Toon",
+    "UI": "VFX",
+    "VFX": "VFX"
+  },
+  "generator_sources": {
+    "GeneratorProjectSettings.cs": {
+      "url": "https://raw.githubusercontent.com/orels1/orels-Unity-Shaders/03caf6d28781347a2544bdfd531e6b66c7008ce0/Packages/sh.orels.shaders.generator/Editor/GeneratorProjectSettings.cs",
+      "sha256": "1d7cc927e3ea3bd3ad8b7b97cf87fc340c20aba3e102f034d9e83ee6f28e7447"
+    },
+    "ShaderDefinitionImporter.cs": {
+      "url": "https://raw.githubusercontent.com/orels1/orels-Unity-Shaders/03caf6d28781347a2544bdfd531e6b66c7008ce0/Packages/sh.orels.shaders.generator/Editor/ShaderDefinitionImporter.cs",
+      "sha256": "0702867ea0fd97359b4a9b77a3d67a2f778d4f5d3f880d304e427aeb06d2112e"
+    },
+    "PBR.orlsource": {
+      "url": "https://raw.githubusercontent.com/orels1/orels-Unity-Shaders/03caf6d28781347a2544bdfd531e6b66c7008ce0/Packages/sh.orels.shaders.generator/Runtime/Sources/LightingModels/PBR.orlsource",
+      "sha256": "c5a085662216818a13d614ad9a066b9275a0a47868fbc22c63711da3d26fb881"
+    },
+    "Toon.orlsource": {
+      "url": "https://raw.githubusercontent.com/orels1/orels-Unity-Shaders/03caf6d28781347a2544bdfd531e6b66c7008ce0/Packages/sh.orels.shaders.generator/Runtime/Sources/LightingModels/Toon.orlsource",
+      "sha256": "1d06475426d5e61e5e9c19820a836a09081c519bc6fb764ebb80b68cc6dbfbd9"
+    },
+    "Toon_v2.orlsource": {
+      "url": "https://raw.githubusercontent.com/orels1/orels-Unity-Shaders/03caf6d28781347a2544bdfd531e6b66c7008ce0/Packages/sh.orels.shaders.generator/Runtime/Sources/LightingModels/Toon_v2.orlsource",
+      "sha256": "75f3376d94d2e0adf3bc3f00e243d2cc557ee6950ce0d91ff5a5d028a1408bbc"
+    },
+    "UI.orlsource": {
+      "url": "https://raw.githubusercontent.com/orels1/orels-Unity-Shaders/03caf6d28781347a2544bdfd531e6b66c7008ce0/Packages/sh.orels.shaders.generator/Runtime/Sources/LightingModels/UI.orlsource",
+      "sha256": "2f5867c3e25d91e02e1963673aba101bb0c7126d1d53376d40eae80c011eb22c"
+    },
+    "VFX.orlsource": {
+      "url": "https://raw.githubusercontent.com/orels1/orels-Unity-Shaders/03caf6d28781347a2544bdfd531e6b66c7008ce0/Packages/sh.orels.shaders.generator/Runtime/Sources/LightingModels/VFX.orlsource",
+      "sha256": "eb902620ad512f99e78ef4728800cc354d44a7d2ba63c07c95b66561ddadcf76"
+    },
+    "PBR.orltemplate": {
+      "url": "https://raw.githubusercontent.com/orels1/orels-Unity-Shaders/03caf6d28781347a2544bdfd531e6b66c7008ce0/Packages/sh.orels.shaders.generator/Runtime/Sources/Templates/PBR.orltemplate",
+      "sha256": "0f246564748101a6bb4e99ca0e31d68c51c518a7152e48b8c8a6966af148dcc0",
+      "pragmas": {
+        "multi_compile_instancing": 4
+      }
+    },
+    "Toon.orltemplate": {
+      "url": "https://raw.githubusercontent.com/orels1/orels-Unity-Shaders/03caf6d28781347a2544bdfd531e6b66c7008ce0/Packages/sh.orels.shaders.generator/Runtime/Sources/Templates/Toon.orltemplate",
+      "sha256": "d81b92bf768d218995e051477ec4e494f1fb022841eef336de094c4e830f3bea",
+      "pragmas": {
+        "multi_compile_instancing": 6
+      }
+    },
+    "VFX.orltemplate": {
+      "url": "https://raw.githubusercontent.com/orels1/orels-Unity-Shaders/03caf6d28781347a2544bdfd531e6b66c7008ce0/Packages/sh.orels.shaders.generator/Runtime/Sources/Templates/VFX.orltemplate",
+      "sha256": "8563beac3b5d240b80da0630fe0f4cfaece91367ae53d57a9fe0983bbadcb45c",
+      "pragmas": {
+        "multi_compile_instancing": 3
+      }
+    }
+  }
+}

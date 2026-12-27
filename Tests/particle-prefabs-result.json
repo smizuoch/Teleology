@@ -1,0 +1,195 @@
+{
+  "status": "pass",
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "resolution": 512,
+  "submitted_seeds": 9999,
+  "scope": "GPV v1.1.0 release seeds 1..9999, stock materials and uncompressed PNG at mip 0. Centered volume, synthetic light inputs. ID 0 tested separately.",
+  "candidate_hashes": {
+    "Particle.cginc": "941d01dc7eb8373de87936d327f2d8c5b43005c7b4ca725b765f6a86f0d8063d",
+    "ParticleSimple.shader": "b767b238087f412f5552d7ce75aa3eb1fc0d4ca825adcf67a8ea424b2367dbe4",
+    "ParticleAdditive.shader": "e43cf9b4c820df22062d485f028f5fb5d5f07f58b5e42f3cefab91108017e712"
+  },
+  "input_hashes": {
+    "Materials/Dust.png": "1417c53acef8d2d83aaa4bbebbe4983e56fc71df22b2a9c5c5a38a65405434f5",
+    "Materials/Glowing Particle.png": "fb6e1e0de79dbe01410cde273575adf84d88c4981a1124d70647c09d52eda072",
+    "Meshes/Dust_10000.asset": "74740d1994e427d0a48e9386b5c06e1f081f11e927e486b9bb6867ead79634b8",
+    "Prefabs/Dust.prefab": "69df0a749e57616f250a99d6dda34a50210e185aa6e2ab0c216c8498ee78d3e7",
+    "Prefabs/Glowing Particles.prefab": "2e1e9b1fc271cb8a1e0bc224c0803e6419543b09360077404b443e472bcf3e54",
+    "Materials/Dust.mat": "0c2de5d4b526be61ef2050322f2ad35dfc430449eb514c214b2507a410d291a7",
+    "Materials/Glowing Particle.mat": "beefac60e8c3f87614868bde75e13fa29212e0d84fde80bb9b9688189772808d"
+  },
+  "results": {
+    "Dust": {
+      "stock": {
+        "foreground": 3615,
+        "coverage_diff": 0,
+        "different_8bit": 0,
+        "max_8bit_step": 0,
+        "max_abs": 0.0,
+        "reference": {
+          "vs": 80108,
+          "gs": 0,
+          "matrix_tests": 80108,
+          "atlas_samples": 53488,
+          "generated_vertices": 0
+        },
+        "candidate": {
+          "vs": 19998,
+          "gs": 19998,
+          "matrix_tests": 6834,
+          "atlas_samples": 6834,
+          "generated_vertices": 52740
+        }
+      },
+      "later": {
+        "foreground": 3621,
+        "coverage_diff": 0,
+        "different_8bit": 0,
+        "max_8bit_step": 0,
+        "max_abs": 0.0,
+        "reference": {
+          "vs": 80108,
+          "gs": 0,
+          "matrix_tests": 80108,
+          "atlas_samples": 53500,
+          "generated_vertices": 0
+        },
+        "candidate": {
+          "vs": 19998,
+          "gs": 19998,
+          "matrix_tests": 6831,
+          "atlas_samples": 6831,
+          "generated_vertices": 52780
+        }
+      },
+      "light_off": {
+        "foreground": 3615,
+        "coverage_diff": 0,
+        "different_8bit": 0,
+        "max_8bit_step": 0,
+        "max_abs": 0.0,
+        "reference": {
+          "vs": 80108,
+          "gs": 0,
+          "matrix_tests": 80108,
+          "atlas_samples": 0,
+          "generated_vertices": 0
+        },
+        "candidate": {
+          "vs": 19998,
+          "gs": 19998,
+          "matrix_tests": 6834,
+          "atlas_samples": 0,
+          "generated_vertices": 52740
+        }
+      },
+      "exclude": {
+        "foreground": 659,
+        "coverage_diff": 0,
+        "different_8bit": 0,
+        "max_8bit_step": 0,
+        "max_abs": 0.0,
+        "reference": {
+          "vs": 80108,
+          "gs": 0,
+          "matrix_tests": 160216,
+          "atlas_samples": 19296,
+          "generated_vertices": 0
+        },
+        "candidate": {
+          "vs": 19998,
+          "gs": 19998,
+          "matrix_tests": 13668,
+          "atlas_samples": 2569,
+          "generated_vertices": 18980
+        }
+      }
+    },
+    "Glowing Particles": {
+      "stock": {
+        "foreground": 235258,
+        "coverage_diff": 0,
+        "different_8bit": 0,
+        "max_8bit_step": 0,
+        "max_abs": 0.0,
+        "reference": {
+          "vs": 80108,
+          "gs": 0,
+          "matrix_tests": 80108,
+          "atlas_samples": 320,
+          "generated_vertices": 0
+        },
+        "candidate": {
+          "vs": 19998,
+          "gs": 19998,
+          "matrix_tests": 5298,
+          "atlas_samples": 37,
+          "generated_vertices": 296
+        }
+      },
+      "later": {
+        "foreground": 118222,
+        "coverage_diff": 0,
+        "different_8bit": 0,
+        "max_8bit_step": 0,
+        "max_abs": 0.0,
+        "reference": {
+          "vs": 80108,
+          "gs": 0,
+          "matrix_tests": 80108,
+          "atlas_samples": 276,
+          "generated_vertices": 0
+        },
+        "candidate": {
+          "vs": 19998,
+          "gs": 19998,
+          "matrix_tests": 5281,
+          "atlas_samples": 30,
+          "generated_vertices": 240
+        }
+      },
+      "light_off": {
+        "foreground": 235258,
+        "coverage_diff": 0,
+        "different_8bit": 0,
+        "max_8bit_step": 0,
+        "max_abs": 0.0,
+        "reference": {
+          "vs": 80108,
+          "gs": 0,
+          "matrix_tests": 80108,
+          "atlas_samples": 0,
+          "generated_vertices": 0
+        },
+        "candidate": {
+          "vs": 19998,
+          "gs": 19998,
+          "matrix_tests": 5298,
+          "atlas_samples": 0,
+          "generated_vertices": 296
+        }
+      },
+      "exclude": {
+        "foreground": 75708,
+        "coverage_diff": 0,
+        "different_8bit": 0,
+        "max_8bit_step": 0,
+        "max_abs": 0.0,
+        "reference": {
+          "vs": 80108,
+          "gs": 0,
+          "matrix_tests": 80748,
+          "atlas_samples": 232,
+          "generated_vertices": 0
+        },
+        "candidate": {
+          "vs": 19998,
+          "gs": 19998,
+          "matrix_tests": 5335,
+          "atlas_samples": 26,
+          "generated_vertices": 208
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+8192 triangles, vertex stride 44, ranked split sizes 4,3,2, bytes 243632,243544,237912
+First choice by relative submission/vertex price, 384/1 -> 4, 3000/1 -> 2, 3000/8 -> 4; holdout veto -> 3
+Mixed 16/32-bit submeshes, 65535+65536 distinct source indices, 9830334 bytes
+PASS 255 checks. Synthetic mesh data only, no Unity or GPU timings.

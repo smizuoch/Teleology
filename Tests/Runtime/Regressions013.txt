@@ -1,0 +1,9 @@
+slow=0 medianRatio=0.80 noise=0.03 improved=True worse=False hard=False meanMs=8.000 maxMs=8
+slow=1 medianRatio=0.80 noise=0.03 improved=False worse=True hard=True meanMs=10.667 maxMs=40
+slow=2 medianRatio=0.80 noise=0.03 improved=False worse=True hard=True meanMs=13.333 maxMs=40
+slow=3 medianRatio=0.80 noise=0.03 improved=False worse=True hard=True meanMs=16.000 maxMs=40
+slow=4 medianRatio=0.80 noise=0.03 improved=False worse=True hard=True meanMs=18.667 maxMs=40
+slow=5 medianRatio=0.80 noise=0.03 improved=False worse=True hard=True meanMs=21.333 maxMs=40
+slow=6 medianRatio=2.40 noise=2.40 improved=False worse=True hard=True meanMs=24.000 maxMs=40
+slow=7 medianRatio=4.00 noise=0.03 improved=False worse=True hard=True meanMs=26.667 maxMs=40
+slow=12 medianRatio=4.00 noise=0.03 improved=False worse=True hard=True meanMs=40.000 maxMs=40

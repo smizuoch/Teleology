@@ -1,0 +1,6 @@
+vertices=24 stride=20 limit=1048576 selectedMax=1896 bytes=1046592
+vertices=8 stride=12 limit=1048576 selectedMax=4096 bytes=688128
+vertices=8 stride=12 limit=688128 selectedMax=4096 bytes=688128
+vertices=8 stride=12 limit=688127 selectedMax=4092 bytes=687456
+vertices=16 stride=20 limit=1048576 selectedMax=2672 bytes=1047424
+PASS compact mesh selection, mixed layouts, capacity boundaries and independent coverage hints

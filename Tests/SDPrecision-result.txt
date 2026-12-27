@@ -1,0 +1,1 @@
+PASS 131078 half RGBA and depth checks, including 65536 binary16 bit patterns. CPU buffers only.

@@ -1,0 +1,24 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "test": "Synthetic grooved torus, orthographic, custom GLSL, float32 RGBA and depth readback, no MSAA",
+  "views": 12,
+  "tested_heights_px": [
+    220,
+    30
+  ],
+  "triangles_original_exact_far": [
+    32768,
+    32768,
+    26400
+  ],
+  "exact_color_depth_byte_identical": true,
+  "far_approximate": {
+    "normal_weight": 1.0,
+    "max_normalized_movement": 0.015912970098532108,
+    "tested_height_px": 30,
+    "foreground_union_px": 5371,
+    "changed_px": 2972,
+    "coverage_changed_px": 2,
+    "peak_abs_rgb": 0.3590766191482544
+  }
+}

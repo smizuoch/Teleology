@@ -1,0 +1,106 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "translated_stages": 152,
+  "coverage_depth_draws": 3,
+  "stereo_draws": 344,
+  "compared_pixels": 25362432,
+  "mismatches": 0,
+  "emitted_triangles": {
+    "SD_HIZ_single_whole": {
+      "spread": 48,
+      "tail": 1538,
+      "bad_tag": 48,
+      "bad_size": 48
+    },
+    "SD_HIZ_single_packet": {
+      "spread": 24,
+      "tail": 1536,
+      "bad_tag": 48,
+      "bad_size": 48
+    },
+    "SD_HIZ_paired_whole": {
+      "spread": 48,
+      "tail": 1538,
+      "bad_tag": 48,
+      "bad_size": 48
+    },
+    "SD_HIZ_paired_packet": {
+      "spread": 24,
+      "tail": 1536,
+      "bad_tag": 48,
+      "bad_size": 48
+    },
+    "SD_HIZ_FIXED_single_whole": {
+      "spread": 48,
+      "tail": 1538,
+      "bad_tag": 48,
+      "bad_size": 48
+    },
+    "SD_HIZ_FIXED_single_packet": {
+      "spread": 24,
+      "tail": 1536,
+      "bad_tag": 48,
+      "bad_size": 48
+    },
+    "SD_HIZ_FIXED_paired_whole": {
+      "spread": 48,
+      "tail": 1538,
+      "bad_tag": 48,
+      "bad_size": 48
+    },
+    "SD_HIZ_FIXED_paired_packet": {
+      "spread": 24,
+      "tail": 1536,
+      "bad_tag": 48,
+      "bad_size": 48
+    },
+    "SD_HIZ_GRID_single_whole": {
+      "spread": 48,
+      "tail": 1538,
+      "bad_tag": 48,
+      "bad_size": 48
+    },
+    "SD_HIZ_GRID_single_packet": {
+      "spread": 24,
+      "tail": 1536,
+      "bad_tag": 48,
+      "bad_size": 48
+    },
+    "SD_HIZ_GRID_paired_whole": {
+      "spread": 48,
+      "tail": 1538,
+      "bad_tag": 48,
+      "bad_size": 48
+    },
+    "SD_HIZ_GRID_paired_packet": {
+      "spread": 24,
+      "tail": 1536,
+      "bad_tag": 48,
+      "bad_size": 48
+    },
+    "SD_HIZ_GRID_FIXED_single_whole": {
+      "spread": 48,
+      "tail": 1538,
+      "bad_tag": 48,
+      "bad_size": 48
+    },
+    "SD_HIZ_GRID_FIXED_single_packet": {
+      "spread": 24,
+      "tail": 1536,
+      "bad_tag": 48,
+      "bad_size": 48
+    },
+    "SD_HIZ_GRID_FIXED_paired_whole": {
+      "spread": 48,
+      "tail": 1538,
+      "bad_tag": 48,
+      "bad_size": 48
+    },
+    "SD_HIZ_GRID_FIXED_paired_packet": {
+      "spread": 24,
+      "tail": 1536,
+      "bad_tag": 48,
+      "bad_size": 48
+    }
+  }
+}

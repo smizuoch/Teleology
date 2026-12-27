@@ -1,0 +1,31 @@
+﻿ID	priority	test	evidence_type	evidence	expected	ref	device	result	note
+V01	P0	指定版のUnity Editorで取り込む	参照	C# 9でEditor全66ファイルをUnity 6000.0.67系Engineと代替Editor参照でコンパイル。パッケージのGUID・参照を検査。	Unity 6000.0.67f1と対象SDKで新規導入・上書き導入。コンソールエラー、Missing、参照切れ、Unexpected keywordがない。	Release013.md		PENDING	
+V02	P0	標準サンプルと自動最適化を通す	模擬	21組のロジック試験と画像・方式選択用の試験を実行。メニュー操作は未実行。	Run Image Test、Run Auto Test、Run Evolution TestとGPU・照明テストを対応環境で実行。出力と元シーンへの復帰を確認。	Suite013.txt		PENDING	
+V03	P0	保存・再読込・リロード・失敗復帰	模擬	方式選択時の例外・中断・後片付けと履歴の破損時復旧を確認。Unityのシーン再読込は未確認。	保存後のUnity再起動、Prefab、取り消し、中断、書込失敗で元ファイルと参照が不変。生成物の単独再読込が通る。	Runtime/Geometry13-result.txt		PENDING	
+V04	P0	SDKでWorldをビルドする	未実施	SDKを実行できる環境なし。監査機能を用意し、パッケージ内の既存Udon用ファイルの不変を検査。	元と生成後をそれぞれBuild & Test。非VRで起動し、対象アセットと依存が揃い、Editor専用コード・追加Udonが混入しない。公開操作は不要。	ShaderAudit13.md		PENDING	
+V05	P0	DX11用の実コンパイルとビルド後の表示	変換描画	VRCLV関連306ステージと可視性152ステージを変換。一部ループ属性の警告あり。DX11コンパイラとSDK最終結果は未確認。	D3D11で実際に必要な色空間、霧、SPI、影、ライトマップを実行。欠けたパス、誤フォールバック、描画消失を0件にする。	vrclv-compile.json		PENDING	
+V06	P0	HMDでSPI・左右の描画先を確認	変換描画	左右用の変換コード、眼ごとの境界と視点別地点選択を比較。HMD実投影は未確認。	両眼の配置、眼の入れ替わり、片眼の重複、視界端と近距離を確認。HMDの非対称投影や利用可能な別描画経路も記録。	Visibility13-result.json		PENDING	
+V07	P0	鏡と顔用ミラーの実表示	変換描画	鏡・顔鏡のフラグを含む可視性比較。Editorの斜め反射投影と実ミラーは未実行。	反射レイヤー、鏡の遮蔽ON/OFF、解像度、MSAA、斜め視点、複数鏡で両眼を比較。映り込みやちらつきに差がない。	Visibility13.md		PENDING	
+V08	P0	撮影・配信カメラとズーム	変換描画	撮影フラグ、斜交と正投影の合成入力を確認。撮影マスク・ズームの実機試験は未実施。	縦横比、画角、ズーム、撮影マスク、鏡越しの撮影を比較。画面外にある被写体の消失や露出差がない。	Visibility13.md		PENDING	
+V09	P0	HDR、深度、MSAA、ポスト処理の同時使用	模擬	片眼のHDR・色・深度の異常を注入して棄却を確認。透明とCutoutは別に128比較。MSAAやポスト処理の同時実行は未実施。	対応する画質設定で本番の色・深度、細線、Cutout、Bloom、透明重なりを確認。厳密な画質保証に必要な検査が欠けた案は未承認。	SDScenario-result.txt		PENDING	
+V10	P0	実機VRChatのフレーム時間	模擬	実機表の合成値と視点別の遅延反例で判定を検査。実測FPS・フレーム時間はなし。	同一条件で元・0.12・候補を反復。CPUとGPUの取れる指標、P50/P95/P99、目標フレーム時間を超える割合を記録。不明値は欠測。	SDRuntimeMetrics-result.txt		PENDING	
+V11	P0	実際のFrameTimingManagerと計測負荷	模擬	Frame Sampleの開始・停止・欠測、P95とP99、90Hz超過率を含む33件。測定自体の負荷は未確認。	Main、Render、GPU、Present待ち、タイムスタンプ遅延、欠測、重複、VSyncを確認。計測を切った比較も行う。	SDTimingWindow-result.txt		PENDING	
+V12	P0	公式VRCLV Managerと実ベイク	変換描画	VRCLVの合成入力と変換後シェーダーの描画を比較。公式Managerのベイク・動作は未実施。	3.0.1で実ベイクし、通常、加算、回転、境界、Probe混合、Manager無効、実行中の切替を確認。既存Unlitに受光を勝手に追加しない。	Runtime/Readbacks013.txt		PENDING	
+V13	P0	代理Rendererの受光差を調べる	模擬	アンカーや受光条件の異なる32ケースで方針を確認。実ベイクでの補間結果は未測定。	色の異なる2つのProbe付近に物体を置き、グループ化前後を比較。VRCLVの内外を移動。差があれば分けて元の受光を保つ。	Runtime/Geometry13-result.txt		PENDING	
+V14	P0	誤遮蔽を実際のカメラで検出	変換描画	追加の可視性344描画・25,362,432画素で差0。別の壁試験では102,400サンプルの誤棄却0。実カメラは未実施。	壁際、窓、細い穴、階段、片目、急旋回、テレポート、Probe圏外で確認。従来見える物の欠落を0件にする。	Visibility13-result.json		PENDING	
+V15	P0	UnityのBake Occlusionと併用	未実施	Unityのオクルージョンデータ生成・併用は未実施。独自Hi-Zとは別の試験。	元・生成後でベイクをやり直し、壁の背後、開口部、動的Occludee、鏡を検査。カメラ別に描画漏れとCPU費用を記録。	Visibility13.md		PENDING	
+V16	P0	固定・親追従・個別追従とギミック	変換描画	旧版と追従の24バッファを比較。親や個別のTransformを操作する実ギミックは未実施。	親の回転、非均一拡縮、移動、表示切替、材質交換、Animator、PropertyBlock、Udon参照を検査。対応外は変更せず、負の行列式は除外を確認。	Runtime/Readbacks013.txt		PENDING	
+V17	P0	主要カスタム材質の実画像	未実施	分類と保護条件は検査。主要製品を実際のワールドに組み込む画像比較は未実施。	無料で参照できる版を固定し、標準・発光・輪郭・影・Cutout・ロックを実シーンで比較。元描画維持と高速化を別に報告。	ShaderAudit13.md		PENDING	
+V18	P0	未知シェーダーの反例と版更新	模擬	同名改変、依存の欠落、不可視な枠、キーワード不足を検査。実プロジェクトでの更新は未確認。	同名の改変、include差替え、SV_VertexID、SV_InstanceID、ForwardAdd、ShadowCaster、GrabPass、Geometryを試す。危険例を自動変換しない。	ShaderAudit13.md		PENDING	
+V19	P1	クラスタ・影と動的光源の複合負荷	変換描画	合成照明と関連する変換後シェーダーの旧版比較。動的光源や影を複合した速度は未測定。	クラスタ有無、影、面、スポット、Cookie・LUT、移動光、鏡面を実Managerで切替。描画差とGPU時間を別に測る。	Runtime/Readbacks013.txt		PENDING	
+V20	P1	拡散光共有が通常計算に戻る境界	変換描画	通常計算への復帰を含む拡散光の合成試験とガンマ空間の出力比較。実HMDは未確認。	12/13灯、8/9ボリューム、重なり2/3、鏡面ON/OFFで結果を比較。片目の値を他方の視線依存成分に流用しない。	shared-gamma-result.json		PENDING	
+V21	P1	GPV Managerの更新とマスク	変換描画	公式1.1.0の点データと材質で試験。マスク検査コードを実装。Managerによる実行時更新は未確認。	包含・除外、マスク0・128、移動、境界、左右で異なるタイル、照明有無を比較。改変版を誤認しないことも確認。	particle-prefabs-result.json		PENDING	
+V22	P1	粒子IDと本家との差	変換描画	公式対照192条件で被覆差0、RGBA8の差は9画素、最大1階調。ID試験は並べ替えを模擬。実ビルドの順序は未確認。	実ビルドで粒子の順序、ID 0、サイズ、回転、時間変化を追跡し、差が消えるか再現するかを記録。	particle-result.json		PENDING	
+V23	P1	標準22種と標準Mesh粒子	模擬	標準22種を含む142名称を分類。透明・Unlitなどで変換後の描画を別途比較。全22種の実ワールド表示は未実施。	Standard両種、Unlit、Particles、Skybox、UI、Sprite、TMP、VRC/Mobileの対象22種を1枚の検査シーンに配置。元描画を保つ種類も含める。	TeleologyChecks.txt		PENDING	
+V24	P1	動画・AudioLink・ステージ照明	未実施	クリップとAudioLink静止入力の検査を実装。実動画・音源・照明機材による動作は未実施。	動画の開始・停止、無音と発音、VRSLの切替、カメラ・鏡・粒子を確認。周囲の統合による影響も見る。	Release013.md		PENDING	
+V25	P1	同期・後入り・複数ユーザー	未実施	VRChatログイン・複数クライアント・通信を伴う検査は未実施。	Build & Testで複数クライアントを起動。オーナー交代、遅れて入室、同期表示、オブジェクトの再有効化を比較。	Release013.md		PENDING	
+V26	P1	Screen Skipの変換と復元	模擬	既存の任意コードで66シナリオ・152確認。UdonSharp変換とVM動作は未確認。	利用する構成だけUdonSharp変換、非同期読出し失敗、停止、距離変更、他のマスク制御と競合する場合を確認。排他的な制御ができなければ使わない。	TeleologyChecks.txt		PENDING	
+V27	P1	異なるGPUと場面別の悪化	模擬	比較表で端末・条件の混在と一部の悪化を検査。物理的に別のGPUでは未測定。	可能なら異なるGPU系列で密集・分散、屋内外、鏡、粒子、遮蔽なしを比較。実機の根拠が1台のみなら適用範囲を明記。	SDRuntimeMetrics-result.txt		PENDING	
+V28	P1	VRAM・容量・初回のカクつき	模擬	圧縮前後の配置上限と生成バイト数を検査。VRAM、AssetBundle、初回描画の停止時間は未測定。	元メッシュ残存、代理、行列、Hi-Z、RT、バリアント、初回入室・鏡の初回起動・再訪を独立測定。	Geometry13.md		PENDING	
+V29	P1	履歴あり・なしで未知のワールドを比較	模擬	シーン別の読込・削除・破損・環境違いを確認。未知の実ワールドに対する改善率は未測定。	学習に含めないワールドと視点で固定案、履歴なし、履歴ありを比較。試行数、計測時間、品質棄却率も記録。	SDIntegration-result.txt		PENDING	
+V30	P2	Native Indirect LabのUnity DX11実行	変換描画	既存のOpenGL参照実験で8回の間接描画を再実行。Unity DX11とVRChat内の描画は未実施。	UnityでIndirect命令、カウンター、深度、リソース解放、直接描画との差を確認。実ワールドの性能集計には含めない。	indirect-gpu.json		PENDING	

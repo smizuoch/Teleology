@@ -1,0 +1,326 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "scope": "Translated Teleology HLSL. Eye entries are visible pixel counts. No Unity or VRChat runtime.",
+  "sha256": {
+    "Wall.cginc": "548e53bf1e371cf91545d2e07ee0e3a0589a2b0a0f9070245424884e95eebdc8",
+    "StereoOcclusion.cginc": "6b343987bc4c5d5c01b2ad9919fae5f494bbadcb3eb89cf2d066b29fc620353e"
+  },
+  "cutout": {
+    "(False, False)": {
+      "certified": [
+        0
+      ],
+      "outside_bounds": [
+        108
+      ],
+      "rotated_extent": [
+        139
+      ],
+      "Camera": [
+        108
+      ],
+      "Mirror": [
+        108
+      ],
+      "FaceMirror": [
+        108
+      ],
+      "eye_edge": [
+        0
+      ],
+      "outside_eye_cell": [
+        108
+      ],
+      "near_plane": [
+        108
+      ],
+      "front": [
+        0
+      ],
+      "opening": [
+        108
+      ],
+      "back": [
+        108
+      ],
+      "legacy": [
+        0
+      ]
+    },
+    "(False, True)": {
+      "certified": [
+        0
+      ],
+      "outside_bounds": [
+        108
+      ],
+      "rotated_extent": [
+        139
+      ],
+      "Camera": [
+        108
+      ],
+      "Mirror": [
+        108
+      ],
+      "FaceMirror": [
+        108
+      ],
+      "eye_edge": [
+        0
+      ],
+      "outside_eye_cell": [
+        108
+      ],
+      "near_plane": [
+        108
+      ],
+      "front": [
+        0
+      ],
+      "opening": [
+        108
+      ],
+      "back": [
+        108
+      ],
+      "legacy": [
+        0
+      ]
+    },
+    "(True, False)": {
+      "certified": [
+        0,
+        0
+      ],
+      "outside_bounds": [
+        104,
+        100
+      ],
+      "rotated_extent": [
+        133,
+        134
+      ],
+      "Camera": [
+        100,
+        104
+      ],
+      "Mirror": [
+        100,
+        104
+      ],
+      "FaceMirror": [
+        100,
+        104
+      ],
+      "eye_edge": [
+        100,
+        0
+      ],
+      "outside_eye_cell": [
+        100,
+        104
+      ],
+      "near_plane": [
+        100,
+        104
+      ],
+      "front": [
+        0,
+        0
+      ],
+      "opening": [
+        104,
+        100
+      ],
+      "back": [
+        100,
+        104
+      ],
+      "legacy": [
+        0,
+        0
+      ]
+    },
+    "(True, True)": {
+      "certified": [
+        0,
+        0
+      ],
+      "outside_bounds": [
+        104,
+        100
+      ],
+      "rotated_extent": [
+        133,
+        134
+      ],
+      "Camera": [
+        100,
+        104
+      ],
+      "Mirror": [
+        100,
+        104
+      ],
+      "FaceMirror": [
+        100,
+        104
+      ],
+      "eye_edge": [
+        100,
+        0
+      ],
+      "outside_eye_cell": [
+        100,
+        104
+      ],
+      "near_plane": [
+        100,
+        104
+      ],
+      "front": [
+        0,
+        0
+      ],
+      "opening": [
+        104,
+        100
+      ],
+      "back": [
+        100,
+        104
+      ],
+      "legacy": [
+        0,
+        0
+      ]
+    }
+  },
+  "paired": {
+    "False": {
+      "inside": {
+        "vs_calls": 2,
+        "row_fetches": 3,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "one_eye": {
+        "vs_calls": 2,
+        "row_fetches": 4,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 36,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "mirror": {
+        "vs_calls": 2,
+        "row_fetches": 4,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 36,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          36,
+          36
+        ]
+      },
+      "moved": {
+        "vs_calls": 2,
+        "row_fetches": 4,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 36,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          36,
+          36
+        ]
+      }
+    },
+    "True": {
+      "inside": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 0,
+        "face_fetches": 0,
+        "left_vertices": 0,
+        "right_vertices": 0,
+        "depth_fetches": 0,
+        "triangles": 0,
+        "pixels_per_eye": [
+          0,
+          0
+        ]
+      },
+      "one_eye": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 36,
+        "left_vertices": 0,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 12,
+        "pixels_per_eye": [
+          0,
+          36
+        ]
+      },
+      "mirror": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 36,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          36,
+          36
+        ]
+      },
+      "moved": {
+        "vs_calls": 2,
+        "row_fetches": 0,
+        "gs_calls": 2,
+        "active_packets": 1,
+        "face_fetches": 36,
+        "left_vertices": 36,
+        "right_vertices": 36,
+        "depth_fetches": 0,
+        "triangles": 24,
+        "pixels_per_eye": [
+          36,
+          36
+        ]
+      }
+    }
+  }
+}

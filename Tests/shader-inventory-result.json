@@ -1,0 +1,374 @@
+{
+  "scope": "ShaderLab source only. Mobile world list membership is not a runtime compatibility test.",
+  "sdk": "com.vrchat.base",
+  "version": "3.11.0-beta.3",
+  "unity": "6000.0",
+  "requested": 22,
+  "skipped": [],
+  "errors": {},
+  "tmp_unitypackage_sha256": "58564ec64cef8a8cea3d0b8ffb5e6fecf4176d544a2f6a29a2b43a0a33256431",
+  "exact_unique_matches": 22,
+  "shaders": {
+    "Standard": {
+      "source": "builtin",
+      "path": "DefaultResourcesExtra/Standard.shader",
+      "sha256": "8c8979174ab21b57b500f964454a4710806a1885ff4271b7dc43af649ae28d38",
+      "render_type_tags": [
+        "Opaque"
+      ],
+      "queue_tags": [],
+      "blend_directives": [
+        "[_SrcBlend] [_DstBlend]",
+        "[_SrcBlend] One"
+      ],
+      "instancing_source": "explicit",
+      "instancing_pragmas": [
+        "multi_compile_instancing"
+      ],
+      "in_mobile_world_shader_list": false
+    },
+    "Standard (Specular setup)": {
+      "source": "builtin",
+      "path": "DefaultResourcesExtra/StandardSpecular.shader",
+      "sha256": "b69b2acd51e8ec928be51304c1bdfd25ae219b6fd25298e96e25f52da6e4eaaa",
+      "render_type_tags": [
+        "Opaque"
+      ],
+      "queue_tags": [],
+      "blend_directives": [
+        "[_SrcBlend] [_DstBlend]",
+        "[_SrcBlend] One"
+      ],
+      "instancing_source": "explicit",
+      "instancing_pragmas": [
+        "multi_compile_instancing"
+      ],
+      "in_mobile_world_shader_list": false
+    },
+    "Unlit/Color": {
+      "source": "builtin",
+      "path": "DefaultResourcesExtra/Unlit/Unlit-Color.shader",
+      "sha256": "6fa653e1fb2f7a1a51ce8af28a5778bbde89af553ce24f6434ce0f7bd4411bda",
+      "render_type_tags": [
+        "Opaque"
+      ],
+      "queue_tags": [],
+      "blend_directives": [],
+      "instancing_source": "none declared",
+      "instancing_pragmas": [],
+      "in_mobile_world_shader_list": false
+    },
+    "Unlit/Texture": {
+      "source": "builtin",
+      "path": "DefaultResourcesExtra/Unlit/Unlit-Normal.shader",
+      "sha256": "814a6e2c22c40eb4c922fa5f8bbca22892b29d9a67a67c53eaf36de5f98892f3",
+      "render_type_tags": [
+        "Opaque"
+      ],
+      "queue_tags": [],
+      "blend_directives": [],
+      "instancing_source": "none declared",
+      "instancing_pragmas": [],
+      "in_mobile_world_shader_list": false
+    },
+    "Unlit/Transparent": {
+      "source": "builtin",
+      "path": "DefaultResourcesExtra/Unlit/Unlit-Alpha.shader",
+      "sha256": "27e61dee6737334a0578622d7b7425241c2cc2bfa725ca3465dc75069fbb6d4f",
+      "render_type_tags": [
+        "Transparent"
+      ],
+      "queue_tags": [
+        "Transparent"
+      ],
+      "blend_directives": [
+        "SrcAlpha OneMinusSrcAlpha"
+      ],
+      "instancing_source": "none declared",
+      "instancing_pragmas": [],
+      "in_mobile_world_shader_list": false
+    },
+    "Unlit/Transparent Cutout": {
+      "source": "builtin",
+      "path": "DefaultResourcesExtra/Unlit/Unlit-AlphaTest.shader",
+      "sha256": "4a58f9c4c8a4e632f70c0bae79d8ee9509e0f540a3063d2584d015adafea731d",
+      "render_type_tags": [
+        "TransparentCutout"
+      ],
+      "queue_tags": [
+        "AlphaTest"
+      ],
+      "blend_directives": [],
+      "instancing_source": "none declared",
+      "instancing_pragmas": [],
+      "in_mobile_world_shader_list": false
+    },
+    "Particles/Standard Unlit": {
+      "source": "builtin",
+      "path": "DefaultResourcesExtra/Particle Standard Unlit.shader",
+      "sha256": "acd6376f861afeca54a31b576f236e597432deabddc90bdaeab72a916a51cc72",
+      "render_type_tags": [
+        "Opaque"
+      ],
+      "queue_tags": [],
+      "blend_directives": [
+        "[_SrcBlend] [_DstBlend]",
+        "One Zero"
+      ],
+      "instancing_source": "procedural",
+      "instancing_pragmas": [
+        "multi_compile_instancing",
+        "instancing_options procedural:vertInstancingSetup"
+      ],
+      "in_mobile_world_shader_list": false
+    },
+    "Particles/Standard Surface": {
+      "source": "builtin",
+      "path": "DefaultResourcesExtra/Particle Standard Surface.shader",
+      "sha256": "0a7fcc91dd2a061035d4afbc6fd0610d89bcbd68debfd4e6eab3a11d09c475e5",
+      "render_type_tags": [
+        "Opaque"
+      ],
+      "queue_tags": [],
+      "blend_directives": [
+        "[_SrcBlend] [_DstBlend]",
+        "One Zero"
+      ],
+      "instancing_source": "procedural",
+      "instancing_pragmas": [
+        "multi_compile_instancing",
+        "instancing_options procedural:vertInstancingSetup",
+        "surface surf Standard nolightmap nometa noforwardadd keepalpha vertex:vert"
+      ],
+      "in_mobile_world_shader_list": false
+    },
+    "Skybox/6 Sided": {
+      "source": "builtin",
+      "path": "DefaultResourcesExtra/Skybox.shader",
+      "sha256": "f761ff884f210abed61f9fc2e4a35093984ee6815681d2f8e80efb57abcd9728",
+      "render_type_tags": [
+        "Background"
+      ],
+      "queue_tags": [
+        "Background"
+      ],
+      "blend_directives": [],
+      "instancing_source": "none declared",
+      "instancing_pragmas": [],
+      "in_mobile_world_shader_list": false
+    },
+    "Skybox/Cubemap": {
+      "source": "builtin",
+      "path": "DefaultResourcesExtra/Skybox-Cubed.shader",
+      "sha256": "b7a35627cfcda36c1c652b6107b41c5dfff75bebc44be0cd8519b0d5587f8f8d",
+      "render_type_tags": [
+        "Background"
+      ],
+      "queue_tags": [
+        "Background"
+      ],
+      "blend_directives": [],
+      "instancing_source": "none declared",
+      "instancing_pragmas": [],
+      "in_mobile_world_shader_list": false
+    },
+    "Skybox/Panoramic": {
+      "source": "builtin",
+      "path": "DefaultResourcesExtra/Skybox-Panoramic.shader",
+      "sha256": "69719d45f97470687c50fc0e8c79701b42b9a4cbc425c7c734ab2dc00536ca9e",
+      "render_type_tags": [
+        "Background"
+      ],
+      "queue_tags": [
+        "Background"
+      ],
+      "blend_directives": [],
+      "instancing_source": "none declared",
+      "instancing_pragmas": [],
+      "in_mobile_world_shader_list": false
+    },
+    "Skybox/Procedural": {
+      "source": "builtin",
+      "path": "DefaultResourcesExtra/Skybox-Procedural.shader",
+      "sha256": "f5b14a6c09f507ecc3c9efc4224a46abd91bc2c48681c818125fc7ff619b23a2",
+      "render_type_tags": [
+        "Background"
+      ],
+      "queue_tags": [
+        "Background"
+      ],
+      "blend_directives": [],
+      "instancing_source": "none declared",
+      "instancing_pragmas": [],
+      "in_mobile_world_shader_list": false
+    },
+    "UI/Default": {
+      "source": "builtin",
+      "path": "DefaultResourcesExtra/UI/UI-Default.shader",
+      "sha256": "38d9865634d50ed7aaa43db043423f762ec2b91eb1607d468c03632fc7c4e2b1",
+      "render_type_tags": [
+        "Transparent"
+      ],
+      "queue_tags": [
+        "Transparent"
+      ],
+      "blend_directives": [
+        "One OneMinusSrcAlpha"
+      ],
+      "instancing_source": "none declared",
+      "instancing_pragmas": [],
+      "in_mobile_world_shader_list": true
+    },
+    "Sprites/Default": {
+      "source": "builtin",
+      "path": "DefaultResourcesExtra/Sprites-Default.shader",
+      "sha256": "24f74a77368890e87da344ec9d71752137c12d3939bfcc85fdd7c9c0e178aff3",
+      "render_type_tags": [
+        "Transparent"
+      ],
+      "queue_tags": [
+        "Transparent"
+      ],
+      "blend_directives": [
+        "One OneMinusSrcAlpha"
+      ],
+      "instancing_source": "explicit",
+      "instancing_pragmas": [
+        "multi_compile_instancing"
+      ],
+      "in_mobile_world_shader_list": false
+    },
+    "TextMeshPro/Distance Field": {
+      "source": "tmp",
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF.shader",
+      "sha256": "10efe6d4728474a09970b857faf37913793e168dc13dbd4d7316b54b37615d97",
+      "render_type_tags": [
+        "Transparent"
+      ],
+      "queue_tags": [
+        "Transparent"
+      ],
+      "blend_directives": [
+        "One OneMinusSrcAlpha"
+      ],
+      "instancing_source": "none declared",
+      "instancing_pragmas": [],
+      "in_mobile_world_shader_list": false
+    },
+    "TextMeshPro/Bitmap": {
+      "source": "tmp",
+      "path": "Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader",
+      "sha256": "1d32f34c71276c1321aa0540a2410e15808743a38b2026923045a4dec4a79b58",
+      "render_type_tags": [
+        "Transparent"
+      ],
+      "queue_tags": [
+        "Transparent"
+      ],
+      "blend_directives": [
+        "SrcAlpha OneMinusSrcAlpha"
+      ],
+      "instancing_source": "none declared",
+      "instancing_pragmas": [],
+      "in_mobile_world_shader_list": false
+    },
+    "VRChat/Mobile/Standard Lite": {
+      "source": "vrc",
+      "path": "Runtime/VRCSDK/Sample Assets/Shaders/Mobile/VRChat-Mobile-StandardLite.shader",
+      "sha256": "917dc3a5d7806ae0ef277af35c452543b0a77f9726533d4257fdd8dfcf6a2312",
+      "render_type_tags": [
+        "Opaque"
+      ],
+      "queue_tags": [],
+      "blend_directives": [],
+      "instancing_source": "surface-generated candidate",
+      "instancing_pragmas": [
+        "surface surf StandardVRC vertex:vert exclude_path:prepass exclude_path:deferred noforwardadd noshadow nodynlightmap nolppv noshadowmask"
+      ],
+      "in_mobile_world_shader_list": true
+    },
+    "VRChat/Mobile/Toon Lit": {
+      "source": "vrc",
+      "path": "Runtime/VRCSDK/Sample Assets/Shaders/Mobile/VRChat-Mobile-ToonLit.shader",
+      "sha256": "55da954584922b57e9780bf2cee8a8e805e2a8c90ea3da465598470005e5f783",
+      "render_type_tags": [
+        "Opaque"
+      ],
+      "queue_tags": [
+        "Geometry"
+      ],
+      "blend_directives": [],
+      "instancing_source": "none declared",
+      "instancing_pragmas": [],
+      "in_mobile_world_shader_list": true
+    },
+    "VRChat/Mobile/MatCap Lit": {
+      "source": "vrc",
+      "path": "Runtime/VRCSDK/Sample Assets/Shaders/Mobile/VRChat-Mobile-MatCapLit.shader",
+      "sha256": "2ea0477c01d97fc74fae91c5e92c18c21d4558040fb1a29b7ffb5722a0a32b98",
+      "render_type_tags": [
+        "Opaque"
+      ],
+      "queue_tags": [
+        "Geometry"
+      ],
+      "blend_directives": [],
+      "instancing_source": "explicit",
+      "instancing_pragmas": [
+        "multi_compile_instancing"
+      ],
+      "in_mobile_world_shader_list": true
+    },
+    "VRChat/Mobile/Particles/Additive": {
+      "source": "vrc",
+      "path": "Runtime/VRCSDK/Sample Assets/Shaders/Mobile/VRChat-Mobile-Particle-Add.shader",
+      "sha256": "d755b8c9a81eb3c0eda3eea7d74c38728c6fdedb371946b7e22b398ede4266e9",
+      "render_type_tags": [
+        "Transparent"
+      ],
+      "queue_tags": [
+        "Transparent"
+      ],
+      "blend_directives": [
+        "SrcAlpha One"
+      ],
+      "instancing_source": "none declared",
+      "instancing_pragmas": [],
+      "in_mobile_world_shader_list": true
+    },
+    "VRChat/Mobile/Particles/Multiply": {
+      "source": "vrc",
+      "path": "Runtime/VRCSDK/Sample Assets/Shaders/Mobile/VRChat-Mobile-Particle-Multiply.shader",
+      "sha256": "28329029c1b25cfc2d57b3204066ec6a2b799423f5de7a41c011eb1b9c9ffa69",
+      "render_type_tags": [
+        "Transparent"
+      ],
+      "queue_tags": [
+        "Transparent"
+      ],
+      "blend_directives": [
+        "Zero SrcColor"
+      ],
+      "instancing_source": "none declared",
+      "instancing_pragmas": [],
+      "in_mobile_world_shader_list": true
+    },
+    "VRChat/Mobile/Particles/Alpha Blended": {
+      "source": "vrc",
+      "path": "Runtime/VRCSDK/Sample Assets/Shaders/Mobile/VRChat-Mobile-Particle-Alpha.shader",
+      "sha256": "2ac6bd774ce04714e8bcad408e61c8495ce5c50c6063f251fa4e32b405c6555a",
+      "render_type_tags": [
+        "Transparent"
+      ],
+      "queue_tags": [
+        "Transparent"
+      ],
+      "blend_directives": [
+        "SrcAlpha OneMinusSrcAlpha"
+      ],
+      "instancing_source": "none declared",
+      "instancing_pragmas": [],
+      "in_mobile_world_shader_list": false
+    }
+  }
+}

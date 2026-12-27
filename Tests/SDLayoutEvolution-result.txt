@@ -1,0 +1,5 @@
+PASS 16 blocks, 1840-byte budget, best modeled saving 5376 -> 6912 relative units
+PASS split choices mixed across meshes, 230 -> 330 relative units, portfolio selects the new layout
+PASS 48 deterministic scenes, 54 new layouts, 27 higher modeled savings vs fixed, 19 vs one generation
+PASS bounded work and large-bucket fallback
+PASS 3520 assertions, no Unity or GPU timing

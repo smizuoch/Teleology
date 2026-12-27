@@ -1,0 +1,244 @@
+{
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "compiled_stages": 75,
+  "compared_pixels": 1769472,
+  "pixel_errors": 0,
+  "cases": {
+    "table_texture_visible": {
+      "points": 1,
+      "triangles": 12,
+      "lit": 792
+    },
+    "table_texture_wall": {
+      "points": 1,
+      "triangles": 0,
+      "lit": 0
+    },
+    "table_texture_probe": {
+      "points": 1,
+      "triangles": 0,
+      "lit": 0
+    },
+    "table_texture_mirror": {
+      "points": 1,
+      "triangles": 12,
+      "lit": 36
+    },
+    "table_texture_frustum": {
+      "points": 1,
+      "triangles": 0,
+      "lit": 0
+    },
+    "table_texture_behind": {
+      "points": 1,
+      "triangles": 0,
+      "lit": 0
+    },
+    "table_texture_edge": {
+      "points": 2,
+      "triangles": 13,
+      "lit": 47
+    },
+    "table_texture_moved": {
+      "points": 1,
+      "triangles": 12,
+      "lit": 45
+    },
+    "table_texture_partial": {
+      "points": 6,
+      "triangles": 65,
+      "lit": 1534
+    },
+    "table_texture_high_packet": {
+      "points": 257,
+      "triangles": 3073,
+      "lit": 4115
+    },
+    "table_texture_mixed": {
+      "points": 4,
+      "triangles": 24,
+      "lit": 72
+    },
+    "table_texture_many_hidden": {
+      "points": 256,
+      "triangles": 0,
+      "lit": 0
+    },
+    "table_solid_visible": {
+      "points": 1,
+      "triangles": 12,
+      "lit": 792
+    },
+    "table_solid_wall": {
+      "points": 1,
+      "triangles": 0,
+      "lit": 0
+    },
+    "table_solid_probe": {
+      "points": 1,
+      "triangles": 0,
+      "lit": 0
+    },
+    "table_solid_mirror": {
+      "points": 1,
+      "triangles": 12,
+      "lit": 36
+    },
+    "table_solid_frustum": {
+      "points": 1,
+      "triangles": 0,
+      "lit": 0
+    },
+    "table_solid_behind": {
+      "points": 1,
+      "triangles": 0,
+      "lit": 0
+    },
+    "table_solid_edge": {
+      "points": 2,
+      "triangles": 13,
+      "lit": 47
+    },
+    "table_solid_moved": {
+      "points": 1,
+      "triangles": 12,
+      "lit": 45
+    },
+    "table_solid_partial": {
+      "points": 6,
+      "triangles": 65,
+      "lit": 1534
+    },
+    "table_solid_high_packet": {
+      "points": 257,
+      "triangles": 3073,
+      "lit": 4115
+    },
+    "table_solid_mixed": {
+      "points": 4,
+      "triangles": 24,
+      "lit": 72
+    },
+    "table_solid_many_hidden": {
+      "points": 256,
+      "triangles": 0,
+      "lit": 0
+    },
+    "local_texture_visible": {
+      "points": 1,
+      "triangles": 12,
+      "lit": 792
+    },
+    "local_texture_wall": {
+      "points": 1,
+      "triangles": 0,
+      "lit": 0
+    },
+    "local_texture_probe": {
+      "points": 1,
+      "triangles": 0,
+      "lit": 0
+    },
+    "local_texture_mirror": {
+      "points": 1,
+      "triangles": 12,
+      "lit": 36
+    },
+    "local_texture_frustum": {
+      "points": 1,
+      "triangles": 0,
+      "lit": 0
+    },
+    "local_texture_behind": {
+      "points": 1,
+      "triangles": 0,
+      "lit": 0
+    },
+    "local_texture_edge": {
+      "points": 2,
+      "triangles": 13,
+      "lit": 47
+    },
+    "local_texture_moved": {
+      "points": 1,
+      "triangles": 12,
+      "lit": 45
+    },
+    "local_texture_partial": {
+      "points": 6,
+      "triangles": 65,
+      "lit": 1534
+    },
+    "local_texture_high_packet": {
+      "points": 257,
+      "triangles": 3073,
+      "lit": 4115
+    },
+    "local_solid_visible": {
+      "points": 1,
+      "triangles": 12,
+      "lit": 792
+    },
+    "local_solid_wall": {
+      "points": 1,
+      "triangles": 0,
+      "lit": 0
+    },
+    "local_solid_probe": {
+      "points": 1,
+      "triangles": 0,
+      "lit": 0
+    },
+    "local_solid_mirror": {
+      "points": 1,
+      "triangles": 12,
+      "lit": 36
+    },
+    "local_solid_frustum": {
+      "points": 1,
+      "triangles": 0,
+      "lit": 0
+    },
+    "local_solid_behind": {
+      "points": 1,
+      "triangles": 0,
+      "lit": 0
+    },
+    "local_solid_edge": {
+      "points": 2,
+      "triangles": 13,
+      "lit": 47
+    },
+    "local_solid_moved": {
+      "points": 1,
+      "triangles": 12,
+      "lit": 45
+    },
+    "local_solid_partial": {
+      "points": 6,
+      "triangles": 65,
+      "lit": 1534
+    },
+    "local_solid_high_packet": {
+      "points": 257,
+      "triangles": 3073,
+      "lit": 4115
+    },
+    "two_eyes": {
+      "points": 4,
+      "triangles": 4,
+      "lit_per_eye": [
+        1167,
+        1167
+      ]
+    },
+    "right_eye_only": {
+      "points": 4,
+      "triangles": 2,
+      "lit_per_eye": [
+        0,
+        1167
+      ]
+    }
+  }
+}

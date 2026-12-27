@@ -1,0 +1,14 @@
+PASS 1011 resident templates, 1348 packed, 2359 total, 4891146 indexed corners, 10 safety checks
+Vertex references 1133408 -> 1133408; packet bytes 13621956 -> 13621956
+Resident cube x256 lit=False solid=False vertices 4096->4096, index count 9216
+Packed cube x256 lit=False solid=False vertices 4096->4096, index count 9216, vertex bytes 81920->81920
+Resident cube x256 lit=False solid=True vertices 2048->2048, index count 9216
+Packed cube x256 lit=False solid=True vertices 2048->2048, index count 9216, vertex bytes 24576->24576
+Resident cube x256 lit=True solid=False vertices 6144->6144, index count 9216
+Packed cube x256 lit=True solid=False vertices 6144->6144, index count 9216, vertex bytes 196608->196608
+Resident cube x256 lit=True solid=True vertices 6144->6144, index count 9216
+Packed cube x256 lit=True solid=True vertices 6144->6144, index count 9216, vertex bytes 147456->147456
+PASS cube corners 73728
+PASS template upgrades, fixed/moving packet sharing, face padding and preflight byte counts
+PASS route gating, uncertainty, quality veto, speed veto, exceptions, cancel rollback and atomic shared-mesh slicing
+PASS 32 probe source, field and anchor policy cases

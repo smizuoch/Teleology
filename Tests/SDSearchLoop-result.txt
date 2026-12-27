@@ -1,0 +1,2 @@
+Opposing synthetic feedback changed 24/24 searches and 21/24 first offspring after reload
+PASS 32077 loop checks, 2081 paired trials, 285 crossovers, 1140 derived slice/recipe/order proposals

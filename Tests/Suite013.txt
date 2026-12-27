@@ -1,0 +1,22 @@
+SDTiming PASS 1115 checks with synthetic CPU/GPU timing pairs. 241 vote splits, 100 jitter windows, 1 neutralized for inconsistent medians.
+SDTimingWindow PASS 33 lifecycle and session checks using mock Editor/Unity APIs. No Unity or VRChat execution.
+SDLayoutCosts PASS 77308 assertions, modeled costs only
+SDLayoutEvolution PASS 3520 assertions, no Unity or GPU timing
+SDHoldout PASS 153 holdout assertions, injected SDR/HDR/depth faults in both eyes and all repetitions. Synthetic readback only.
+SDSurrogate PASS 4618 surrogate checks, posterior oracle, eviction, persistence, aging and adaptive operator selection
+SDSearchLoop PASS 32077 loop checks, 2081 paired trials, 285 crossovers, 1140 derived slice/recipe/order proposals
+SDVertexSearch PASS 1597427 checks on index order, attributes, submeshes, cost guards and deterministic local search
+SDIntegration PASS 37 integration checks, constrained plans, fallback, TSV and project cache
+SDPortfolio PASS 65881 assertions, synthetic objective, no frame-time measurement
+SDTrialPolicy PASS 242487 assertions on synthetic input, no real frame times
+SDPrecision PASS 131078 half RGBA and depth checks, including 65536 binary16 bit patterns. CPU buffers only.
+SDSplit PASS 255 checks. Synthetic mesh data only, no Unity or GPU timings.
+SDMesh PASS 803 checks
+SDAutoSearch PASS 39068 assertions
+SDOcc PASS  inscribed triangles 9983, certified boxes 6340, rejected 3643, independent rays 405760, escaped 0
+SDGeometry13 PASS compact mesh selection, mixed layouts, capacity boundaries and independent coverage hints
+SDVisibilityCore PASS signature, marginal wall costs, 500000 bounds, nonfinite guard, 12069408 probe cells across all sampled mips and 1-4 slots
+SDRuntimeMetrics PASS 5114 checks on paired TSV input, missing data, quality, thresholds, noise and retained tradeoffs. Synthetic only.
+SDSceneAudit PASS 1005 geometry accounting checks. Unlit mock renderers, no material slot meshes, no Unity.
+SDScenario PASS 71 independent eye, color, HDR, depth and regression checks with injected frames. No Unity camera.
+PASS 21 standalone suites. No Unity Editor or VRChat client executed.

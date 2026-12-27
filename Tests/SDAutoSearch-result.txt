@@ -1,0 +1,9 @@
+Standalone C# policy tests. No Unity, VRChat, rendered frames or GPU performance measurements.
+16 rooms, 4096 objects, 16 paired views, 15 layouts, 16 groups, estimated cost per fold 1687879.68 -> 105492.48
+4096 rooms, 16384 objects, 16 paired views, 15 layouts, 4096 groups, estimated cost per fold 6751518.72 -> 1985740.80
+PASS 74 checks for holdout veto, merged bounds, visibility signatures, empty input, invisible objects and camera 63
+PASS 160 seeded scenes, 25646 objects, 79 reductions, 81 original layouts, deterministic coverage and independently recomputed costs
+PASS 16 malformed planner inputs rejected
+PASS 36 strict and opt-in color, depth, profile and input-boundary checks
+PASS 15 timing-veto checks with synthetic values
+PASS 39068 assertions
