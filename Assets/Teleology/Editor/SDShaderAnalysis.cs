@@ -13,7 +13,7 @@ namespace Teleology
 {
     internal static class SDShaderAnalysis
     {
-        public const string Version="0.13.0.1";
+        public const string Version="0.13.0.2";
         internal sealed class Result
         {
             public readonly bool CanInstance,CanRemap,CanLod;
@@ -158,6 +158,46 @@ namespace Teleology
             return File.ReadAllText(path);
         }
 
+        // Unity's dependency hash follows custom includes, but GetDependencies
+        // omits .cginc files. Read the source of project-local includes too.
+        // They may turn into ordinary arithmetic after preprocessing.
+        static string WithIncludes(string file,string source)
+        {
+            if(string.IsNullOrEmpty(source)) return null;
+            var visited=new HashSet<string>(StringComparer.OrdinalIgnoreCase){file};
+            var pending=new Queue<(string file,string text)>();
+            pending.Enqueue((file,source));
+            var code=new System.Text.StringBuilder(source);
+            while(pending.Count>0)
+            {
+                var current=pending.Dequeue();
+                foreach(var raw in SDShaderRules.Includes(current.text))
+                {
+                    string name=raw.Replace('\\','/');
+                    if(string.IsNullOrWhiteSpace(name) || Path.IsPathRooted(name)) return null;
+                    string path=name.StartsWith("Assets/",StringComparison.Ordinal) || name.StartsWith("Packages/",StringComparison.Ordinal)
+                        ? name : Path.Combine(Path.GetDirectoryName(current.file),name);
+                    path=Path.GetRelativePath(Directory.GetCurrentDirectory(),Path.GetFullPath(path)).Replace('\\','/');
+                    if(!path.StartsWith("Assets/",StringComparison.Ordinal) && !path.StartsWith("Packages/",StringComparison.Ordinal)) return null;
+                    if(!visited.Add(path))continue;
+                    if(visited.Count>128)return null;
+                    string text=ReadSource(path);
+                    if(text==null)
+                    {
+                        // Only the stock engine headers can be skipped. Check
+                        // local names first, so an override never inherits trust.
+                        if(name==Path.GetFileName(name) && !File.Exists(path) &&
+                            File.Exists(Path.Combine(EditorApplication.applicationContentsPath,"CGIncludes",name)))continue;
+                        return null;
+                    }
+                    if(code.Length+text.Length+1>2097152)return null;
+                    code.Append('\n').Append(text);
+                    pending.Enqueue((path,text));
+                }
+            }
+            return code.ToString();
+        }
+
         internal static class PassAPI
         {
             static readonly Type P=typeof(ShaderData.Pass);
@@ -204,7 +244,20 @@ namespace Teleology
         {
             if(!PassAPI.Available) return new Result(id,"Unity 6 の描画パス検査 API を確認できません");
             if(sub==null || sub.PassCount<1 || sub.PassCount>8) return new Result(id,"描画パス数が検査範囲外");
-            var traits=SDShaderRules.Source(ReadSource(file));
+            var source=ReadSource(file);
+            var traits=SDShaderRules.Source(source);
+            if(traits.Exclusion!=null) return new Result(id,traits.Exclusion);
+            var combined=WithIncludes(file,source);
+            if(combined==null) return new Result(id,"include の依存を検証できないため保持");
+            if(combined.Length!=source.Length)
+            {
+                // Dependencies can veto, never grant new opt-in evidence.
+                var all=SDShaderRules.Source(combined);
+                traits.Exclusion=all.Exclusion;
+                traits.IndexDependent|=all.IndexDependent;
+                traits.RawInstanceID|=all.RawInstanceID;
+                traits.DirectPosition&=all.DirectPosition;
+            }
             if(traits.Exclusion!=null) return new Result(id,traits.Exclusion);
             var labels=new List<string>();
             int bases=0,compiled=0;

@@ -10,6 +10,13 @@ namespace Teleology
         const RegexOptions Flags=RegexOptions.CultureInvariant|RegexOptions.IgnoreCase|RegexOptions.Multiline;
         static Regex Pattern(string expression) => new Regex(expression,Flags,TimeSpan.FromMilliseconds(300));
         static readonly Regex NonCode=Pattern(@"/\*[\s\S]*?(?:\*/|\z)|//[^\r\n]*|""(?:[^""\\]|\\.)*""");
+        static readonly Regex Import=Pattern(@"^[ \t]*#[ \t]*include(?:_with_pragmas)?\b[ \t]*(?:""([^""\r\n]+)""|<([^>\r\n]+)>)?");
+        internal static IEnumerable<string> Includes(string source)
+        {
+            string code=NonCode.Replace(source,m=>m.Value.StartsWith("\"",StringComparison.Ordinal)?m.Value:" ");
+            foreach(Match m in Import.Matches(code))
+                yield return m.Groups[1].Success ? m.Groups[1].Value : m.Groups[2].Value;
+        }
         static readonly Regex Ordered=Pattern(@"\b(?:GrabPass|UsePass|Stencil|BlendOp|ColorMask|AlphaToMask|ZClip|Conservative|AlphaTest)\b|\bBlend\s+(?!Off\b|One\s+Zero\b(?!\s*,(?!\s*One\s+Zero\b)))|\bZWrite\s+(?!On\b)|\bZTest\s+(?!L[Ee]qual\b)|\bOffset\s+(?=[+-]?[.0-9]|\[)");
         static readonly Regex SpecialStages=Pattern(@"#\s*pragma\s+(?:geometry|hull|domain|raytracing|instancing_options[^\r\n]*procedural\s*:)|\b(?:SV_PrimitiveID|SV_Depth\w*|SV_Coverage|SV_SampleIndex|RW\w*(?:Buffer|Texture)\w*|AppendStructuredBuffer|ConsumeStructuredBuffer|Interlocked\w+)\b");
         static readonly Regex Dynamic=Pattern(@"\b(?:_Time|_SinTime|_CosTime|unity_DeltaTime|_CameraDepthTexture|_GrabTexture|_CameraOpaqueTexture|_CameraDepthNormalsTexture|_AudioTexture|_VideoTexture|_VRChat\w+|[\w]*AudioLink\w*|\w*LTCGI\w*|\w*Billboard\w*|\w*Dissolve\w*|\w*Refraction\w*|\w*Displace\w*|\w*Outline\w*|\w*Wind(?:Speed|Power|Strength|Direction|Amount)?)\b");
@@ -82,7 +89,7 @@ namespace Teleology
             }
             if(supported.Contains("DIRECTIONAL") && !result.Contains("POINT") && !result.Contains("SPOT") &&
                !result.Contains("POINT_COOKIE") && !result.Contains("DIRECTIONAL_COOKIE")) result.Add("DIRECTIONAL");
-            if(pass=="ShadowCaster" && supported.Contains("SHADOWS_DEPTH") && !result.Contains("SHADOWS_CUBE")) result.Add("SHADOWS_DEPTH");
+            if(string.Equals(pass,"ShadowCaster",StringComparison.OrdinalIgnoreCase) && supported.Contains("SHADOWS_DEPTH") && !result.Contains("SHADOWS_CUBE")) result.Add("SHADOWS_DEPTH");
             if(instance) result.Add("INSTANCING_ON");
             if(stereo) result.Add("STEREO_INSTANCING_ON");
             var a=new string[result.Count]; result.CopyTo(a); return a;

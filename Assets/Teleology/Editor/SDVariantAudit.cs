@@ -67,7 +67,8 @@ namespace Teleology
                             passes.Add((shader,id,stage),rule);
                         }
                         bool canBatch=m.enableInstancing && ks.Contains("INSTANCING_ON");
-                        bool stereo=ks.Contains("STEREO_INSTANCING_ON") && mode!="ShadowCaster" && mode!="Meta";
+                        bool stereo=ks.Contains("STEREO_INSTANCING_ON") && !string.Equals(mode,"ShadowCaster",StringComparison.OrdinalIgnoreCase)
+                            && !string.Equals(mode,"Meta",StringComparison.OrdinalIgnoreCase);
                         for(int batch=0;batch<=(canBatch?1:0);batch++)
                         for(int eye=0;eye<=(stereo?1:0);eye++)
                         {

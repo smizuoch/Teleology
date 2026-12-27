@@ -87,6 +87,7 @@ namespace UnityEditor
         public Property FindProperty(string key)=>new Property{objectReferenceValue=m.variant};
         public void Dispose(){}
     }
+    public static class EditorApplication { public static string applicationContentsPath=>"."; }
     public static class AssetDatabase
     {
         public static string GetAssetPath(Material m)=>"Assets/a.mat";
@@ -164,6 +165,8 @@ class SDShaderTests
         try
         {
             Directory.SetCurrentDirectory(temp);
+            Directory.CreateDirectory("CGIncludes");
+            File.WriteAllText("CGIncludes/UnityCG.cginc","// engine");
             var m=new Material(); var s=m.shader;
             File.WriteAllText(s.path,original);
             var a=SDShaderAnalysis.Inspect(m);
@@ -243,6 +246,22 @@ class SDShaderTests
             foreach(var effect in new[]{"RWBuffer<float4> dst;","InterlockedAdd(v,1);","uint s:SV_SampleIndex;"})
                 Check(SDShaderRules.HasSideEffects(effect),"side effect in include "+effect);
             Check(SDShaderRules.Source(original+"\n// _Time\n/*GrabPass*/ Blend Off\nZWrite On").Exclusion==null,"comments");
+            Check(SDShaderRules.Keywords(Array.Empty<string>(),new HashSet<string>{"SHADOWS_DEPTH"},"SHADOWCASTER",false,false)
+                .Contains("SHADOWS_DEPTH"),"upper case shadow caster");
+            string main=original.Replace("struct Input {","#include \"extra.cginc\"\n struct Input {");
+            File.WriteAllText(s.path,main);
+            File.WriteAllText("Assets/extra.cginc","#include \"nested.cginc\"\n");
+            foreach(string dependency in new[]{"#define F(v) (v.instanceID)","#define F(v) _Time.y","uint custom:SV_VertexID;","// ok"})
+            {
+                File.WriteAllText("Assets/nested.cginc",dependency);
+                SDShaderAnalysis.ClearCache();
+                var x=SDShaderAnalysis.Inspect(m);
+                Check(dependency=="// ok" ? x.CanInstance && x.CanRemap :
+                    !x.CanInstance && !x.CanRemap && !x.CanLod, "nested include "+dependency);
+            }
+            File.WriteAllText(s.path,main.Replace("extra.cginc","missing.cginc"));
+            Check(!SDShaderAnalysis.Inspect(m).CanInstance,"unresolved include");
+            File.WriteAllText(s.path,original);
             var keys=SDShaderRules.Keywords(new[]{"INSTANCING_ON","UNUSED","NORMAL","NORMAL"},new HashSet<string>{"DIRECTIONAL","NORMAL","INSTANCING_ON"},"ForwardBase",false,true);
             Check(string.Join("|",keys)=="DIRECTIONAL|NORMAL|STEREO_INSTANCING_ON","keyword filtering");
             s.path="";s.name="Standard";Check(!SDShaderAnalysis.Inspect(m).CanRemap,"missing path");
