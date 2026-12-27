@@ -147,6 +147,9 @@ uint SDResolveLight(uint2 routes,float3 l0,float3 lr,float3 lg,float3 lb,
     [branch] if(routes.y==0u) return routes.x;
     [branch] if(routes.y==2u) { rgb=max(0.0,l0); return 1u; }
     if(any(n0!=n1) || any(n0!=n2)) return routes.x;
+    // An oblique normal can change direction by a rounding unit during
+    // perspective interpolation. Keep the regular fragment calculation there.
+    if((uint)(n0.x!=0)+(uint)(n0.y!=0)+(uint)(n0.z!=0)>1u) return routes.x;
     float3 n=n0*rsqrt(max(dot(n0,n0),1.0e-20));
     rgb=max(0.0,LightVolumeEvaluate(n,l0,lr,lg,lb));
     return 1u;

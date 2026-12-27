@@ -36,7 +36,10 @@ float3 SDLight(float3 baseColor, float3 ws, float3 normalWS)
             [branch] if (route>=2u)
             {
                 uint id=(route&~SD_NO_ANALYTIC)-2u;
-                LV_SampleVolume(id,LV_LocalFromVolume(id,samplePos),l0,lr,lg,lb);
+                // Bound the certified interior coordinate before atlas scaling. This
+                // keeps the local transform and atlas offset separate at half precision.
+                float3 localUVW=clamp(LV_LocalFromVolume(id,samplePos),-.5,.5);
+                LV_SampleVolume(id,localUVW,l0,lr,lg,lb);
             }
             else
         #endif
